@@ -4,14 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ANDY MOON TRADING | منصة مِحْوَر لتوثيق وإدارة الاجتماعات الدورية</title>
-    <!-- استيراد خطوط Tajawal و Cairo من Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <!-- استيراد Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- استيراد مكتبة أيقونات Lucide -->
-    <script src="https://unpkg.com/lucide@latest"></script>
     <script>
         tailwind.config = {
             theme: {
@@ -53,7 +49,6 @@
             font-family: 'Cairo', 'Tajawal', sans-serif;
         }
 
-        /* شريط تمرير مخصص */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -69,7 +64,6 @@
             background: #94a3b8;
         }
 
-        /* تنسيقات الطباعة الرسمية للمحضر أو الجدول الدوري */
         @media print {
             body * {
                 visibility: hidden;
@@ -116,22 +110,21 @@
         }
 
         .fade-in {
-            animation: fadeIn 0.22s ease-out forwards;
+            animation: fadeIn 0.2s ease-out forwards;
         }
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
+            from { opacity: 0; transform: translateY(5px); }
             to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-    <!-- الشريط العلوي (Top Header) بهوية ANDY MOON TRADING -->
+    <!-- الشريط العلوي -->
     <header class="bg-darkbg-900 text-white shadow-xl sticky top-0 z-30 no-print border-b-2 border-crimson-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
-            <!-- الشعار واسم الشركة -->
-            <div class="flex items-center gap-3.5">
-                <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center shadow-md shrink-0 p-1.5 border-2 border-amberwarm-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-white flex items-center justify-center shadow-md shrink-0 p-1.5 border-2 border-amberwarm-500">
                     <svg viewBox="0 0 100 100" class="w-full h-full">
                         <path d="M18 22 A 40 40 0 1 1 78 78" fill="none" stroke="#8B1E24" stroke-width="6.5" stroke-linecap="round"/>
                         <text x="13" y="62" font-family="Arial, sans-serif" font-weight="900" font-size="38" fill="#8B1E24">A</text>
@@ -141,53 +134,49 @@
                 </div>
                 <div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <h1 class="text-base sm:text-xl font-extrabold tracking-wide text-white" dir="ltr">ANDY MOON TRADING</h1>
-                        <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-crimson-800 text-amberwarm-400 border border-amberwarm-500/40">منصة مِحْوَر للتوثيق</span>
+                        <h1 class="text-sm sm:text-lg font-extrabold tracking-wide text-white" dir="ltr">ANDY MOON TRADING</h1>
+                        <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-crimson-800 text-amberwarm-400 border border-amberwarm-500/40">منصة مِحْوَر للتوثيق</span>
                     </div>
-                    <p class="text-xs text-slate-300 mt-0.5">منصة مِحْوَر لتوثيق وإدارة الاجتماعات الدورية مع أقسام الشركة</p>
+                    <p class="text-[11px] sm:text-xs text-slate-300 mt-0.5">توثيق وإدارة الاجتماعات الدورية مع أقسام الشركة</p>
                 </div>
             </div>
 
-            <!-- أزرار التحكم العلوي -->
-            <div class="flex items-center gap-2 sm:gap-2.5">
-                <!-- قائمة البيانات المنسدلة -->
+            <div class="flex flex-wrap items-center gap-2">
                 <div class="relative" id="data-menu-container">
-                    <button type="button" onclick="toggleDataMenu()" class="px-3.5 py-2.5 rounded-xl bg-darkbg-800 hover:bg-slate-700 text-slate-100 text-xs sm:text-sm font-bold border border-slate-700 transition flex items-center gap-1.5">
-                        <i data-lucide="database" class="w-4 h-4 text-amberwarm-400"></i>
+                    <button type="button" onclick="toggleDataMenu()" class="px-3 py-2 rounded-xl bg-darkbg-800 hover:bg-slate-700 text-slate-100 text-xs sm:text-sm font-bold border border-slate-700 transition flex items-center gap-1.5">
+                        <span class="inline-flex items-center text-amberwarm-400" data-icon="database"></span>
                         <span>البيانات ▾</span>
                     </button>
                     <div id="data-dropdown" class="hidden absolute left-0 mt-2 w-64 rounded-2xl bg-white shadow-2xl border border-slate-200 py-2 text-slate-800 z-50">
                         <button type="button" onclick="exportDataJSON()" class="w-full text-right px-4 py-2.5 text-sm hover:bg-slate-50 flex items-center gap-2.5 text-slate-700 font-semibold">
-                            <i data-lucide="download" class="w-4 h-4 text-emerald-600"></i>
+                            <span class="inline-flex items-center text-emerald-600" data-icon="download"></span>
                             تصدير نسخة احتياطية JSON
                         </button>
                         <label class="w-full text-right px-4 py-2.5 text-sm hover:bg-slate-50 flex items-center gap-2.5 text-slate-700 font-semibold cursor-pointer">
-                            <i data-lucide="upload" class="w-4 h-4 text-blue-600"></i>
+                            <span class="inline-flex items-center text-blue-600" data-icon="upload"></span>
                             استيراد بيانات JSON
                             <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="importDataJSON(event)">
                         </label>
                         <div class="border-t border-slate-100 my-1"></div>
                         <button type="button" onclick="downloadStandaloneHTML()" class="w-full text-right px-4 py-2.5 text-sm hover:bg-amberwarm-50 flex items-center gap-2.5 text-crimson-800 font-bold">
-                            <i data-lucide="file-code-2" class="w-4 h-4 text-amberwarm-600"></i>
+                            <span class="inline-flex items-center text-amberwarm-600" data-icon="file-code"></span>
                             حفظ نسخة HTML شاملة البيانات
                         </button>
                         <div class="border-t border-slate-100 my-1"></div>
                         <button type="button" onclick="confirmResetDefaultData()" class="w-full text-right px-4 py-2.5 text-sm hover:bg-rose-50 flex items-center gap-2.5 text-rose-600 font-semibold">
-                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            <span class="inline-flex items-center" data-icon="rotate-ccw"></span>
                             إعادة ضبط البيانات الافتراضية
                         </button>
                     </div>
                 </div>
 
-                <!-- زر الاستيراد الذكي للنصوص -->
-                <button type="button" onclick="openSmartImportModal()" class="px-3.5 py-2.5 rounded-xl bg-darkbg-800 hover:bg-slate-700 text-amberwarm-400 border border-slate-700 font-bold text-xs sm:text-sm transition flex items-center gap-2">
-                    <i data-lucide="sparkles" class="w-4 h-4"></i>
-                    <span class="hidden md:inline">استيراد نص محضر</span>
+                <button type="button" onclick="openSmartImportModal()" class="px-3 py-2 rounded-xl bg-darkbg-800 hover:bg-slate-700 text-amberwarm-400 border border-slate-700 font-bold text-xs sm:text-sm transition flex items-center gap-1.5">
+                    <span class="inline-flex items-center" data-icon="sparkles"></span>
+                    <span>استيراد نص</span>
                 </button>
 
-                <!-- زر توثيق اجتماع جديد -->
-                <button type="button" onclick="openMeetingModal()" class="px-4 py-2.5 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white font-bold text-xs sm:text-sm shadow-lg shadow-crimson-900/30 border border-amberwarm-500/30 transition flex items-center gap-2 active:scale-95">
-                    <i data-lucide="plus-circle" class="w-4 h-4 text-amberwarm-400"></i>
+                <button type="button" onclick="openMeetingModal()" class="px-3.5 py-2 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white font-bold text-xs sm:text-sm shadow-lg shadow-crimson-900/30 border border-amberwarm-500/30 transition flex items-center gap-1.5 active:scale-95">
+                    <span class="inline-flex items-center text-amberwarm-400" data-icon="plus-circle"></span>
                     <span>+ توثيق اجتماع جديد</span>
                 </button>
             </div>
@@ -195,19 +184,17 @@
     </header>
 
     <!-- المحتوى الرئيسي -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 no-print">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 no-print">
 
-        <!-- بطاقات مؤشرات الأداء (KPI Cards) -->
-        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
+        <!-- بطاقات مؤشرات الأداء -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-6 sm:mb-8">
             <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm flex items-center justify-between">
                 <div>
                     <p class="text-xs font-bold text-slate-500 mb-1">إجمالي المحاضر الموثقة</p>
                     <h3 id="kpi-total-meetings" class="text-2xl font-extrabold text-darkbg-900">0</h3>
                     <p id="kpi-archived-count" class="text-xs text-slate-400 mt-1">منها 0 أرشيف سابق</p>
                 </div>
-                <div class="w-11 h-11 rounded-2xl bg-slate-100 text-darkbg-900 flex items-center justify-center shrink-0">
-                    <i data-lucide="file-text" class="w-5 h-5"></i>
-                </div>
+                <div class="w-11 h-11 rounded-2xl bg-slate-100 text-darkbg-900 flex items-center justify-center shrink-0" data-icon="file-text"></div>
             </div>
 
             <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm flex items-center justify-between">
@@ -216,9 +203,7 @@
                     <h3 id="kpi-total-depts" class="text-2xl font-extrabold text-crimson-800">12</h3>
                     <p id="kpi-merged-count" class="text-xs text-amberwarm-600 font-semibold mt-1">0 اجتماع مدمج</p>
                 </div>
-                <div class="w-11 h-11 rounded-2xl bg-red-50 text-crimson-800 flex items-center justify-center shrink-0">
-                    <i data-lucide="building-2" class="w-5 h-5"></i>
-                </div>
+                <div class="w-11 h-11 rounded-2xl bg-red-50 text-crimson-800 flex items-center justify-center shrink-0" data-icon="building"></div>
             </div>
 
             <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm flex items-center justify-between">
@@ -227,9 +212,7 @@
                     <h3 id="kpi-total-decisions" class="text-2xl font-extrabold text-teal-700">0</h3>
                     <p id="kpi-attendance-rate" class="text-xs text-teal-600 mt-1">متوسط الحضور: 0%</p>
                 </div>
-                <div class="w-11 h-11 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center shrink-0">
-                    <i data-lucide="gavel" class="w-5 h-5"></i>
-                </div>
+                <div class="w-11 h-11 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center shrink-0" data-icon="gavel"></div>
             </div>
 
             <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm flex items-center justify-between">
@@ -238,9 +221,7 @@
                     <h3 id="kpi-pending-tasks" class="text-2xl font-extrabold text-amberwarm-600">0</h3>
                     <p class="text-xs text-amberwarm-600/80 mt-1">بانتظار الإنجاز</p>
                 </div>
-                <div class="w-11 h-11 rounded-2xl bg-amberwarm-50 text-amberwarm-600 flex items-center justify-center shrink-0">
-                    <i data-lucide="clock" class="w-5 h-5"></i>
-                </div>
+                <div class="w-11 h-11 rounded-2xl bg-amberwarm-50 text-amberwarm-600 flex items-center justify-center shrink-0" data-icon="clock"></div>
             </div>
 
             <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm flex items-center justify-between">
@@ -249,42 +230,38 @@
                     <h3 id="kpi-completed-tasks" class="text-2xl font-extrabold text-emerald-600">0</h3>
                     <p id="kpi-completion-rate" class="text-xs text-emerald-600 font-semibold mt-1">نسبة الإنجاز: 0%</p>
                 </div>
-                <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                    <i data-lucide="check-circle-2" class="w-5 h-5"></i>
-                </div>
+                <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0" data-icon="check-circle"></div>
             </div>
         </section>
 
         <!-- شريط التبويبات الـ 4 الرئيسية -->
         <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 border-b border-slate-200 pb-4 mb-6">
-            <div class="flex flex-wrap items-center gap-1.5 bg-slate-200/80 p-1.5 rounded-2xl w-full xl:w-auto">
-                <button type="button" onclick="switchTab('schedule')" id="tab-btn-schedule" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-white text-darkbg-900 shadow-sm">
-                    <i data-lucide="calendar-clock" class="w-4 h-4 text-crimson-800"></i>
+            <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 bg-slate-200/80 p-1.5 rounded-2xl w-full xl:w-auto">
+                <button type="button" onclick="switchTab('schedule')" id="tab-btn-schedule" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-white text-darkbg-900 shadow-sm">
+                    <span class="inline-flex items-center text-crimson-800" data-icon="calendar"></span>
                     <span>جدول الاجتماعات والأجندة المعتمد</span>
                     <span id="badge-schedule-count" class="px-2 py-0.5 text-xs rounded-full bg-red-100 text-crimson-800 font-extrabold">12</span>
                 </button>
-                <button type="button" onclick="switchTab('meetings')" id="tab-btn-meetings" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-600 hover:text-darkbg-900">
-                    <i data-lucide="folder-kanban" class="w-4 h-4 text-teal-600"></i>
+                <button type="button" onclick="switchTab('meetings')" id="tab-btn-meetings" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-600 hover:text-darkbg-900">
+                    <span class="inline-flex items-center text-teal-600" data-icon="folder"></span>
                     <span>سجل المحاضر</span>
                     <span id="badge-meetings-count" class="px-2 py-0.5 text-xs rounded-full bg-slate-200 text-slate-700 font-bold">0</span>
                 </button>
-                <button type="button" onclick="switchTab('tasks')" id="tab-btn-tasks" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-600 hover:text-darkbg-900">
-                    <i data-lucide="list-todo" class="w-4 h-4 text-amberwarm-600"></i>
+                <button type="button" onclick="switchTab('tasks')" id="tab-btn-tasks" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-600 hover:text-darkbg-900">
+                    <span class="inline-flex items-center text-amberwarm-600" data-icon="list"></span>
                     <span>متابعة المهام والتوصيات</span>
                     <span id="badge-pending-tasks" class="px-2 py-0.5 text-xs rounded-full bg-amber-100 text-amber-800 font-bold">0</span>
                 </button>
-                <button type="button" onclick="switchTab('departments')" id="tab-btn-departments" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-600 hover:text-darkbg-900">
-                    <i data-lucide="users" class="w-4 h-4 text-indigo-600"></i>
+                <button type="button" onclick="switchTab('departments')" id="tab-btn-departments" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-600 hover:text-darkbg-900">
+                    <span class="inline-flex items-center text-indigo-600" data-icon="users"></span>
                     <span>الأقسام والموظفون</span>
                     <span id="badge-total-employees" class="px-2 py-0.5 text-xs rounded-full bg-indigo-100 text-indigo-800 font-bold">30</span>
                 </button>
             </div>
 
-            <!-- شريط البحث والفلترة (يظهر في تبويب سجل المحاضر) -->
             <div id="meetings-filters-bar" class="hidden flex flex-wrap items-center gap-2 w-full xl:w-auto">
                 <div class="relative flex-1 sm:w-52">
-                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
-                    <input type="text" id="search-input" oninput="renderMeetingsGrid()" placeholder="بحث في العناوين، القرارات..." class="w-full pr-10 pl-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-crimson-800">
+                    <input type="text" id="search-input" oninput="renderMeetingsGrid()" placeholder="بحث في العناوين، القرارات..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-crimson-800">
                 </div>
                 <select id="filter-department" onchange="renderMeetingsGrid()" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-crimson-800 max-w-[210px]">
                     <option value="all">جميع الأقسام</option>
@@ -297,11 +274,8 @@
             </div>
         </div>
 
-        <!-- ========================================================== -->
         <!-- التبويب 1: جدول الاجتماعات والأجندة المعتمد -->
-        <!-- ========================================================== -->
         <section id="view-schedule" class="fade-in space-y-6">
-            <!-- هيكل الأجندة الثابتة ذات الـ 8 بنود -->
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-4">
                     <div>
@@ -313,11 +287,11 @@
                     </div>
                     <div class="flex flex-wrap items-center gap-2.5 shrink-0">
                         <button type="button" onclick="openMergeScheduleModal()" class="px-4 py-2.5 rounded-xl bg-amberwarm-500 hover:bg-amberwarm-600 text-darkbg-950 text-xs sm:text-sm font-extrabold shadow-sm flex items-center gap-2 transition">
-                            <i data-lucide="git-merge" class="w-4 h-4"></i>
+                            <span class="inline-flex items-center" data-icon="merge"></span>
                             <span>دمج أقسام في اجتماع موحد</span>
                         </button>
                         <button type="button" onclick="openSchedulePrintModal()" class="px-4 py-2.5 rounded-xl bg-darkbg-900 hover:bg-darkbg-800 text-white text-xs sm:text-sm font-bold shadow-sm flex items-center gap-2 transition">
-                            <i data-lucide="printer" class="w-4 h-4 text-amberwarm-400"></i>
+                            <span class="inline-flex items-center text-amberwarm-400" data-icon="printer"></span>
                             <span>طباعة جدول الاجتماعات المعتمد</span>
                         </button>
                     </div>
@@ -359,30 +333,24 @@
                 </div>
             </div>
 
-            <!-- قائمة الاجتماعات الدورية المدمجة (إن وجدت) -->
             <div id="merged-meetings-section" class="hidden bg-white rounded-2xl border-2 border-amberwarm-400 shadow-sm overflow-hidden">
                 <div class="p-4 sm:p-5 bg-amberwarm-50 border-b border-amberwarm-200 flex flex-wrap items-center justify-between gap-3">
                     <div class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 rounded-xl bg-amberwarm-500 text-darkbg-950 flex items-center justify-center">
-                            <i data-lucide="git-merge" class="w-5 h-5"></i>
-                        </div>
+                        <div class="w-9 h-9 rounded-xl bg-amberwarm-500 text-darkbg-950 flex items-center justify-center" data-icon="merge"></div>
                         <div>
                             <h3 class="text-base font-extrabold text-darkbg-900">الاجتماعات الدورية المدمجة (أكثر من قسم في اجتماع موحد)</h3>
                             <p class="text-xs text-slate-600">اجتماعات مشتركة تجمع موظفي وأجندات الأقسام المدمجة معاً</p>
                         </div>
                     </div>
                 </div>
-                <div id="merged-schedule-list" class="divide-y divide-amberwarm-100">
-                    <!-- يتم حقن الاجتماعات المدمجة هنا -->
-                </div>
+                <div id="merged-schedule-list" class="divide-y divide-amberwarm-100"></div>
             </div>
 
-            <!-- جدول الأقسام الدورية -->
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                 <div class="p-5 bg-darkbg-900 text-white flex flex-wrap items-center justify-between gap-3 border-b-2 border-crimson-800">
                     <div>
                         <h2 id="schedule-main-heading" class="text-base sm:text-lg font-extrabold flex items-center gap-2">
-                            <i data-lucide="calendar-check" class="w-5 h-5 text-amberwarm-400"></i>
+                            <span class="inline-flex items-center text-amberwarm-400" data-icon="calendar"></span>
                             <span>الجدول المحدث للاجتماعات الدورية مع أقسام الشركة (12 قسماً)</span>
                         </h2>
                         <p class="text-xs text-slate-300 mt-0.5">يمكنك تعديل اليوم أو الوقت أو الدورية لأي قسم مباشرة أو بدء توثيق اجتماعه فوراً</p>
@@ -399,43 +367,31 @@
                         </select>
                     </div>
                 </div>
-
-                <div id="approved-schedule-list" class="divide-y divide-slate-200">
-                    <!-- يتم حقن بطاقات الأقسام ديناميكياً -->
-                </div>
+                <div id="approved-schedule-list" class="divide-y divide-slate-200"></div>
             </div>
         </section>
 
-        <!-- ========================================================== -->
-        <!-- التبويب 2: سجل المحاضر (Meetings Archive & Records) -->
-        <!-- ========================================================== -->
+        <!-- التبويب 2: سجل المحاضر -->
         <section id="view-meetings" class="hidden fade-in">
-            <div id="meetings-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                <!-- بطاقات المحاضر -->
-            </div>
-
+            <div id="meetings-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
             <div id="empty-meetings-state" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 p-12 text-center my-4">
-                <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4">
-                    <i data-lucide="file-search" class="w-8 h-8"></i>
-                </div>
+                <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4" data-icon="file-text"></div>
                 <h3 class="text-lg font-bold text-darkbg-900 mb-1">لا توجد محاضر موثقة حالياً</h3>
                 <p class="text-sm text-slate-500 mb-5">ابدأ بتوثيق اجتماع دوري جديد أو استورد نص محضر سابق لأرشفته في النظام.</p>
                 <div class="flex flex-wrap justify-center gap-3">
                     <button type="button" onclick="openMeetingModal()" class="px-5 py-2.5 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-sm font-bold inline-flex items-center gap-2 transition">
-                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        <span class="inline-flex items-center" data-icon="plus"></span>
                         <span>توثيق اجتماع جديد</span>
                     </button>
                     <button type="button" onclick="switchTab('schedule')" class="px-5 py-2.5 rounded-xl bg-darkbg-900 hover:bg-darkbg-800 text-white text-sm font-bold inline-flex items-center gap-2 transition">
-                        <i data-lucide="calendar-clock" class="w-4 h-4 text-amberwarm-400"></i>
+                        <span class="inline-flex items-center text-amberwarm-400" data-icon="calendar"></span>
                         <span>جدول الأقسام الدورية</span>
                     </button>
                 </div>
             </div>
         </section>
 
-        <!-- ========================================================== -->
-        <!-- التبويب 3: متابعة المهام والتوصيات (Tasks Tracker) -->
-        <!-- ========================================================== -->
+        <!-- التبويب 3: متابعة المهام والتوصيات -->
         <section id="view-tasks" class="hidden fade-in">
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                 <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-slate-50/80">
@@ -450,11 +406,10 @@
                         <button type="button" onclick="setTaskStatusFilter('completed')" id="task-pill-completed" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">مكتملة</button>
                     </div>
                 </div>
-
                 <div class="overflow-x-auto">
                     <table class="w-full text-right border-collapse">
                         <thead>
-                            <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-500 uppercase">
+                            <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-500">
                                 <th class="py-3.5 px-4">الحالة (انقر للتغيير)</th>
                                 <th class="py-3.5 px-4">المهمة / التوصية</th>
                                 <th class="py-3.5 px-4">الاجتماع والقسم</th>
@@ -463,102 +418,82 @@
                                 <th class="py-3.5 px-4">الأولوية</th>
                             </tr>
                         </thead>
-                        <tbody id="tasks-table-body" class="divide-y divide-slate-100 text-sm">
-                            <!-- صفوف المهام -->
-                        </tbody>
+                        <tbody id="tasks-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
                     </table>
                 </div>
-
                 <div id="empty-tasks-state" class="hidden p-10 text-center">
                     <p class="text-slate-500 text-sm">لا توجد مهام مسجلة حالياً.</p>
                 </div>
             </div>
         </section>
 
-        <!-- ========================================================== -->
-        <!-- التبويب 4: الأقسام والموظفون (Departments & Employees) -->
-        <!-- ========================================================== -->
+        <!-- التبويب 4: الأقسام والموظفون -->
         <section id="view-departments" class="hidden fade-in space-y-6">
             <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                     <h2 class="text-lg font-extrabold text-darkbg-900 flex items-center gap-2">
-                        <i data-lucide="network" class="w-5 h-5 text-crimson-800"></i>
+                        <span class="inline-flex items-center text-crimson-800" data-icon="building"></span>
                         <span>هيكل الأقسام ومنسوبو شركة ANDY MOON TRADING</span>
                     </h2>
                     <p class="text-xs text-slate-500 mt-1">إدارة كاملة للأقسام ومواعيدها الدورية والموظفين التابعين لكل قسم.</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2.5">
                     <button type="button" onclick="openDepartmentEditModal()" class="px-4 py-2.5 rounded-xl bg-darkbg-900 hover:bg-darkbg-800 text-white text-sm font-bold flex items-center gap-2 transition">
-                        <i data-lucide="folder-plus" class="w-4 h-4 text-amberwarm-400"></i>
+                        <span class="inline-flex items-center text-amberwarm-400" data-icon="plus"></span>
                         <span>إضافة قسم جديد</span>
                     </button>
                     <button type="button" onclick="openEmployeeModal()" class="px-4 py-2.5 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-sm font-bold flex items-center gap-2 transition shadow-sm">
-                        <i data-lucide="user-plus" class="w-4 h-4"></i>
+                        <span class="inline-flex items-center" data-icon="user-plus"></span>
                         <span>إضافة موظف</span>
                     </button>
                 </div>
             </div>
-
-            <div id="departments-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- بطاقات الأقسام والموظفين -->
-            </div>
+            <div id="departments-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
         </section>
     </main>
 
-    <!-- ====================================================================== -->
-    <!-- نافذة توثيق / تعديل محضر الاجتماع الشاملة (مع دعم دمج عدة أقسام) -->
-    <!-- ====================================================================== -->
+    <!-- نافذة توثيق / تعديل محضر الاجتماع -->
     <div id="meeting-form-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-darkbg-950/70 backdrop-blur-sm p-2 sm:p-5 no-print">
         <div class="max-w-5xl mx-auto bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-3 fade-in">
-            <!-- رأس النافذة -->
-            <div class="bg-darkbg-900 text-white px-6 py-4 flex items-center justify-between border-b-2 border-crimson-800">
+            <div class="bg-darkbg-900 text-white px-5 py-4 flex items-center justify-between border-b-2 border-crimson-800">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-crimson-800 border border-amberwarm-500/40 flex items-center justify-center text-amberwarm-400">
-                        <i data-lucide="file-edit" class="w-5 h-5"></i>
-                    </div>
+                    <div class="w-10 h-10 rounded-xl bg-crimson-800 border border-amberwarm-500/40 flex items-center justify-center text-amberwarm-400" data-icon="edit"></div>
                     <div>
                         <h2 id="form-modal-title" class="text-base sm:text-lg font-extrabold">توثيق اجتماع جديد</h2>
-                        <p class="text-xs text-slate-300">يمكنك تحديد قسم واحد أو دمج عدة أقسام معاً ليتم جلب جميع الموظفين والأجندات تلقائياً</p>
+                        <p class="text-xs text-slate-300">يمكنك تحديد قسم واحد أو دمج عدة أقسام معاً لجلب الموظفين والأجندات تلقائياً</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
                     <button type="button" onclick="openSmartImportModal()" class="px-3 py-1.5 rounded-lg bg-darkbg-800 hover:bg-slate-700 text-amberwarm-400 text-xs font-bold border border-slate-700 flex items-center gap-1.5 transition">
-                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                        <span>لصق نص محضر</span>
+                        <span class="inline-flex items-center" data-icon="sparkles"></span>
+                        <span>لصق نص</span>
                     </button>
-                    <button type="button" onclick="closeMeetingModal()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-darkbg-800 transition">
-                        <i data-lucide="x" class="w-5 h-5"></i>
-                    </button>
+                    <button type="button" onclick="closeMeetingModal()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-darkbg-800 transition" data-icon="x"></button>
                 </div>
             </div>
 
-            <form id="meeting-form" onsubmit="saveMeetingForm(event)" class="p-5 sm:p-6 space-y-6 max-h-[84vh] overflow-y-auto">
+            <form id="meeting-form" onsubmit="saveMeetingForm(event)" class="p-4 sm:p-6 space-y-6 max-h-[84vh] overflow-y-auto">
                 <input type="hidden" id="meeting-id">
 
-                <!-- 1. اختيار القسم / دمج الأقسام المتعددة -->
                 <div class="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
                         <div>
                             <h3 class="text-sm font-extrabold text-darkbg-900 flex items-center gap-2">
-                                <i data-lucide="layers" class="w-4 h-4 text-crimson-800"></i>
+                                <span class="inline-flex items-center text-crimson-800" data-icon="merge"></span>
                                 <span>اختيار القسم المعني أو دمج أكثر من قسم في اجتماع واحد</span>
                                 <span id="selected-depts-counter" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-crimson-800 text-white">0 قسم محدد</span>
                             </h3>
                             <p class="text-xs text-slate-500 mt-0.5">حدّد قسماً واحداً أو عدة أقسام وسيتم دمج موظفيها وبنود أجندتها الخاصة تلقائياً</p>
                         </div>
-                        <div class="flex items-center gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
                             <input type="text" id="dept-picker-search" oninput="filterDeptPickerPills()" placeholder="بحث سريع عن قسم..." class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-crimson-800">
                             <button type="button" onclick="selectAllFormDepartments()" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-xs font-bold text-slate-700">تحديد الكل</button>
                             <button type="button" onclick="clearAllFormDepartments()" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-300 hover:bg-rose-50 text-xs font-bold text-rose-600">إلغاء التحديد</button>
                         </div>
                     </div>
 
-                    <!-- شبكة مربعات الاختيار للأقسام (Multi-Select Pills) -->
-                    <div id="form-departments-picker" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-48 overflow-y-auto p-1">
-                        <!-- يتم توليد مربعات اختيار الأقسام هنا -->
-                    </div>
+                    <div id="form-departments-picker" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-48 overflow-y-auto p-1"></div>
 
-                    <!-- بطاقة ملخص الأقسام المختارة -->
                     <div id="selected-depts-summary-box" class="bg-white rounded-xl p-3.5 border border-amberwarm-400/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div class="space-y-1">
                             <div class="flex flex-wrap items-center gap-2">
@@ -568,19 +503,15 @@
                             <p id="dept-card-objective" class="text-xs text-slate-700 font-semibold pt-0.5">الهدف: مراجعة الأولويات وأهداف العمل</p>
                         </div>
                         <button type="button" onclick="applyMergedAgendaToForm(true)" class="px-3.5 py-2 rounded-xl bg-darkbg-900 hover:bg-darkbg-800 text-white text-xs font-bold shrink-0 flex items-center gap-1.5 transition">
-                            <i data-lucide="list-checks" class="w-4 h-4 text-amberwarm-400"></i>
+                            <span class="inline-flex items-center text-amberwarm-400" data-icon="list"></span>
                             <span>تحديث الأجندة المدمجة</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- 2. البيانات الأساسية ويوم الاجتماع -->
                 <div class="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
-                        <h3 class="text-sm font-extrabold text-darkbg-900 flex items-center gap-2">
-                            <i data-lucide="info" class="w-4 h-4 text-crimson-800"></i>
-                            <span>بيانات المحضر وموعد الانعقاد</span>
-                        </h3>
+                        <h3 class="text-sm font-extrabold text-darkbg-900">بيانات المحضر وموعد الانعقاد</h3>
                         <div class="flex items-center gap-2 bg-white px-3 py-1 rounded-xl border border-slate-200">
                             <span class="text-xs font-bold text-slate-500">نوع المحضر:</span>
                             <select id="field-record-type" class="text-xs font-extrabold text-crimson-800 bg-transparent focus:outline-none">
@@ -644,12 +575,10 @@
                     </div>
                 </div>
 
-                <!-- 3. كشف الحضور السريع لموظفي الأقسام المختارة (✓ / ✗ / !) -->
                 <div class="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200 space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
                         <div>
                             <h3 class="text-sm font-extrabold text-darkbg-900 flex items-center gap-2">
-                                <i data-lucide="users" class="w-4 h-4 text-crimson-800"></i>
                                 <span>كشف الحضور السريع لموظفي الأقسام المختارة</span>
                                 <span id="form-attendance-badge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">0/0 (0%)</span>
                             </h3>
@@ -660,106 +589,72 @@
                                 تحديد الكل حاضر ✓
                             </button>
                             <button type="button" onclick="addAttendeeRow()" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-bold flex items-center gap-1.5 transition">
-                                <i data-lucide="user-plus" class="w-3.5 h-3.5 text-crimson-800"></i>
+                                <span class="inline-flex items-center text-crimson-800" data-icon="user-plus"></span>
                                 <span>+ مشارك خارجي</span>
                             </button>
                         </div>
                     </div>
-
-                    <div id="attendees-list" class="space-y-2 max-h-72 overflow-y-auto pr-1">
-                        <!-- صفوف الحضور السريع -->
-                    </div>
+                    <div id="attendees-list" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
                 </div>
 
-                <!-- 4. جدول الأعمال (الأجندة الثابتة + البنود المدمجة للأقسام) -->
                 <div class="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200 space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
-                        <div>
-                            <h3 class="text-sm font-extrabold text-darkbg-900 flex items-center gap-2">
-                                <i data-lucide="list-ordered" class="w-4 h-4 text-crimson-800"></i>
-                                <span>جدول الأعمال (الأجندة الثابتة وبنود الأقسام المختارة)</span>
-                            </h3>
-                        </div>
+                        <h3 class="text-sm font-extrabold text-darkbg-900">جدول الأعمال (الأجندة الثابتة وبنود الأقسام المختارة)</h3>
                         <button type="button" onclick="addAgendaRow()" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-darkbg-900 text-xs font-bold flex items-center gap-1.5 transition">
-                            <i data-lucide="plus" class="w-3.5 h-3.5 text-crimson-800"></i>
+                            <span class="inline-flex items-center text-crimson-800" data-icon="plus"></span>
                             <span>إضافة بند إضافي</span>
                         </button>
                     </div>
-                    <div id="agenda-list" class="space-y-2">
-                        <!-- بنود الأجندة -->
-                    </div>
+                    <div id="agenda-list" class="space-y-2"></div>
                 </div>
 
-                <!-- 5. ملخص النقاش والقرارات المعتمدة -->
                 <div class="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200 space-y-4">
-                    <h3 class="text-sm font-extrabold text-darkbg-900 flex items-center gap-2 border-b border-slate-200 pb-2.5">
-                        <i data-lucide="file-text" class="w-4 h-4 text-crimson-800"></i>
-                        <span>ملخص النقاش والقرارات المعتمدة</span>
-                    </h3>
-
+                    <h3 class="text-sm font-extrabold text-darkbg-900 border-b border-slate-200 pb-2.5">ملخص النقاش والقرارات المعتمدة</h3>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1.5">ملخص وقائع النقاش</label>
                         <textarea id="field-summary" rows="3" placeholder="اكتب ملخصاً لأبرز ما تمت مناقشته خلال الاجتماع..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-crimson-800 focus:outline-none"></textarea>
                     </div>
-
                     <div class="space-y-2.5">
                         <div class="flex items-center justify-between">
                             <label class="text-xs font-bold text-slate-700">القرارات والتوصيات المعتمدة</label>
                             <button type="button" onclick="addDecisionRow()" class="px-3 py-1.5 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-xs font-bold flex items-center gap-1.5 transition">
-                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                <span class="inline-flex items-center" data-icon="plus"></span>
                                 <span>إضافة قرار</span>
                             </button>
                         </div>
-                        <div id="decisions-list" class="space-y-2">
-                            <!-- القرارات -->
-                        </div>
+                        <div id="decisions-list" class="space-y-2"></div>
                     </div>
                 </div>
 
-                <!-- 6. المهام والتكليفات التنفيذية -->
                 <div class="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200 space-y-3">
                     <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
-                        <h3 class="text-sm font-extrabold text-darkbg-900 flex items-center gap-2">
-                            <i data-lucide="check-square" class="w-4 h-4 text-crimson-800"></i>
-                            <span>المهام والتكليفات التنفيذية</span>
-                        </h3>
+                        <h3 class="text-sm font-extrabold text-darkbg-900">المهام والتكليفات التنفيذية</h3>
                         <button type="button" onclick="addTaskRow()" class="px-3 py-1.5 rounded-xl bg-darkbg-900 hover:bg-darkbg-800 text-white text-xs font-bold flex items-center gap-1.5 transition">
-                            <i data-lucide="plus" class="w-3.5 h-3.5 text-amberwarm-400"></i>
+                            <span class="inline-flex items-center text-amberwarm-400" data-icon="plus"></span>
                             <span>إضافة مهمة</span>
                         </button>
                     </div>
-                    <div id="tasks-list" class="space-y-2.5">
-                        <!-- المهام -->
-                    </div>
+                    <div id="tasks-list" class="space-y-2.5"></div>
                 </div>
 
-                <!-- 7. إرفاق ملفات المحاضر السابقة (PDF / Word / صور) -->
                 <div class="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200 space-y-3">
                     <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
-                        <h3 class="text-sm font-extrabold text-darkbg-900 flex items-center gap-2">
-                            <i data-lucide="paperclip" class="w-4 h-4 text-crimson-800"></i>
-                            <span>مرفقات المحضر والملفات السابقة (PDF / Word / صور)</span>
-                        </h3>
+                        <h3 class="text-sm font-extrabold text-darkbg-900">مرفقات المحضر والملفات السابقة (PDF / Word / صور)</h3>
                         <span class="text-[11px] text-slate-500">حتى 3.5 ميجابايت للملف</span>
                     </div>
-
                     <label id="file-drop-zone" class="flex flex-col items-center justify-center p-4 border-2 border-dashed border-slate-300 hover:border-crimson-800 rounded-2xl bg-white hover:bg-red-50/20 transition cursor-pointer text-center">
-                        <i data-lucide="upload-cloud" class="w-7 h-7 text-crimson-800 mb-1.5"></i>
+                        <span class="inline-flex items-center text-crimson-800 mb-1.5" data-icon="upload"></span>
                         <p class="text-xs sm:text-sm font-bold text-darkbg-900">اضغط لاختيار ملفات المحضر أو اسحبها وأفلتها هنا</p>
                         <p class="text-[11px] text-slate-400 mt-0.5">يدعم: PDF, DOC, DOCX, PNG, JPG</p>
                         <input type="file" id="meeting-attachments-input" multiple accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,application/pdf,image/*" class="hidden" onchange="handleAttachmentUpload(event)">
                     </label>
-
-                    <div id="attachments-preview-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <!-- المرفقات -->
-                    </div>
+                    <div id="attachments-preview-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
                 </div>
 
-                <!-- أزرار الحفظ -->
                 <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-200 sticky bottom-0 bg-white py-3">
                     <button type="button" onclick="closeMeetingModal()" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-bold transition">إلغاء</button>
                     <button type="submit" class="px-6 py-2.5 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-sm font-extrabold shadow-lg flex items-center gap-2 transition">
-                        <i data-lucide="save" class="w-4 h-4 text-amberwarm-400"></i>
+                        <span class="inline-flex items-center text-amberwarm-400" data-icon="check-circle"></span>
                         <span>حفظ واعتماد المحضر</span>
                     </button>
                 </div>
@@ -767,14 +662,12 @@
         </div>
     </div>
 
-    <!-- ====================================================================== -->
-    <!-- نافذة تعديل موعد / يوم / بيانات القسم أو إضافة قسم جديد -->
-    <!-- ====================================================================== -->
+    <!-- نافذة تعديل موعد / يوم / بيانات القسم أو إضافة قسم -->
     <div id="dept-edit-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-darkbg-950/70 backdrop-blur-sm p-4 no-print">
         <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 fade-in max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
                 <h3 id="dept-edit-modal-title" class="text-lg font-extrabold text-darkbg-900">تعديل موعد وبيانات القسم</h3>
-                <button type="button" onclick="closeDepartmentEditModal()" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+                <button type="button" onclick="closeDepartmentEditModal()" class="text-slate-400 hover:text-slate-700" data-icon="x"></button>
             </div>
             <form onsubmit="saveDepartmentEditForm(event)" class="space-y-4">
                 <input type="hidden" id="edit-dept-id">
@@ -833,30 +726,24 @@
         </div>
     </div>
 
-    <!-- ====================================================================== -->
-    <!-- نافذة دمج أقسام في اجتماع دوري موحد (Merge Departments Schedule Modal) -->
-    <!-- ====================================================================== -->
+    <!-- نافذة دمج أقسام في اجتماع دوري موحد -->
     <div id="merge-schedule-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-darkbg-950/70 backdrop-blur-sm p-4 no-print">
         <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl border border-slate-200 fade-in max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
                 <div class="flex items-center gap-2">
-                    <div class="w-9 h-9 rounded-xl bg-amberwarm-100 text-amberwarm-600 flex items-center justify-center">
-                        <i data-lucide="git-merge" class="w-5 h-5"></i>
-                    </div>
+                    <div class="w-9 h-9 rounded-xl bg-amberwarm-100 text-amberwarm-600 flex items-center justify-center" data-icon="merge"></div>
                     <div>
                         <h3 id="merge-modal-title" class="text-lg font-extrabold text-darkbg-900">دمج أقسام في اجتماع دوري موحد</h3>
                         <p class="text-xs text-slate-500">اختر قسمين أو أكثر لتحديد موعد دوري مشترك يجمعهم في الجدول</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeMergeScheduleModal()" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+                <button type="button" onclick="closeMergeScheduleModal()" class="text-slate-400 hover:text-slate-700" data-icon="x"></button>
             </div>
             <form onsubmit="saveMergedScheduleForm(event)" class="space-y-4">
                 <input type="hidden" id="merge-edit-id">
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1.5">اختر الأقسام المراد دمجها (قسمين على الأقل) <span class="text-rose-500">*</span></label>
-                    <div id="merge-depts-checkboxes" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-44 overflow-y-auto p-3 rounded-xl bg-slate-50 border border-slate-200">
-                        <!-- مربعات اختيار الأقسام -->
-                    </div>
+                    <div id="merge-depts-checkboxes" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-44 overflow-y-auto p-3 rounded-xl bg-slate-50 border border-slate-200"></div>
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1.5">عنوان الاجتماع المشترك <span class="text-rose-500">*</span></label>
@@ -899,61 +786,47 @@
         </div>
     </div>
 
-    <!-- ====================================================================== -->
-    <!-- نافذة معاينة وطباعة جدول الاجتماعات الدوري المعتمد (حسب أيام الأسبوع) -->
-    <!-- ====================================================================== -->
+    <!-- نافذة معاينة وطباعة جدول الاجتماعات الدوري المعتمد -->
     <div id="schedule-print-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-darkbg-950/75 backdrop-blur-sm p-3 sm:p-6">
         <div class="max-w-5xl mx-auto bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-4 fade-in">
             <div class="bg-darkbg-900 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 no-print border-b-2 border-crimson-800">
                 <div class="flex items-center gap-2.5">
-                    <i data-lucide="calendar-check" class="w-5 h-5 text-amberwarm-400"></i>
+                    <span class="inline-flex items-center text-amberwarm-400" data-icon="calendar"></span>
                     <span class="font-extrabold text-sm sm:text-base">معاينة جدول الاجتماعات الدورية المعتمد (مرتب حسب أيام الأسبوع)</span>
                 </div>
                 <div class="flex items-center gap-2">
                     <button type="button" onclick="triggerPrintSchedule()" class="px-4 py-2 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-xs sm:text-sm font-extrabold flex items-center gap-2 shadow transition">
-                        <i data-lucide="printer" class="w-4 h-4 text-amberwarm-400"></i>
+                        <span class="inline-flex items-center text-amberwarm-400" data-icon="printer"></span>
                         <span>طباعة الجدول / تصدير PDF</span>
                     </button>
-                    <button type="button" onclick="closeSchedulePrintModal()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-darkbg-800">
-                        <i data-lucide="x" class="w-5 h-5"></i>
-                    </button>
+                    <button type="button" onclick="closeSchedulePrintModal()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-darkbg-800" data-icon="x"></button>
                 </div>
             </div>
-
-            <div id="printable-schedule-area" class="p-6 sm:p-10 bg-white text-slate-900 space-y-6">
-                <!-- يتم توليد الجدول الرسمي القابل للطباعة هنا -->
-            </div>
+            <div id="printable-schedule-area" class="p-6 sm:p-10 bg-white text-slate-900 space-y-6"></div>
         </div>
     </div>
 
-    <!-- ====================================================================== -->
     <!-- نافذة معاينة وطباعة محضر الاجتماع الرسمي -->
-    <!-- ====================================================================== -->
     <div id="minutes-view-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-darkbg-950/75 backdrop-blur-sm p-3 sm:p-6">
         <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-4 fade-in">
             <div class="bg-darkbg-900 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 no-print border-b-2 border-crimson-800">
                 <div class="flex items-center gap-2.5">
-                    <i data-lucide="file-text" class="w-5 h-5 text-amberwarm-400"></i>
+                    <span class="inline-flex items-center text-amberwarm-400" data-icon="file-text"></span>
                     <span class="font-extrabold text-sm sm:text-base">معاينة محضر الاجتماع الرسمي</span>
                 </div>
                 <div class="flex items-center gap-2">
                     <button type="button" onclick="triggerPrintMinutes()" class="px-4 py-2 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-xs sm:text-sm font-extrabold flex items-center gap-2 shadow transition">
-                        <i data-lucide="printer" class="w-4 h-4 text-amberwarm-400"></i>
+                        <span class="inline-flex items-center text-amberwarm-400" data-icon="printer"></span>
                         <span>طباعة المحضر / تصدير PDF</span>
                     </button>
                     <button type="button" id="view-edit-btn" class="px-3.5 py-2 rounded-xl bg-darkbg-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-bold flex items-center gap-1.5 border border-slate-700 transition">
-                        <i data-lucide="edit-3" class="w-4 h-4"></i>
+                        <span class="inline-flex items-center" data-icon="edit"></span>
                         <span>تعديل</span>
                     </button>
-                    <button type="button" onclick="closeMinutesView()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-darkbg-800 transition">
-                        <i data-lucide="x" class="w-5 h-5"></i>
-                    </button>
+                    <button type="button" onclick="closeMinutesView()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-darkbg-800 transition" data-icon="x"></button>
                 </div>
             </div>
-
-            <div id="printable-minutes-area" class="p-6 sm:p-10 bg-white text-slate-900 space-y-6">
-                <!-- محتوى المحضر الرسمي -->
-            </div>
+            <div id="printable-minutes-area" class="p-6 sm:p-10 bg-white text-slate-900 space-y-6"></div>
         </div>
     </div>
 
@@ -962,24 +835,22 @@
         <div class="max-w-2xl mx-auto bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-8 fade-in">
             <div class="bg-darkbg-900 text-white px-6 py-4 flex items-center justify-between border-b-2 border-crimson-800">
                 <div class="flex items-center gap-2.5">
-                    <i data-lucide="sparkles" class="w-5 h-5 text-amberwarm-400"></i>
+                    <span class="inline-flex items-center text-amberwarm-400" data-icon="sparkles"></span>
                     <div>
                         <h3 class="text-base sm:text-lg font-extrabold">الاستيراد الذكي لنص محضر سابق</h3>
                         <p class="text-xs text-slate-300">الصق نص المحضر القديم وسيتم تحليله وتوزيعه تلقائياً</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeSmartImportModal()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-darkbg-800">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
+                <button type="button" onclick="closeSmartImportModal()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-darkbg-800" data-icon="x"></button>
             </div>
             <div class="p-6 space-y-4">
-                <textarea id="smart-import-textarea" rows="10" placeholder="الصق نص المحضر السابق هنا...&#10;مثال:&#10;محضر اجتماع إدارة المبيعات&#10;التاريخ: 2026-11-15&#10;القسم: إدارة المبيعات&#10;رئيس الاجتماع: مدير المبيعات&#10;القرارات:&#10;- قرار اعتماد خطة العروض الشهرية&#10;المهام:&#10;- تكليف ياسر مسيح بمراجعة جرد المعرض" class="w-full p-4 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-crimson-800 focus:outline-none leading-relaxed"></textarea>
-                <div class="flex items-center justify-between pt-2">
+                <textarea id="smart-import-textarea" rows="10" placeholder="الصق نص المحضر السابق هنا..." class="w-full p-4 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-crimson-800 focus:outline-none leading-relaxed"></textarea>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
                     <button type="button" onclick="fillSampleRawText()" class="text-xs font-bold text-crimson-800 hover:underline">إدراج نص تجريبي للاختبار</button>
                     <div class="flex items-center gap-2.5">
                         <button type="button" onclick="closeSmartImportModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-bold">إلغاء</button>
                         <button type="button" onclick="processSmartImportText()" class="px-5 py-2.5 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-sm font-extrabold flex items-center gap-2 shadow">
-                            <i data-lucide="wand-2" class="w-4 h-4 text-amberwarm-400"></i>
+                            <span class="inline-flex items-center text-amberwarm-400" data-icon="sparkles"></span>
                             <span>تحليل وتعبئة النموذج</span>
                         </button>
                     </div>
@@ -993,7 +864,7 @@
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 fade-in">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
                 <h3 id="emp-modal-title" class="text-lg font-extrabold text-darkbg-900">إضافة موظف جديد</h3>
-                <button type="button" onclick="closeEmployeeModal()" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+                <button type="button" onclick="closeEmployeeModal()" class="text-slate-400 hover:text-slate-700" data-icon="x"></button>
             </div>
             <form onsubmit="saveEmployeeForm(event)" class="space-y-4">
                 <input type="hidden" id="emp-edit-id">
@@ -1028,25 +899,21 @@
                 <span id="viewer-file-name" class="font-bold text-sm truncate">معاينة المرفق</span>
                 <div class="flex items-center gap-2 shrink-0">
                     <a id="viewer-download-link" href="#" download class="px-3.5 py-1.5 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-xs font-bold flex items-center gap-1.5">
-                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span class="inline-flex items-center" data-icon="download"></span>
                         <span>تحميل</span>
                     </a>
-                    <button type="button" onclick="closeAttachmentViewer()" class="p-2 rounded-xl text-slate-400 hover:text-white">
-                        <i data-lucide="x" class="w-5 h-5"></i>
-                    </button>
+                    <button type="button" onclick="closeAttachmentViewer()" class="p-2 rounded-xl text-slate-400 hover:text-white" data-icon="x"></button>
                 </div>
             </div>
             <div id="viewer-content-area" class="p-4 bg-slate-100 min-h-[65vh] flex items-center justify-center"></div>
         </div>
     </div>
 
-    <!-- نافذة تأكيد مخصصة -->
+    <!-- نافذة تأكيد -->
     <div id="confirm-dialog" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-darkbg-950/70 backdrop-blur-sm p-4 no-print">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 fade-in">
             <div class="flex items-center gap-3 text-rose-600 mb-3">
-                <div class="w-10 h-10 rounded-full bg-rose-50 flex items-center justify-center">
-                    <i data-lucide="alert-triangle" class="w-5 h-5"></i>
-                </div>
+                <div class="w-10 h-10 rounded-full bg-rose-50 flex items-center justify-center" data-icon="alert"></div>
                 <h3 id="confirm-title" class="text-lg font-extrabold text-darkbg-900">تأكيد الإجراء</h3>
             </div>
             <p id="confirm-message" class="text-sm text-slate-600 mb-6 leading-relaxed"></p>
@@ -1057,17 +924,55 @@
         </div>
     </div>
 
-    <!-- إشعارات Toast -->
     <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 no-print"></div>
 
     <script>
+        // أيقونات SVG محلية مستقلة تماماً عن الشبكة لتعمل على الجوال والكمبيوتر فوراً
+        const SVG_ICONS = {
+            database: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>',
+            download: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+            upload: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>',
+            'file-code': '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M10 13l-2 2 2 2"/><path d="M14 17l2-2-2-2"/></svg>',
+            'rotate-ccw': '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>',
+            sparkles: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 10.7l-5.8 1.9L12 18.4l-1.9-5.8L4 10.7l5.8-1.9z"/></svg>',
+            'plus-circle': '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>',
+            'file-text': '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+            building: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M8 10h.01M16 10h.01M12 10h.01M8 14h.01M16 14h.01M12 14h.01"/></svg>',
+            gavel: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m14.5 12.5-8 8a2.12 2.12 0 0 1-3-3l8-8"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/></svg>',
+            clock: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+            'check-circle': '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
+            calendar: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+            folder: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>',
+            list: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>',
+            users: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+            merge: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 6h8"/><path d="M12 6v6"/><path d="m7 21 5-9 5 9"/></svg>',
+            printer: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>',
+            plus: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+            'user-plus': '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>',
+            edit: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>',
+            trash: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+            x: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+            alert: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'
+        };
+
+        function getIcon(name) {
+            return SVG_ICONS[name] || '';
+        }
+
+        function hydrateStaticIcons(root = document) {
+            root.querySelectorAll('[data-icon]').forEach(el => {
+                const name = el.getAttribute('data-icon');
+                if (SVG_ICONS[name]) el.innerHTML = SVG_ICONS[name];
+            });
+        }
+
         // =====================================================================
         // 1. الثوابت وقاعدة البيانات الافتراضية الكاملة (12 قسماً و 30 موظفاً)
         // =====================================================================
         const STORAGE_KEYS = {
-            DEPARTMENTS: 'mihwar_amt_departments_v5',
-            MEETINGS: 'mihwar_amt_meetings_v5',
-            MERGED_SCHEDULES: 'mihwar_amt_merged_schedules_v5'
+            DEPARTMENTS: 'mihwar_amt_departments_v6',
+            MEETINGS: 'mihwar_amt_meetings_v6',
+            MERGED_SCHEDULES: 'mihwar_amt_merged_schedules_v6'
         };
 
         const DAYS_ORDER = ['السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
@@ -1339,7 +1244,6 @@
         const DEFAULT_MEETINGS = [];
         /* SEED_DATA_END */
 
-        // حالة التطبيق
         let departments = [];
         let mergedSchedules = [];
         let meetings = [];
@@ -1348,10 +1252,8 @@
         let currentFormSelectedDeptIds = [];
         let currentFormAttachments = [];
 
-        // =====================================================================
-        // 2. التهيئة وتحميل البيانات من LocalStorage
-        // =====================================================================
         document.addEventListener('DOMContentLoaded', () => {
+            hydrateStaticIcons();
             loadAllData();
             setupFileDragAndDrop();
             refreshUI();
@@ -1359,7 +1261,7 @@
             document.addEventListener('click', (e) => {
                 const container = document.getElementById('data-menu-container');
                 const dropdown = document.getElementById('data-dropdown');
-                if (container && !container.contains(e.target)) {
+                if (container && dropdown && !container.contains(e.target)) {
                     dropdown.classList.add('hidden');
                 }
             });
@@ -1376,7 +1278,6 @@
                 const savedMeetings = localStorage.getItem(STORAGE_KEYS.MEETINGS);
                 meetings = savedMeetings ? JSON.parse(savedMeetings) : JSON.parse(JSON.stringify(DEFAULT_MEETINGS));
             } catch (e) {
-                console.error('خطأ في تحميل البيانات:', e);
                 departments = JSON.parse(JSON.stringify(DEFAULT_DEPARTMENTS));
                 mergedSchedules = JSON.parse(JSON.stringify(DEFAULT_MERGED_SCHEDULES));
                 meetings = JSON.parse(JSON.stringify(DEFAULT_MEETINGS));
@@ -1384,39 +1285,26 @@
         }
 
         function saveDepartments() {
-            try {
-                localStorage.setItem(STORAGE_KEYS.DEPARTMENTS, JSON.stringify(departments));
-            } catch (e) {
-                showToast('تعذر حفظ بيانات الأقسام', 'error');
-            }
+            try { localStorage.setItem(STORAGE_KEYS.DEPARTMENTS, JSON.stringify(departments)); }
+            catch (e) { showToast('تعذر حفظ بيانات الأقسام', 'error'); }
         }
 
         function saveMergedSchedules() {
-            try {
-                localStorage.setItem(STORAGE_KEYS.MERGED_SCHEDULES, JSON.stringify(mergedSchedules));
-            } catch (e) {
-                showToast('تعذر حفظ الاجتماعات المدمجة', 'error');
-            }
+            try { localStorage.setItem(STORAGE_KEYS.MERGED_SCHEDULES, JSON.stringify(mergedSchedules)); }
+            catch (e) { showToast('تعذر حفظ الاجتماعات المدمجة', 'error'); }
         }
 
         function saveMeetings() {
-            try {
-                localStorage.setItem(STORAGE_KEYS.MEETINGS, JSON.stringify(meetings));
-            } catch (e) {
-                showToast('تعذر الحفظ: مساحة التخزين ممتلئة، قلل حجم المرفقات', 'error');
-            }
+            try { localStorage.setItem(STORAGE_KEYS.MEETINGS, JSON.stringify(meetings)); }
+            catch (e) { showToast('تعذر الحفظ: مساحة التخزين ممتلئة، قلل حجم المرفقات', 'error'); }
         }
 
         function refreshUI() {
             updateKPIs();
             updateDepartmentFilterOptions();
             renderCurrentView();
-            if (window.lucide) lucide.createIcons();
         }
 
-        // =====================================================================
-        // 3. تحديث مؤشرات الأداء (KPIs) والتبويبات
-        // =====================================================================
         function updateKPIs() {
             const totalMeetings = meetings.length;
             const archivedCount = meetings.filter(m => m.recordType === 'archived').length;
@@ -1458,7 +1346,7 @@
             document.getElementById('badge-pending-tasks').textContent = pendingTasks;
             document.getElementById('badge-total-employees').textContent = totalEmployees;
             document.getElementById('schedule-main-heading').innerHTML = `
-                <i data-lucide="calendar-check" class="w-5 h-5 text-amberwarm-400"></i>
+                <span class="inline-flex items-center text-amberwarm-400">${getIcon('calendar')}</span>
                 <span>الجدول المحدث للاجتماعات الدورية مع أقسام الشركة (${departments.length} قسماً)</span>
             `;
         }
@@ -1490,19 +1378,16 @@
                 const btn = document.getElementById(`tab-btn-${t}`);
                 const view = document.getElementById(`view-${t}`);
                 if (t === tab) {
-                    btn.className = 'flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-white text-darkbg-900 shadow-sm';
+                    btn.className = 'px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-white text-darkbg-900 shadow-sm';
                     view.classList.remove('hidden');
                 } else {
-                    btn.className = 'flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-600 hover:text-darkbg-900';
+                    btn.className = 'px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-600 hover:text-darkbg-900';
                     view.classList.add('hidden');
                 }
             });
 
-            if (tab === 'meetings') {
-                filtersBar.classList.remove('hidden');
-            } else {
-                filtersBar.classList.add('hidden');
-            }
+            if (tab === 'meetings') filtersBar.classList.remove('hidden');
+            else filtersBar.classList.add('hidden');
 
             renderCurrentView();
         }
@@ -1512,14 +1397,9 @@
             else if (currentTab === 'meetings') renderMeetingsGrid();
             else if (currentTab === 'tasks') renderTasksTable();
             else if (currentTab === 'departments') renderDepartmentsView();
-            if (window.lucide) lucide.createIcons();
         }
 
-        // =====================================================================
-        // 4. التبويب 1: جدول الاجتماعات الدورية والأجندة + دمج الأقسام + الطباعة
-        // =====================================================================
         function renderApprovedScheduleView() {
-            // 1) عرض الاجتماعات الدورية المدمجة
             const mergedSection = document.getElementById('merged-meetings-section');
             const mergedList = document.getElementById('merged-schedule-list');
             const dayFilter = document.getElementById('schedule-day-filter').value;
@@ -1548,14 +1428,12 @@
                             <div class="flex flex-wrap items-center gap-2 shrink-0">
                                 <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-bold text-slate-700">${totalEmps} موظف</span>
                                 <button type="button" onclick="openMergeScheduleModal('${ms.id}')" class="px-3 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-xs font-bold text-slate-700 flex items-center gap-1">
-                                    <i data-lucide="edit-2" class="w-3.5 h-3.5"></i>
+                                    <span>${getIcon('edit')}</span>
                                     <span>تعديل</span>
                                 </button>
-                                <button type="button" onclick="deleteMergedSchedule('${ms.id}')" class="p-2 rounded-xl bg-white border border-slate-200 hover:bg-rose-50 text-rose-600" title="حذف">
-                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
-                                </button>
+                                <button type="button" onclick="deleteMergedSchedule('${ms.id}')" class="p-2 rounded-xl bg-white border border-slate-200 hover:bg-rose-50 text-rose-600" title="حذف">${getIcon('trash')}</button>
                                 <button type="button" onclick="startMergedMeeting('${ms.id}')" class="px-4 py-2 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-sm">
-                                    <i data-lucide="file-plus-2" class="w-4 h-4 text-amberwarm-400"></i>
+                                    <span class="text-amberwarm-400">${getIcon('plus-circle')}</span>
                                     <span>بدء توثيق المحضر</span>
                                 </button>
                             </div>
@@ -1566,7 +1444,6 @@
                 mergedSection.classList.add('hidden');
             }
 
-            // 2) عرض جدول الأقسام الدورية
             const list = document.getElementById('approved-schedule-list');
             const filteredDepts = departments.filter(d => dayFilter === 'all' || d.day === dayFilter);
 
@@ -1586,12 +1463,12 @@
                             <div class="flex flex-wrap items-center gap-2">
                                 <span class="w-7 h-7 rounded-lg bg-darkbg-900 text-amberwarm-400 text-xs font-extrabold flex items-center justify-center shrink-0">${index + 1}</span>
                                 <h3 class="text-base font-extrabold text-darkbg-900">${escapeHTML(dept.name)}</h3>
-                                <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amberwarm-100 text-amberwarm-600 border border-amberwarm-200 flex items-center gap-1">
-                                    <i data-lucide="calendar" class="w-3 h-3"></i>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amberwarm-100 text-amberwarm-600 border border-amberwarm-200 inline-flex items-center gap-1">
+                                    ${getIcon('calendar')}
                                     ${escapeHTML(dept.day || 'السبت')}
                                 </span>
-                                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-800 flex items-center gap-1">
-                                    <i data-lucide="clock" class="w-3 h-3 text-crimson-800"></i>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-800 inline-flex items-center gap-1">
+                                    ${getIcon('clock')}
                                     ${escapeHTML(dept.timeLabel || '5:00 - 5:30 مساءً')}
                                 </span>
                                 <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${dept.frequency && dept.frequency.includes('أسبوعي (') ? 'bg-red-50 text-crimson-800 border border-red-200' : 'bg-indigo-50 text-indigo-700 border border-indigo-200'}">
@@ -1625,11 +1502,11 @@
                             </div>
                             <div class="flex flex-wrap items-center gap-2">
                                 <button type="button" onclick="openDepartmentEditModal('${dept.id}')" class="px-3 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-darkbg-900 text-xs font-bold flex items-center gap-1.5 transition">
-                                    <i data-lucide="calendar-cog" class="w-3.5 h-3.5 text-amberwarm-600"></i>
+                                    <span class="text-amberwarm-600">${getIcon('edit')}</span>
                                     <span>تعديل الموعد / اليوم</span>
                                 </button>
                                 <button type="button" onclick="startSingleDepartmentMeeting('${dept.id}')" class="px-3.5 py-2 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-xs font-extrabold shadow-sm flex items-center gap-1.5 transition">
-                                    <i data-lucide="file-plus-2" class="w-3.5 h-3.5 text-amberwarm-400"></i>
+                                    <span class="text-amberwarm-400">${getIcon('plus-circle')}</span>
                                     <span>بدء توثيق اجتماع القسم</span>
                                 </button>
                             </div>
@@ -1639,7 +1516,6 @@
             }).join('');
         }
 
-        // نافذة دمج الأقسام في اجتماع دوري موحد
         function openMergeScheduleModal(mergeId = null) {
             const modal = document.getElementById('merge-schedule-modal');
             const box = document.getElementById('merge-depts-checkboxes');
@@ -1668,13 +1544,12 @@
 
             box.innerHTML = departments.map(d => `
                 <label class="flex items-center gap-2 p-2 rounded-lg bg-white border border-slate-200 hover:border-crimson-800 cursor-pointer text-xs font-bold text-darkbg-900">
-                    <input type="checkbox" value="${d.id}" ${selectedIds.includes(d.id) ? 'checked' : ''} onchange="autoSuggestMergedTitle()" class="merge-dept-cb rounded text-crimson-800 focus:ring-crimson-800">
+                    <input type="checkbox" value="${d.id}" ${selectedIds.includes(d.id) ? 'checked' : ''} onchange="autoSuggestMergedTitle()" class="merge-dept-cb rounded text-crimson-800">
                     <span class="truncate">${escapeHTML(d.name)}</span>
                 </label>
             `).join('');
 
             modal.classList.remove('hidden');
-            if (window.lucide) lucide.createIcons();
         }
 
         function autoSuggestMergedTitle() {
@@ -1739,10 +1614,7 @@
         function startMergedMeeting(mergeId) {
             const ms = mergedSchedules.find(m => m.id === mergeId);
             if (!ms) return;
-            openMeetingModal(null, null, ms.departmentIds, {
-                title: ms.title,
-                day: ms.day
-            });
+            openMeetingModal(null, null, ms.departmentIds, { title: ms.title, day: ms.day });
         }
 
         function startSingleDepartmentMeeting(deptId) {
@@ -1756,14 +1628,9 @@
             });
         }
 
-        // =====================================================================
-        // 5. معاينة وطباعة جدول الاجتماعات الدوري المعتمد (حسب أيام الأسبوع)
-        // =====================================================================
         function openSchedulePrintModal() {
             const modal = document.getElementById('schedule-print-modal');
             const area = document.getElementById('printable-schedule-area');
-
-            // تجميع كافة البنود الدورية (الأقسام + الاجتماعات المدمجة) وترتيبها حسب أيام الأسبوع
             const scheduleEntries = [];
 
             mergedSchedules.forEach(ms => {
@@ -1796,7 +1663,6 @@
                 });
             });
 
-            // ترتيب حسب أيام الأسبوع المعتمدة
             scheduleEntries.sort((a, b) => {
                 const idxA = DAYS_ORDER.indexOf(a.day);
                 const idxB = DAYS_ORDER.indexOf(b.day);
@@ -1806,7 +1672,6 @@
             const todayFormatted = new Date().toLocaleDateString('ar-SA', { year: 'numeric', month: 'long', day: 'numeric' });
 
             area.innerHTML = `
-                <!-- ترويسة الشركة الرسمية -->
                 <div class="border-b-2 border-crimson-800 pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div class="flex items-center gap-3.5">
                         <div class="w-16 h-16 rounded-2xl bg-white flex items-center justify-center shrink-0 p-1.5 border-2 border-crimson-800">
@@ -1830,7 +1695,6 @@
                     </div>
                 </div>
 
-                <!-- جدول الاجتماعات الدورية -->
                 <div class="overflow-x-auto border border-slate-300 rounded-xl">
                     <table class="w-full text-right text-xs border-collapse">
                         <thead>
@@ -1864,7 +1728,6 @@
                     </table>
                 </div>
 
-                <!-- ملخص الأجندة الثابتة ذات الـ 8 بنود -->
                 <div class="bg-slate-50 p-4 rounded-xl border border-slate-300">
                     <h3 class="text-sm font-extrabold text-darkbg-900 mb-2">هيكل الأجندة الثابتة المعتمدة لجميع الاجتماعات الدورية (8 بنود):</h3>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-slate-800">
@@ -1879,7 +1742,6 @@
                     </div>
                 </div>
 
-                <!-- تذييل الاعتماد -->
                 <div class="pt-6 border-t border-slate-300 grid grid-cols-2 gap-8 text-center text-xs">
                     <div>
                         <p class="font-bold text-slate-500 mb-8">إعداد وتنسيق</p>
@@ -1892,10 +1754,9 @@
                         <p class="text-slate-400 mt-1">التوقيع والختم: ..............................</p>
                     </div>
                 </div>
-            </div>
+            `;
 
             modal.classList.remove('hidden');
-            if (window.lucide) lucide.createIcons();
         }
 
         function closeSchedulePrintModal() {
@@ -1908,9 +1769,6 @@
             window.print();
         }
 
-        // =====================================================================
-        // 6. نموذج توثيق / تعديل الاجتماع الشامل (دمج الأقسام + الحضور السريع)
-        // =====================================================================
         function buildMergedAgendaForDepartments(selectedDepts) {
             const specialItems = [];
             if (selectedDepts.length === 1) {
@@ -1927,9 +1785,7 @@
                 });
             }
 
-            if (specialItems.length === 0) {
-                specialItems.push('4. البنود الخاصة بطبيعة عمل القسم');
-            }
+            if (specialItems.length === 0) specialItems.push('4. البنود الخاصة بطبيعة عمل القسم');
 
             return [
                 ...STANDARD_AGENDA_TEMPLATE.before,
@@ -1952,7 +1808,7 @@
                             : 'bg-white text-darkbg-900 border-slate-200 hover:border-crimson-800'
                     }">
                         <div class="flex items-center gap-2 truncate">
-                            <input type="checkbox" value="${d.id}" ${isChecked ? 'checked' : ''} onchange="toggleFormDepartment('${d.id}')" class="rounded text-amberwarm-500 focus:ring-0">
+                            <input type="checkbox" value="${d.id}" ${isChecked ? 'checked' : ''} onchange="toggleFormDepartment('${d.id}')" class="rounded text-amberwarm-500">
                             <span class="text-xs font-bold truncate">${escapeHTML(d.name)}</span>
                         </div>
                         <span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold shrink-0 ${isChecked ? 'bg-white/20 text-amberwarm-400' : 'bg-slate-100 text-slate-600'}">
@@ -1994,7 +1850,6 @@
         function onSelectedFormDepartmentsChanged(autoUpdateMeta = true) {
             const selectedDepts = departments.filter(d => currentFormSelectedDeptIds.includes(d.id));
 
-            // تحديث بطاقة المعلومات التعريفية
             if (selectedDepts.length === 0) {
                 document.getElementById('dept-card-frequency').textContent = 'لم يتم تحديد قسم';
                 document.getElementById('dept-card-schedule').textContent = 'اختر قسماً أو أكثر أعلاه';
@@ -2032,7 +1887,6 @@
                 applyMergedAgendaToForm(false);
             }
 
-            // دمج موظفي جميع الأقسام المختارة في قائمة الحضور السريع
             const container = document.getElementById('attendees-list');
             container.innerHTML = '';
 
@@ -2053,7 +1907,6 @@
             }
 
             updateFormAttendanceStats();
-            if (window.lucide) lucide.createIcons();
         }
 
         function applyMergedAgendaToForm(notify = false) {
@@ -2064,9 +1917,7 @@
             const items = buildMergedAgendaForDepartments(selectedDepts);
             items.forEach(item => addAgendaRow(item));
 
-            if (notify) {
-                showToast('تم تحديث الأجندة الثابتة والبنود الخاصة بالأقسام المختارة', 'success');
-            }
+            if (notify) showToast('تم تحديث الأجندة الثابتة والبنود الخاصة بالأقسام المختارة', 'success');
         }
 
         function syncMeetingDayFromDate() {
@@ -2075,9 +1926,7 @@
             const d = new Date(dateVal + 'T00:00:00');
             const jsDayMap = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
             const arDay = jsDayMap[d.getDay()];
-            if (arDay) {
-                document.getElementById('field-day').value = arDay;
-            }
+            if (arDay) document.getElementById('field-day').value = arDay;
         }
 
         function openMeetingModal(meetingId = null, prefillData = null, preselectedDeptIds = null, customMeta = null) {
@@ -2175,7 +2024,6 @@
 
             updateFormAttendanceStats();
             modal.classList.remove('hidden');
-            if (window.lucide) lucide.createIcons();
         }
 
         function closeMeetingModal() {
@@ -2208,14 +2056,10 @@
                             ! معتذر
                         </button>
                     </div>
-                    <button type="button" onclick="this.closest('.attendee-row').remove(); updateFormAttendanceStats();" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg" title="حذف">
-                        <i data-lucide="trash-2" class="w-4 h-4"></i>
-                    </button>
+                    <button type="button" onclick="this.closest('.attendee-row').remove(); updateFormAttendanceStats();" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg" title="حذف">${getIcon('trash')}</button>
                 </div>
             `;
             container.appendChild(div);
-            updateFormAttendanceStats();
-            if (window.lucide) lucide.createIcons();
         }
 
         function setAttendeeRowStatus(btn, newStatus) {
@@ -2256,12 +2100,9 @@
             div.innerHTML = `
                 <span class="w-6 h-6 rounded-full bg-red-100 text-crimson-800 text-xs font-extrabold flex items-center justify-center shrink-0">•</span>
                 <input type="text" placeholder="بند جدول الأعمال..." value="${escapeHTML(value)}" class="agenda-input flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm focus:ring-1 focus:ring-crimson-800 focus:outline-none">
-                <button type="button" onclick="this.closest('.agenda-row').remove()" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg">
-                    <i data-lucide="trash-2" class="w-4 h-4"></i>
-                </button>
+                <button type="button" onclick="this.closest('.agenda-row').remove()" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg">${getIcon('trash')}</button>
             `;
             container.appendChild(div);
-            if (window.lucide) lucide.createIcons();
         }
 
         function addDecisionRow(value = '') {
@@ -2271,12 +2112,9 @@
             div.innerHTML = `
                 <span class="w-6 h-6 rounded-lg bg-darkbg-900 text-amberwarm-400 text-xs font-extrabold flex items-center justify-center shrink-0">✓</span>
                 <input type="text" placeholder="نص القرار أو التوصية..." value="${escapeHTML(value)}" class="decision-input flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:ring-1 focus:ring-crimson-800 focus:outline-none">
-                <button type="button" onclick="this.closest('.decision-row').remove()" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg">
-                    <i data-lucide="trash-2" class="w-4 h-4"></i>
-                </button>
+                <button type="button" onclick="this.closest('.decision-row').remove()" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg">${getIcon('trash')}</button>
             `;
             container.appendChild(div);
-            if (window.lucide) lucide.createIcons();
         }
 
         function addTaskRow(data = { id: '', description: '', assignee: '', dueDate: '', priority: 'medium', status: 'pending', completed: false }) {
@@ -2291,9 +2129,7 @@
             div.innerHTML = `
                 <div class="flex items-center gap-2">
                     <input type="text" placeholder="وصف المهمة المطلوب تنفيذها..." value="${escapeHTML(data.description)}" class="task-desc flex-1 px-3 py-2 rounded-lg border border-slate-200 text-sm focus:ring-1 focus:ring-crimson-800 focus:outline-none">
-                    <button type="button" onclick="this.closest('.task-row').remove()" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg">
-                        <i data-lucide="trash-2" class="w-4 h-4"></i>
-                    </button>
+                    <button type="button" onclick="this.closest('.task-row').remove()" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg">${getIcon('trash')}</button>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     <input type="text" placeholder="المسؤول عن التنفيذ" value="${escapeHTML(data.assignee)}" class="task-assignee w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs focus:ring-1 focus:ring-crimson-800 focus:outline-none">
@@ -2306,7 +2142,6 @@
                 </div>
             `;
             container.appendChild(div);
-            if (window.lucide) lucide.createIcons();
         }
 
         function saveMeetingForm(event) {
@@ -2395,9 +2230,6 @@
             refreshUI();
         }
 
-        // =====================================================================
-        // 7. سجل المحاضر ومعاينة المحضر الرسمي للطباعة
-        // =====================================================================
         function renderMeetingsGrid() {
             const grid = document.getElementById('meetings-grid');
             const emptyState = document.getElementById('empty-meetings-state');
@@ -2449,11 +2281,11 @@
 
                             <div class="space-y-1.5 text-xs text-slate-600 mb-4">
                                 <div class="flex items-center gap-2">
-                                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-crimson-800 shrink-0"></i>
+                                    <span class="text-crimson-800">${getIcon('calendar')}</span>
                                     <span><strong>${escapeHTML(m.day || '')}</strong> ${formatArabicDate(m.date)} — ${m.time}</span>
                                 </div>
                                 <div class="flex items-center gap-2">
-                                    <i data-lucide="user-check" class="w-3.5 h-3.5 text-crimson-800 shrink-0"></i>
+                                    <span class="text-crimson-800">${getIcon('users')}</span>
                                     <span class="truncate">رئيس الاجتماع: <strong class="text-slate-800">${escapeHTML(m.chair)}</strong></span>
                                 </div>
                             </div>
@@ -2476,15 +2308,11 @@
 
                         <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
                             <button type="button" onclick="openMinutesView('${m.id}')" class="flex-1 py-2 px-3 rounded-xl bg-darkbg-900 hover:bg-crimson-800 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
-                                <i data-lucide="printer" class="w-3.5 h-3.5 text-amberwarm-400"></i>
+                                <span class="text-amberwarm-400">${getIcon('printer')}</span>
                                 <span>معاينة وطباعة المحضر</span>
                             </button>
-                            <button type="button" onclick="openMeetingModal('${m.id}')" class="p-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-darkbg-900 transition" title="تعديل">
-                                <i data-lucide="edit-3" class="w-4 h-4"></i>
-                            </button>
-                            <button type="button" onclick="confirmDeleteMeeting('${m.id}')" class="p-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-rose-600 transition" title="حذف">
-                                <i data-lucide="trash-2" class="w-4 h-4"></i>
-                            </button>
+                            <button type="button" onclick="openMeetingModal('${m.id}')" class="p-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-darkbg-900 transition" title="تعديل">${getIcon('edit')}</button>
+                            <button type="button" onclick="confirmDeleteMeeting('${m.id}')" class="p-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-rose-600 transition" title="حذف">${getIcon('trash')}</button>
                         </div>
                     </article>
                 `;
@@ -2512,8 +2340,7 @@
             const totalAtt = (m.attendees || []).length;
             const attPct = totalAtt > 0 ? Math.round((presentCount / totalAtt) * 100) : 0;
 
-            const printableArea = document.getElementById('printable-minutes-area');
-            printableArea.innerHTML = `
+            document.getElementById('printable-minutes-area').innerHTML = `
                 <div class="border-b-2 border-crimson-800 pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div class="flex items-start gap-3.5">
                         <div class="w-14 h-14 rounded-2xl bg-white flex items-center justify-center shrink-0 p-1.5 border-2 border-crimson-800">
@@ -2664,7 +2491,6 @@
             `;
 
             modal.classList.remove('hidden');
-            if (window.lucide) lucide.createIcons();
         }
 
         function closeMinutesView() {
@@ -2677,9 +2503,6 @@
             window.print();
         }
 
-        // =====================================================================
-        // 8. متابعة المهام والتوصيات (Tasks Tracker)
-        // =====================================================================
         function setTaskStatusFilter(filter) {
             currentTaskFilter = filter;
             ['all', 'pending', 'overdue', 'completed'].forEach(p => {
@@ -2766,9 +2589,6 @@
             showToast('تم تحديث حالة المهمة', 'success');
         }
 
-        // =====================================================================
-        // 9. إدارة الأقسام والموظفين (Departments & Employees)
-        // =====================================================================
         function renderDepartmentsView() {
             const grid = document.getElementById('departments-grid');
             grid.innerHTML = departments.map(dept => {
@@ -2787,16 +2607,12 @@
                                 </div>
                             </div>
                             <div class="flex items-center gap-1 shrink-0">
-                                <button type="button" onclick="openDepartmentEditModal('${dept.id}')" class="p-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-amberwarm-600" title="تعديل بيانات وموعد القسم">
-                                    <i data-lucide="calendar-cog" class="w-4 h-4"></i>
-                                </button>
+                                <button type="button" onclick="openDepartmentEditModal('${dept.id}')" class="p-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-amberwarm-600" title="تعديل بيانات وموعد القسم">${getIcon('edit')}</button>
                                 <button type="button" onclick="openEmployeeModal('${dept.id}')" class="px-2.5 py-1.5 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-xs font-bold flex items-center gap-1">
-                                    <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+                                    <span>${getIcon('user-plus')}</span>
                                     <span>موظف</span>
                                 </button>
-                                <button type="button" onclick="confirmDeleteDepartment('${dept.id}')" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50" title="حذف القسم">
-                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
-                                </button>
+                                <button type="button" onclick="confirmDeleteDepartment('${dept.id}')" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50" title="حذف القسم">${getIcon('trash')}</button>
                             </div>
                         </div>
 
@@ -2815,12 +2631,8 @@
                                                 </div>
                                             </div>
                                             <div class="flex items-center gap-1">
-                                                <button type="button" onclick="openEmployeeModal('${dept.id}', '${emp.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-darkbg-900 hover:bg-slate-100" title="تعديل">
-                                                    <i data-lucide="edit-2" class="w-3.5 h-3.5"></i>
-                                                </button>
-                                                <button type="button" onclick="deleteEmployee('${dept.id}', '${emp.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50" title="حذف">
-                                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                                                </button>
+                                                <button type="button" onclick="openEmployeeModal('${dept.id}', '${emp.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-darkbg-900 hover:bg-slate-100" title="تعديل">${getIcon('edit')}</button>
+                                                <button type="button" onclick="deleteEmployee('${dept.id}', '${emp.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50" title="حذف">${getIcon('trash')}</button>
                                             </div>
                                         </div>
                                     `).join('')}
@@ -2861,7 +2673,6 @@
             }
 
             modal.classList.remove('hidden');
-            if (window.lucide) lucide.createIcons();
         }
 
         function closeDepartmentEditModal() {
@@ -2952,7 +2763,6 @@
             }
 
             document.getElementById('employee-modal').classList.remove('hidden');
-            if (window.lucide) lucide.createIcons();
         }
 
         function closeEmployeeModal() {
@@ -2996,9 +2806,6 @@
             showToast('تم حذف الموظف', 'success');
         }
 
-        // =====================================================================
-        // 10. المرفقات والاستيراد الذكي للنصوص
-        // =====================================================================
         function setupFileDragAndDrop() {
             const dropZone = document.getElementById('file-drop-zone');
             if (!dropZone) return;
@@ -3045,12 +2852,11 @@
                 <div class="flex items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-slate-200">
                     <span class="text-xs font-bold text-darkbg-900 truncate">${escapeHTML(att.name)} (${att.size})</span>
                     <div class="flex items-center gap-1 shrink-0">
-                        <button type="button" onclick="openAttachmentViewerObj(currentFormAttachments[${idx}])" class="p-1 text-slate-600 hover:text-darkbg-900"><i data-lucide="eye" class="w-4 h-4"></i></button>
-                        <button type="button" onclick="currentFormAttachments.splice(${idx}, 1); renderFormAttachments();" class="p-1 text-rose-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                        <button type="button" onclick="openAttachmentViewerObj(currentFormAttachments[${idx}])" class="px-2 py-1 text-xs font-bold text-blue-700 hover:underline">عرض</button>
+                        <button type="button" onclick="currentFormAttachments.splice(${idx}, 1); renderFormAttachments();" class="p-1 text-rose-500">${getIcon('trash')}</button>
                     </div>
                 </div>
             `).join('');
-            if (window.lucide) lucide.createIcons();
         }
 
         function openAttachmentViewerById(meetingId, attId) {
@@ -3083,7 +2889,6 @@
         function openSmartImportModal() {
             document.getElementById('smart-import-textarea').value = '';
             document.getElementById('smart-import-modal').classList.remove('hidden');
-            if (window.lucide) lucide.createIcons();
         }
 
         function closeSmartImportModal() {
@@ -3158,9 +2963,6 @@
             showToast('تم تحليل النص وتعبئة النموذج بنجاح', 'success');
         }
 
-        // =====================================================================
-        // 11. إدارة البيانات (JSON + حفظ نسخة HTML شاملة البيانات + إعادة الضبط)
-        // =====================================================================
         function toggleDataMenu() {
             document.getElementById('data-dropdown').classList.toggle('hidden');
         }
@@ -3179,7 +2981,7 @@
         function exportDataJSON() {
             document.getElementById('data-dropdown').classList.add('hidden');
             const payload = {
-                version: '5.0',
+                version: '6.0',
                 company: 'ANDY MOON TRADING',
                 exportedAt: new Date().toISOString(),
                 departments,
@@ -3243,7 +3045,6 @@
                     showToast('تعذر تضمين البيانات تلقائياً، استخدم تصدير JSON', 'error');
                 }
             } catch (err) {
-                console.error(err);
                 showToast('حدث خطأ أثناء حفظ نسخة HTML المستقلة', 'error');
             }
         }
@@ -3266,19 +3067,12 @@
             );
         }
 
-        // =====================================================================
-        // 12. أدوات مساعدة (Confirm Dialog, Toast, Formatting)
-        // =====================================================================
         function openConfirmDialog(title, message, onConfirm) {
             document.getElementById('confirm-title').textContent = title;
             document.getElementById('confirm-message').textContent = message;
             const btn = document.getElementById('confirm-yes-btn');
-            btn.onclick = () => {
-                closeConfirmDialog();
-                onConfirm();
-            };
+            btn.onclick = () => { closeConfirmDialog(); onConfirm(); };
             document.getElementById('confirm-dialog').classList.remove('hidden');
-            if (window.lucide) lucide.createIcons();
         }
 
         function closeConfirmDialog() {
@@ -3292,12 +3086,8 @@
             toast.className = `px-4 py-3 rounded-xl shadow-xl border flex items-center gap-2.5 text-xs sm:text-sm font-bold fade-in ${
                 isError ? 'bg-rose-900 text-white border-rose-700' : 'bg-darkbg-900 text-white border-crimson-800'
             }`;
-            toast.innerHTML = `
-                <i data-lucide="${isError ? 'alert-circle' : 'check-circle-2'}" class="w-4 h-4 ${isError ? 'text-rose-400' : 'text-amberwarm-400'}"></i>
-                <span>${escapeHTML(message)}</span>
-            `;
+            toast.innerHTML = `<span>${escapeHTML(message)}</span>`;
             container.appendChild(toast);
-            if (window.lucide) lucide.createIcons();
             setTimeout(() => {
                 toast.style.opacity = '0';
                 toast.style.transition = 'opacity 0.3s ease';
@@ -3309,7 +3099,7 @@
             if (!dateStr) return '';
             try {
                 const d = new Date(dateStr + 'T00:00:00');
-                return d.toLocaleDateString('ar-SA', { year: 'numeric', month: 'long', day: 'numeric' }); 
+                return d.toLocaleDateString('ar-SA', { year: 'numeric', month: 'long', day: 'numeric' });
             } catch {
                 return dateStr;
             }
