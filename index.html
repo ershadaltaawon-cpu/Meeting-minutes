@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ANDY MOON TRADING | منصة مِحْوَر لتوثيق وإدارة الاجتماعات الدورية</title>
-    <!-- خطوط عربية واضحة ودعم متجاوب -->
+    <!-- استيراد خطوط Tajawal و Cairo -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS للتصميم المتجاوب -->
+    <!-- استيراد Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -46,13 +46,11 @@
             font-family: 'Tajawal', 'Cairo', sans-serif;
             background-color: #f8fafc;
             color: #111827;
-            overflow-x: hidden;
         }
         h1, h2, h3, h4, .font-heading {
             font-family: 'Cairo', 'Tajawal', sans-serif;
         }
 
-        /* شريط تمرير ناعم */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -68,7 +66,7 @@
             background: #94a3b8;
         }
 
-        /* تنسيقات الطباعة الرسمية A4 للمحضر أو الجدول الدوري */
+        /* تنسيقات الطباعة الرسمية للمحضر أو الجدول الدوري */
         @media print {
             body * {
                 visibility: hidden;
@@ -123,32 +121,32 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col pb-24 lg:pb-0">
+<body class="min-h-screen flex flex-col pb-20 lg:pb-0">
 
     <!-- الشريط العلوي بهوية ANDY MOON TRADING -->
     <header class="bg-darkbg-900 text-white shadow-xl sticky top-0 z-30 no-print border-b-2 border-crimson-800">
         <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
             <!-- شعار الشركة وعنوان المنصة -->
             <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-2xl bg-white flex items-center justify-center shadow-md shrink-0 p-1.5 border-2 border-amberwarm-500">
-                    <svg viewBox="0 0 100 100" class="w-full h-full">
-                        <path d="M18 22 A 40 40 0 1 1 78 78" fill="none" stroke="#8B1E24" stroke-width="6.5" stroke-linecap="round"/>
-                        <text x="13" y="62" font-family="Arial, sans-serif" font-weight="900" font-size="38" fill="#8B1E24">A</text>
-                        <text x="22" y="81" font-family="Arial, sans-serif" font-weight="800" font-size="18" fill="#d97706">&amp;</text>
-                        <text x="43" y="76" font-family="Arial, sans-serif" font-weight="900" font-size="42" fill="#8B1E24">M</text>
-                    </svg>
-                </div>
+                <div class="h-12 sm:h-14 px-2.5 rounded-2xl bg-white flex items-center justify-center shadow-md shrink-0 border-2 border-amberwarm-500/80" id="header-brand-logo"></div>
                 <div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <h1 class="text-sm sm:text-lg font-extrabold tracking-wide text-white" dir="ltr">ANDY MOON TRADING</h1>
-                        <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-crimson-800 text-amberwarm-400 border border-amberwarm-500/40">منصة مِحْوَر للتوثيق</span>
+                        <span class="px-2.5 py-0.5 text-xs font-extrabold rounded-full bg-crimson-800 text-amberwarm-400 border border-amberwarm-500/40">منصة مِحْوَر للتوثيق</span>
+                        <span id="save-status-indicator" class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">محفوظ تلقائياً ✓</span>
                     </div>
-                    <p class="text-[11px] sm:text-xs text-slate-300 mt-0.5">توثيق وإدارة الاجتماعات الدورية مع أقسام الشركة</p>
+                    <p class="text-[11px] sm:text-xs text-slate-300 mt-1">توثيق وإدارة الاجتماعات الدورية مع أقسام الشركة</p>
                 </div>
             </div>
 
-            <!-- أزرار التحكم السريع -->
+            <!-- أزرار الإجراءات العلوية -->
             <div class="flex flex-wrap items-center gap-2">
+                <!-- زر إعدادات التوقيعات الافتراضية -->
+                <button type="button" onclick="openSignaturesModal()" class="min-h-[40px] px-3 py-2 rounded-xl bg-darkbg-800 hover:bg-slate-700 text-slate-100 text-xs sm:text-sm font-bold border border-slate-700 transition flex items-center gap-1.5" title="تعديل التوقيعات المعتمدة المحفوظة">
+                    <span class="inline-flex items-center text-amberwarm-400" data-icon="pen-tool"></span>
+                    <span class="hidden sm:inline">التوقيعات</span>
+                </button>
+
+                <!-- قائمة البيانات المنسدلة -->
                 <div class="relative" id="data-menu-container">
                     <button type="button" onclick="toggleDataMenu()" class="min-h-[40px] px-3 py-2 rounded-xl bg-darkbg-800 hover:bg-slate-700 text-slate-100 text-xs sm:text-sm font-bold border border-slate-700 transition flex items-center gap-1.5">
                         <span class="inline-flex items-center text-amberwarm-400" data-icon="database"></span>
@@ -177,104 +175,114 @@
                     </div>
                 </div>
 
+                <!-- زر الاستيراد الذكي للنصوص -->
                 <button type="button" onclick="openSmartImportModal()" class="min-h-[40px] px-3 py-2 rounded-xl bg-darkbg-800 hover:bg-slate-700 text-amberwarm-400 border border-slate-700 font-bold text-xs sm:text-sm transition flex items-center gap-1.5">
                     <span class="inline-flex items-center" data-icon="sparkles"></span>
-                    <span>استيراد نص</span>
+                    <span class="hidden md:inline">استيراد نص</span>
                 </button>
 
+                <!-- زر توثيق اجتماع جديد -->
                 <button type="button" onclick="openMeetingModal()" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white font-bold text-xs sm:text-sm shadow-lg shadow-crimson-900/30 border border-amberwarm-500/30 transition flex items-center gap-1.5 active:scale-95">
                     <span class="inline-flex items-center text-amberwarm-400" data-icon="plus-circle"></span>
-                    <span>+ توثيق اجتماع جديد</span>
+                    <span>+ توثيق اجتماع</span>
                 </button>
             </div>
         </div>
     </header>
 
     <!-- المحتوى الرئيسي -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-8 no-print">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-7 no-print">
 
-        <!-- بطاقات مؤشرات الأداء -->
-        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 sm:gap-4 mb-6 sm:mb-8">
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm flex items-center justify-between">
+        <!-- شريط الإحصاءات المدمج والهادئ -->
+        <section class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+            <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200/80 shadow-sm flex items-center justify-between">
                 <div>
-                    <p class="text-xs font-bold text-slate-500 mb-1">إجمالي المحاضر الموثقة</p>
-                    <h3 id="kpi-total-meetings" class="text-2xl font-extrabold text-darkbg-900">0</h3>
-                    <p id="kpi-archived-count" class="text-xs text-slate-400 mt-1">منها 0 أرشيف سابق</p>
+                    <p class="text-[11px] font-bold text-slate-500">الأقسام والاجتماعات</p>
+                    <h3 id="kpi-total-depts" class="text-xl sm:text-2xl font-extrabold text-darkbg-900 mt-0.5">12</h3>
+                    <p id="kpi-merged-count" class="text-[11px] text-amberwarm-600 font-bold mt-0.5">4 اجتماعات مدمجة</p>
                 </div>
-                <div class="w-11 h-11 rounded-2xl bg-slate-100 text-darkbg-900 flex items-center justify-center shrink-0" data-icon="file-text"></div>
+                <div class="w-10 h-10 rounded-xl bg-red-50 text-crimson-800 flex items-center justify-center shrink-0" data-icon="building"></div>
             </div>
 
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm flex items-center justify-between">
+            <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200/80 shadow-sm flex items-center justify-between">
                 <div>
-                    <p class="text-xs font-bold text-slate-500 mb-1">الأقسام الدورية والمدمجة</p>
-                    <h3 id="kpi-total-depts" class="text-2xl font-extrabold text-crimson-800">12</h3>
-                    <p id="kpi-merged-count" class="text-xs text-amberwarm-600 font-semibold mt-1">0 اجتماع مدمج</p>
+                    <p class="text-[11px] font-bold text-slate-500">المحاضر الموثقة</p>
+                    <h3 id="kpi-total-meetings" class="text-xl sm:text-2xl font-extrabold text-crimson-800 mt-0.5">0</h3>
+                    <p id="kpi-archived-count" class="text-[11px] text-slate-400 mt-0.5">منها 0 أرشيف</p>
                 </div>
-                <div class="w-11 h-11 rounded-2xl bg-red-50 text-crimson-800 flex items-center justify-center shrink-0" data-icon="building"></div>
+                <div class="w-10 h-10 rounded-xl bg-slate-100 text-darkbg-900 flex items-center justify-center shrink-0" data-icon="file-text"></div>
             </div>
 
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm flex items-center justify-between">
+            <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200/80 shadow-sm flex items-center justify-between">
                 <div>
-                    <p class="text-xs font-bold text-slate-500 mb-1">القرارات المعتمدة</p>
-                    <h3 id="kpi-total-decisions" class="text-2xl font-extrabold text-teal-700">0</h3>
-                    <p id="kpi-attendance-rate" class="text-xs text-teal-600 mt-1">متوسط الحضور: 0%</p>
+                    <p class="text-[11px] font-bold text-slate-500">القرارات المعتمدة</p>
+                    <h3 id="kpi-total-decisions" class="text-xl sm:text-2xl font-extrabold text-teal-700 mt-0.5">0</h3>
+                    <p id="kpi-attendance-rate" class="text-[11px] text-teal-600 mt-0.5">الحضور: 0%</p>
                 </div>
-                <div class="w-11 h-11 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center shrink-0" data-icon="gavel"></div>
+                <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center shrink-0" data-icon="gavel"></div>
             </div>
 
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm flex items-center justify-between">
+            <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200/80 shadow-sm flex items-center justify-between">
                 <div>
-                    <p class="text-xs font-bold text-slate-500 mb-1">المهام قيد التنفيذ</p>
-                    <h3 id="kpi-pending-tasks" class="text-2xl font-extrabold text-amberwarm-600">0</h3>
-                    <p class="text-xs text-amberwarm-600/80 mt-1">بانتظار الإنجاز</p>
+                    <p class="text-[11px] font-bold text-slate-500">المهام والتوصيات</p>
+                    <div class="flex items-baseline gap-2 mt-0.5">
+                        <h3 id="kpi-pending-tasks" class="text-xl sm:text-2xl font-extrabold text-amberwarm-600">0</h3>
+                        <span class="text-xs text-slate-400">/ منجز: <strong id="kpi-completed-tasks" class="text-emerald-600">0</strong></span>
+                    </div>
+                    <p id="kpi-completion-rate" class="text-[11px] text-emerald-600 font-semibold mt-0.5">الإنجاز: 0%</p>
                 </div>
-                <div class="w-11 h-11 rounded-2xl bg-amberwarm-50 text-amberwarm-600 flex items-center justify-center shrink-0" data-icon="clock"></div>
-            </div>
-
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm flex items-center justify-between">
-                <div>
-                    <p class="text-xs font-bold text-slate-500 mb-1">المهام المنجزة</p>
-                    <h3 id="kpi-completed-tasks" class="text-2xl font-extrabold text-emerald-600">0</h3>
-                    <p id="kpi-completion-rate" class="text-xs text-emerald-600 font-semibold mt-1">نسبة الإنجاز: 0%</p>
-                </div>
-                <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0" data-icon="check-circle"></div>
+                <div class="w-10 h-10 rounded-xl bg-amberwarm-50 text-amberwarm-600 flex items-center justify-center shrink-0" data-icon="clock"></div>
             </div>
         </section>
 
-        <!-- شريط التبويبات الـ 4 الرئيسية -->
-        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 border-b border-slate-200 pb-4 mb-6">
-            <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 bg-slate-200/80 p-1.5 rounded-2xl w-full xl:w-auto">
-                <button type="button" onclick="switchTab('schedule')" id="tab-btn-schedule" class="min-h-[42px] px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-white text-darkbg-900 shadow-sm">
+        <!-- شريط التبويبات الرئيسية -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-200 pb-4 mb-6">
+            <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 bg-slate-200/80 p-1.5 rounded-2xl w-full lg:w-auto">
+                <button type="button" onclick="switchTab('schedule')" id="tab-btn-schedule" class="min-h-[42px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-white text-darkbg-900 shadow-sm">
                     <span class="inline-flex items-center text-crimson-800" data-icon="calendar"></span>
-                    <span>جدول الاجتماعات والأجندة المعتمد</span>
+                    <span>بطاقات الأقسام والمواعيد</span>
                     <span id="badge-schedule-count" class="px-2 py-0.5 text-xs rounded-full bg-red-100 text-crimson-800 font-extrabold">12</span>
                 </button>
-                <button type="button" onclick="switchTab('meetings')" id="tab-btn-meetings" class="min-h-[42px] px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-600 hover:text-darkbg-900">
+                <button type="button" onclick="switchTab('meetings')" id="tab-btn-meetings" class="min-h-[42px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-600 hover:text-darkbg-900">
                     <span class="inline-flex items-center text-teal-600" data-icon="folder"></span>
                     <span>سجل المحاضر</span>
                     <span id="badge-meetings-count" class="px-2 py-0.5 text-xs rounded-full bg-slate-200 text-slate-700 font-bold">0</span>
                 </button>
-                <button type="button" onclick="switchTab('tasks')" id="tab-btn-tasks" class="min-h-[42px] px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-600 hover:text-darkbg-900">
+                <button type="button" onclick="switchTab('tasks')" id="tab-btn-tasks" class="min-h-[42px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-600 hover:text-darkbg-900">
                     <span class="inline-flex items-center text-amberwarm-600" data-icon="list"></span>
-                    <span>متابعة المهام والتوصيات</span>
+                    <span>متابعة المهام</span>
                     <span id="badge-pending-tasks" class="px-2 py-0.5 text-xs rounded-full bg-amber-100 text-amber-800 font-bold">0</span>
                 </button>
-                <button type="button" onclick="switchTab('departments')" id="tab-btn-departments" class="min-h-[42px] px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-600 hover:text-darkbg-900">
+                <button type="button" onclick="switchTab('departments')" id="tab-btn-departments" class="min-h-[42px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-600 hover:text-darkbg-900">
                     <span class="inline-flex items-center text-indigo-600" data-icon="users"></span>
                     <span>الأقسام والموظفون</span>
                     <span id="badge-total-employees" class="px-2 py-0.5 text-xs rounded-full bg-indigo-100 text-indigo-800 font-bold">30</span>
                 </button>
             </div>
 
-            <!-- شريط البحث والفلترة في تبويب سجل المحاضر -->
-            <div id="meetings-filters-bar" class="hidden flex flex-wrap items-center gap-2 w-full xl:w-auto">
-                <div class="relative flex-1 sm:w-52">
-                    <input type="text" id="search-input" oninput="renderMeetingsGrid()" placeholder="بحث في العناوين، القرارات..." class="w-full min-h-[40px] px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-crimson-800">
-                </div>
-                <select id="filter-department" onchange="renderMeetingsGrid()" class="min-h-[40px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-crimson-800 max-w-[210px]">
+            <!-- شريط أدوات بطاقات الأقسام -->
+            <div id="schedule-actions-bar" class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="toggleMergeMode()" id="btn-toggle-merge-mode" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-darkbg-900 text-xs font-bold flex items-center gap-1.5 transition shadow-sm">
+                    <span class="inline-flex items-center text-crimson-800" data-icon="split"></span>
+                    <span id="label-toggle-merge-mode">عرض الأقسام منفردة (بدون دمج)</span>
+                </button>
+                <button type="button" onclick="openMergeScheduleModal()" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-amberwarm-500 hover:bg-amberwarm-600 text-darkbg-950 text-xs font-extrabold shadow-sm flex items-center gap-1.5 transition">
+                    <span class="inline-flex items-center" data-icon="merge"></span>
+                    <span>دمج أقسام</span>
+                </button>
+                <button type="button" onclick="openSchedulePrintModal()" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-darkbg-900 hover:bg-darkbg-800 text-white text-xs font-bold shadow-sm flex items-center gap-1.5 transition">
+                    <span class="inline-flex items-center text-amberwarm-400" data-icon="printer"></span>
+                    <span>طباعة الجدول</span>
+                </button>
+            </div>
+
+            <!-- شريط البحث والفلترة في سجل المحاضر -->
+            <div id="meetings-filters-bar" class="hidden flex flex-wrap items-center gap-2 w-full lg:w-auto">
+                <input type="text" id="search-input" oninput="renderMeetingsGrid()" placeholder="بحث في المحاضر والقرارات..." class="flex-1 sm:w-52 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-crimson-800">
+                <select id="filter-department" onchange="renderMeetingsGrid()" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-crimson-800 max-w-[200px]">
                     <option value="all">جميع الأقسام</option>
                 </select>
-                <select id="filter-type" onchange="renderMeetingsGrid()" class="min-h-[40px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-crimson-800">
+                <select id="filter-type" onchange="renderMeetingsGrid()" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-crimson-800">
                     <option value="all">جميع السجلات</option>
                     <option value="regular">اجتماع دوري حالي</option>
                     <option value="archived">محضر سابق (أرشيف)</option>
@@ -282,126 +290,89 @@
             </div>
         </div>
 
-        <!-- التبويب 1: جدول الاجتماعات والأجندة المعتمد -->
-        <section id="view-schedule" class="fade-in space-y-6">
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-4">
-                    <div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-red-50 text-crimson-800 border border-red-200">آلية التوثيق المعتمدة</span>
-                            <h2 class="text-base sm:text-lg font-extrabold text-darkbg-900">هيكل الأجندة الثابتة للاجتماعات الدورية (8 بنود رئيسية)</h2>
-                        </div>
-                        <p class="text-xs text-slate-500 mt-1">تُدرج هذه البنود تلقائياً في كل محضر مع دمج البنود الخاصة بالقسم أو الأقسام المختارة في البند رقم (4).</p>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-                        <button type="button" onclick="openMergeScheduleModal()" class="min-h-[40px] px-4 py-2.5 rounded-xl bg-amberwarm-500 hover:bg-amberwarm-600 text-darkbg-950 text-xs sm:text-sm font-extrabold shadow-sm flex items-center gap-2 transition">
-                            <span class="inline-flex items-center" data-icon="merge"></span>
-                            <span>دمج أقسام في اجتماع موحد</span>
-                        </button>
-                        <button type="button" onclick="openSchedulePrintModal()" class="min-h-[40px] px-4 py-2.5 rounded-xl bg-darkbg-900 hover:bg-darkbg-800 text-white text-xs sm:text-sm font-bold shadow-sm flex items-center gap-2 transition">
-                            <span class="inline-flex items-center text-amberwarm-400" data-icon="printer"></span>
-                            <span>طباعة جدول الاجتماعات المعتمد</span>
-                        </button>
-                    </div>
+        <!-- ========================================================== -->
+        <!-- التبويب 1: بطاقات أقسام الشركة ومواعيد الاجتماعات الدورية -->
+        <!-- ========================================================== -->
+        <section id="view-schedule" class="fade-in space-y-5">
+            <!-- شريط فلترة سريع للأيام + البحث + زر الأجندة الثابتة -->
+            <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0" id="day-filter-pills">
+                    <button type="button" onclick="setScheduleDayFilter('all')" data-day="all" class="day-pill shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-darkbg-900 text-white transition">الكل</button>
+                    <button type="button" onclick="setScheduleDayFilter('السبت')" data-day="السبت" class="day-pill shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">السبت</button>
+                    <button type="button" onclick="setScheduleDayFilter('الأحد')" data-day="الأحد" class="day-pill shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">الأحد</button>
+                    <button type="button" onclick="setScheduleDayFilter('الإثنين')" data-day="الإثنين" class="day-pill shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">الإثنين</button>
+                    <button type="button" onclick="setScheduleDayFilter('الثلاثاء')" data-day="الثلاثاء" class="day-pill shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">الثلاثاء</button>
+                    <button type="button" onclick="setScheduleDayFilter('الأربعاء')" data-day="الأربعاء" class="day-pill shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">الأربعاء</button>
+                    <button type="button" onclick="setScheduleDayFilter('الخميس')" data-day="الخميس" class="day-pill shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">الخميس</button>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                        <span class="inline-block px-2 py-0.5 rounded bg-darkbg-900 text-white font-bold mb-1.5">البند 1</span>
-                        <p class="font-bold text-darkbg-900">الترحيب بالحضور وتسجيل الحضور والغياب رسمياً</p>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                        <span class="inline-block px-2 py-0.5 rounded bg-darkbg-900 text-white font-bold mb-1.5">البند 2</span>
-                        <p class="font-bold text-darkbg-900">متابعة محضر الاجتماع السابق ومراجعة القرارات والمهام السابقة ونسبة إنجازها</p>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                        <span class="inline-block px-2 py-0.5 rounded bg-darkbg-900 text-white font-bold mb-1.5">البند 3</span>
-                        <p class="font-bold text-darkbg-900">مراجعة مؤشرات الأداء وعرض نتائج القسم الشهرية / الأسبوعية مقارنة بالمستهدف</p>
-                    </div>
-                    <div class="p-3 rounded-xl bg-amberwarm-50 border border-amberwarm-400">
-                        <span class="inline-block px-2 py-0.5 rounded bg-crimson-800 text-white font-bold mb-1.5">البند 4 (متغير حسب القسم)</span>
-                        <p class="font-bold text-crimson-900">البنود الخاصة بطبيعة عمل القسم / الأقسام المختارة</p>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                        <span class="inline-block px-2 py-0.5 rounded bg-darkbg-900 text-white font-bold mb-1.5">البند 5</span>
-                        <p class="font-bold text-darkbg-900">التحديات والمعوقات (مناقشة الصعوبات الحالية وسبل الحل)</p>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                        <span class="inline-block px-2 py-0.5 rounded bg-darkbg-900 text-white font-bold mb-1.5">البند 6</span>
-                        <p class="font-bold text-darkbg-900">المبادرات والمهام الجديدة (تحديد مهام جديدة مع تعيين المسؤول والموعد النهائي)</p>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                        <span class="inline-block px-2 py-0.5 rounded bg-darkbg-900 text-white font-bold mb-1.5">البند 7</span>
-                        <p class="font-bold text-darkbg-900">ما يستجد من أعمال وأي مواضيع إضافية خارج جدول الأعمال</p>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                        <span class="inline-block px-2 py-0.5 rounded bg-darkbg-900 text-white font-bold mb-1.5">البند 8</span>
-                        <p class="font-bold text-darkbg-900">الختام وتلخيص القرارات وتحديد موعد الاجتماع القادم</p>
-                    </div>
+                <div class="flex items-center gap-2">
+                    <input type="text" id="cards-search-input" oninput="renderApprovedScheduleView()" placeholder="ابحث باسم القسم..." class="w-full sm:w-48 px-3.5 py-1.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-crimson-800">
+                    <button type="button" onclick="toggleStandardAgendaDrawer()" class="shrink-0 px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-crimson-800 border border-red-200 text-xs font-bold flex items-center gap-1.5 transition">
+                        <span class="inline-flex items-center" data-icon="list"></span>
+                        <span>الأجندة الثابتة (8)</span>
+                    </button>
                 </div>
             </div>
 
-            <!-- الاجتماعات الدورية المدمجة -->
-            <div id="merged-meetings-section" class="hidden bg-white rounded-2xl border-2 border-amberwarm-400 shadow-sm overflow-hidden">
-                <div class="p-4 sm:p-5 bg-amberwarm-50 border-b border-amberwarm-200 flex flex-wrap items-center justify-between gap-3">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 rounded-xl bg-amberwarm-500 text-darkbg-950 flex items-center justify-center" data-icon="merge"></div>
-                        <div>
-                            <h3 class="text-base font-extrabold text-darkbg-900">الاجتماعات الدورية المدمجة (أكثر من قسم في اجتماع موحد)</h3>
-                            <p class="text-xs text-slate-600">اجتماعات مشتركة تجمع موظفي وأجندات الأقسام المدمجة معاً</p>
-                        </div>
-                    </div>
+            <!-- لوحة الأجندة الثابتة (مطوية افتراضياً لتبسيط الواجهة) -->
+            <div id="standard-agenda-drawer" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 fade-in">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-3">
+                    <h3 class="text-sm font-extrabold text-darkbg-900">هيكل الأجندة الثابتة للاجتماعات الدورية (8 بنود رئيسية)</h3>
+                    <button type="button" onclick="toggleStandardAgendaDrawer()" class="text-slate-400 hover:text-slate-700" data-icon="x"></button>
                 </div>
-                <div id="merged-schedule-list" class="divide-y divide-amberwarm-100"></div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80"><strong class="text-crimson-800">1.</strong> الترحيب بالحضور وتسجيل الحضور والغياب رسمياً</div>
+                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80"><strong class="text-crimson-800">2.</strong> متابعة محضر الاجتماع السابق ومراجعة القرارات والمهام ونسبة إنجازها</div>
+                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80"><strong class="text-crimson-800">3.</strong> مراجعة مؤشرات الأداء وعرض نتائج القسم مقارنة بالمستهدف</div>
+                    <div class="p-2.5 rounded-xl bg-amberwarm-50 border border-amberwarm-400"><strong class="text-crimson-800">4.</strong> البنود الخاصة بطبيعة عمل القسم / الأقسام المختارة</div>
+                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80"><strong class="text-crimson-800">5.</strong> التحديات والمعوقات (مناقشة الصعوبات الحالية وسبل الحل)</div>
+                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80"><strong class="text-crimson-800">6.</strong> المبادرات والمهام الجديدة (تحديد المسؤول والموعد النهائي)</div>
+                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80"><strong class="text-crimson-800">7.</strong> ما يستجد من أعمال وأي مواضيع إضافية خارج جدول الأعمال</div>
+                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80"><strong class="text-crimson-800">8.</strong> الختام وتلخيص القرارات وتحديد موعد الاجتماع القادم</div>
+                </div>
             </div>
 
-            <!-- جدول الأقسام الدورية -->
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                <div class="p-4 sm:p-5 bg-darkbg-900 text-white flex flex-wrap items-center justify-between gap-3 border-b-2 border-crimson-800">
-                    <div>
-                        <h2 id="schedule-main-heading" class="text-base sm:text-lg font-extrabold flex items-center gap-2">
-                            <span class="inline-flex items-center text-amberwarm-400" data-icon="calendar"></span>
-                            <span>الجدول المحدث للاجتماعات الدورية مع أقسام الشركة (12 قسماً)</span>
-                        </h2>
-                        <p class="text-xs text-slate-300 mt-0.5">يمكنك تعديل اليوم أو الوقت أو الدورية لأي قسم مباشرة أو بدء توثيق اجتماعه فوراً</p>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <select id="schedule-day-filter" onchange="renderApprovedScheduleView()" class="min-h-[38px] px-3 py-2 rounded-xl bg-darkbg-800 text-white border border-slate-700 text-xs font-bold focus:outline-none">
-                            <option value="all">جميع أيام الأسبوع</option>
-                            <option value="السبت">السبت</option>
-                            <option value="الأحد">الأحد</option>
-                            <option value="الإثنين">الإثنين</option>
-                            <option value="الثلاثاء">الثلاثاء</option>
-                            <option value="الأربعاء">الأربعاء</option>
-                            <option value="الخميس">الخميس</option>
-                        </select>
-                    </div>
+            <!-- تنبيه حالة وضع العرض (مدمج أو منفرد) -->
+            <div id="merge-mode-banner" class="bg-amberwarm-50 border border-amberwarm-300 rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-2 text-darkbg-900 font-bold">
+                    <span class="inline-flex items-center text-amberwarm-600" data-icon="merge"></span>
+                    <span id="merge-mode-status-text">وضع الاجتماعات المدمجة مفعّل: تظهر الاجتماعات المشتركة للأقسام المدمجة مع إمكانية فك الدمج أو عقد اجتماع منفرد في أي وقت.</span>
                 </div>
-                <div id="approved-schedule-list" class="divide-y divide-slate-200"></div>
+                <button type="button" onclick="toggleMergeMode()" class="text-crimson-800 font-extrabold underline hover:text-crimson-700" id="merge-mode-quick-link">التبديل إلى العرض بدون دمج</button>
+            </div>
+
+            <!-- شبكة بطاقات الأقسام والاجتماعات الدورية -->
+            <div id="approved-schedule-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                <!-- يتم توليد البطاقات ديناميكياً هنا -->
             </div>
         </section>
 
-        <!-- التبويب 2: سجل المحاضر -->
+        <!-- ========================================================== -->
+        <!-- التبويب 2: سجل المحاضر (Meetings Archive & Records) -->
+        <!-- ========================================================== -->
         <section id="view-meetings" class="hidden fade-in">
             <div id="meetings-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-            <div id="empty-meetings-state" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 p-10 sm:p-12 text-center my-4">
+            <div id="empty-meetings-state" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 p-12 text-center my-4">
                 <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4" data-icon="file-text"></div>
                 <h3 class="text-lg font-bold text-darkbg-900 mb-1">لا توجد محاضر موثقة حالياً</h3>
-                <p class="text-sm text-slate-500 mb-5">ابدأ بتوثيق اجتماع دوري جديد أو استورد نص محضر سابق لأرشفته في النظام.</p>
+                <p class="text-sm text-slate-500 mb-5">ابدأ بتوثيق اجتماع دوري من بطاقات الأقسام أو استورد نص محضر سابق.</p>
                 <div class="flex flex-wrap justify-center gap-3">
-                    <button type="button" onclick="openMeetingModal()" class="min-h-[42px] px-5 py-2.5 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-sm font-bold inline-flex items-center gap-2 transition">
+                    <button type="button" onclick="openMeetingModal()" class="px-5 py-2.5 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-sm font-bold inline-flex items-center gap-2 transition">
                         <span class="inline-flex items-center" data-icon="plus"></span>
                         <span>توثيق اجتماع جديد</span>
                     </button>
-                    <button type="button" onclick="switchTab('schedule')" class="min-h-[42px] px-5 py-2.5 rounded-xl bg-darkbg-900 hover:bg-darkbg-800 text-white text-sm font-bold inline-flex items-center gap-2 transition">
+                    <button type="button" onclick="switchTab('schedule')" class="px-5 py-2.5 rounded-xl bg-darkbg-900 hover:bg-darkbg-800 text-white text-sm font-bold inline-flex items-center gap-2 transition">
                         <span class="inline-flex items-center text-amberwarm-400" data-icon="calendar"></span>
-                        <span>جدول الأقسام الدورية</span>
+                        <span>بطاقات الأقسام</span>
                     </button>
                 </div>
             </div>
         </section>
 
-        <!-- التبويب 3: متابعة المهام والتوصيات -->
+        <!-- ========================================================== -->
+        <!-- التبويب 3: متابعة المهام والتوصيات (Tasks Tracker) -->
+        <!-- ========================================================== -->
         <section id="view-tasks" class="hidden fade-in">
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                 <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-slate-50/80">
@@ -417,7 +388,7 @@
                     </div>
                 </div>
                 <div class="overflow-x-auto">
-                    <table class="w-full text-right border-collapse min-w-[600px]">
+                    <table class="w-full text-right border-collapse min-w-[640px]">
                         <thead>
                             <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-500">
                                 <th class="py-3.5 px-4">الحالة (انقر للتغيير)</th>
@@ -437,9 +408,11 @@
             </div>
         </section>
 
-        <!-- التبويب 4: الأقسام والموظفون -->
+        <!-- ========================================================== -->
+        <!-- التبويب 4: الأقسام والموظفون (Departments & Employees) -->
+        <!-- ========================================================== -->
         <section id="view-departments" class="hidden fade-in space-y-6">
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                     <h2 class="text-lg font-extrabold text-darkbg-900 flex items-center gap-2">
                         <span class="inline-flex items-center text-crimson-800" data-icon="building"></span>
@@ -448,34 +421,153 @@
                     <p class="text-xs text-slate-500 mt-1">إدارة كاملة للأقسام ومواعيدها الدورية والموظفين التابعين لكل قسم.</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2.5">
-                    <button type="button" onclick="openDepartmentEditModal()" class="min-h-[40px] px-4 py-2.5 rounded-xl bg-darkbg-900 hover:bg-darkbg-800 text-white text-sm font-bold flex items-center gap-2 transition">
+                    <button type="button" onclick="openDepartmentEditModal()" class="min-h-[40px] px-4 py-2 rounded-xl bg-darkbg-900 hover:bg-darkbg-800 text-white text-sm font-bold flex items-center gap-2 transition">
                         <span class="inline-flex items-center text-amberwarm-400" data-icon="plus"></span>
                         <span>إضافة قسم جديد</span>
                     </button>
-                    <button type="button" onclick="openEmployeeModal()" class="min-h-[40px] px-4 py-2.5 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-sm font-bold flex items-center gap-2 transition shadow-sm">
+                    <button type="button" onclick="openEmployeeModal()" class="min-h-[40px] px-4 py-2 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-sm font-bold flex items-center gap-2 transition shadow-sm">
                         <span class="inline-flex items-center" data-icon="user-plus"></span>
                         <span>إضافة موظف</span>
                     </button>
                 </div>
             </div>
-            <div id="departments-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+            <div id="departments-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
         </section>
     </main>
 
-    <!-- شريط تنقل سفلي ثابت على الجوال لسهولة الوصول السريع -->
-    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-darkbg-950/95 backdrop-blur-md text-white border-t border-slate-800 px-2 py-1.5 no-print shadow-2xl">
-        <div class="grid grid-cols-4 gap-1 text-[11px] font-bold">
-            <button type="button" onclick="switchTab('schedule')" id="mob-nav-schedule" class="min-h-[46px] px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-amberwarm-400 bg-white/10 transition"></button>
-            <button type="button" onclick="switchTab('meetings')" id="mob-nav-meetings" class="min-h-[46px] px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-400 transition"></button>
-            <button type="button" onclick="switchTab('tasks')" id="mob-nav-tasks" class="min-h-[46px] px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-400 transition"></button>
-            <button type="button" onclick="switchTab('departments')" id="mob-nav-departments" class="min-h-[46px] px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-400 transition"></button>
+    <!-- شريط تنقل سفلي ثابت للجوال (Bottom Navigation Bar) -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-darkbg-900/95 backdrop-blur-md border-t border-slate-800 px-2 py-1.5 no-print shadow-2xl">
+        <div class="grid grid-cols-4 gap-1 text-center">
+            <button type="button" onclick="switchTab('schedule')" id="mob-nav-schedule" class="py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-amberwarm-400 bg-white/10">
+                <span data-icon="calendar"></span>
+                <span class="text-[10px] font-bold">الأقسام</span>
+            </button>
+            <button type="button" onclick="switchTab('meetings')" id="mob-nav-meetings" class="py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-400">
+                <span data-icon="folder"></span>
+                <span class="text-[10px] font-bold">المحاضر</span>
+            </button>
+            <button type="button" onclick="switchTab('tasks')" id="mob-nav-tasks" class="py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-400">
+                <span data-icon="list"></span>
+                <span class="text-[10px] font-bold">المهام</span>
+            </button>
+            <button type="button" onclick="switchTab('departments')" id="mob-nav-departments" class="py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-400">
+                <span data-icon="users"></span>
+                <span class="text-[10px] font-bold">الموظفون</span>
+            </button>
         </div>
     </nav>
 
+    <!-- ====================================================================== -->
+    <!-- نافذة إعدادات التوقيعات الافتراضية المحفوظة -->
+    <!-- ====================================================================== -->
+    <div id="signatures-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-darkbg-950/70 backdrop-blur-sm p-3 sm:p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200 fade-in">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                <div class="flex items-center gap-2">
+                    <div class="w-9 h-9 rounded-xl bg-amberwarm-100 text-amberwarm-600 flex items-center justify-center" data-icon="pen-tool"></div>
+                    <div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-darkbg-900">التوقيعات الافتراضية المعتمدة</h3>
+                        <p class="text-[11px] text-slate-500">تُحفظ تلقائياً وتُدرج في كل اجتماع جديد والجدول المعتمد</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeSignaturesModal()" class="text-slate-400 hover:text-slate-700" data-icon="x"></button>
+            </div>
+            <form onsubmit="saveSignaturesForm(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">رئيس الاجتماع الافتراضي</label>
+                    <input type="text" id="sig-default-chair" placeholder="مثال: أ. محمود العرب - المدير العام" class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:ring-2 focus:ring-crimson-800 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">مقرر الاجتماع الافتراضي</label>
+                    <input type="text" id="sig-default-secretary" placeholder="مثال: مقرر لجنة الاجتماعات الدورية" class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:ring-2 focus:ring-crimson-800 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">جهة الاعتماد في الجدول الدوري</label>
+                    <input type="text" id="sig-default-approver" placeholder="مثال: الإدارة العليا - ANDY MOON TRADING" class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:ring-2 focus:ring-crimson-800 focus:outline-none">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeSignaturesModal()" class="min-h-[40px] px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-bold">إلغاء</button>
+                    <button type="submit" class="min-h-[40px] px-5 py-2 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-sm font-extrabold">حفظ التوقيعات</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ====================================================================== -->
+    <!-- نافذة عرض تفاصيل وأجندة القسم عند الضغط على بطاقته -->
+    <!-- ====================================================================== -->
+    <div id="dept-details-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-darkbg-950/70 backdrop-blur-sm p-3 sm:p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl border border-slate-200 fade-in max-h-[88vh] overflow-y-auto">
+            <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3.5 mb-4">
+                <div>
+                    <span id="detail-modal-badge" class="inline-block px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-red-50 text-crimson-800 mb-1">تفاصيل القسم</span>
+                    <h3 id="detail-modal-title" class="text-lg font-extrabold text-darkbg-900">اسم القسم</h3>
+                    <p id="detail-modal-schedule" class="text-xs font-bold text-amberwarm-600 mt-1">اليوم والوقت</p>
+                </div>
+                <button type="button" onclick="closeDeptDetailsModal()" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100" data-icon="x"></button>
+            </div>
+            <div id="detail-modal-body" class="space-y-4 text-sm"></div>
+            <div id="detail-modal-footer" class="flex flex-wrap items-center justify-end gap-2 pt-4 mt-4 border-t border-slate-100"></div>
+        </div>
+    </div>
+
+    <!-- ====================================================================== -->
+    <!-- نافذة إرسال تذكير الاجتماع عبر واتساب -->
+    <!-- ====================================================================== -->
+    <div id="whatsapp-reminder-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-darkbg-950/70 backdrop-blur-sm p-3 sm:p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-200 fade-in max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center" data-icon="whatsapp"></div>
+                    <div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-darkbg-900">إرسال تذكير اجتماع عبر واتساب</h3>
+                        <p id="wa-modal-subtitle" class="text-xs text-slate-500">معاينة وتعديل رسالة التذكير قبل الإرسال</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeWhatsAppModal()" class="text-slate-400 hover:text-slate-700" data-icon="x"></button>
+            </div>
+
+            <div class="space-y-4">
+                <input type="hidden" id="wa-target-type">
+                <input type="hidden" id="wa-target-id">
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">رقم واتساب القسم / المسؤول (اختياري - مع رمز الدولة مثل 973XXXXXXXX)</label>
+                    <div class="flex gap-2">
+                        <input type="tel" id="wa-phone-input" dir="ltr" placeholder="9733XXXXXXX" class="flex-1 min-h-[40px] px-3.5 py-2 rounded-xl border border-slate-300 text-sm text-left focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                        <button type="button" onclick="saveWhatsAppPhoneForTarget()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold shrink-0">حفظ الرقم</button>
+                    </div>
+                    <p class="text-[11px] text-slate-400 mt-1">إذا تركت الرقم فارغاً، سيفتح واتساب لتختار الشخص أو المجموعة مباشرة.</p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">نص رسالة التذكير</label>
+                    <textarea id="wa-message-textarea" rows="9" class="w-full p-3.5 rounded-xl border border-slate-300 text-xs sm:text-sm leading-relaxed focus:ring-2 focus:ring-emerald-600 focus:outline-none bg-slate-50"></textarea>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                    <button type="button" onclick="copyWhatsAppMessage()" class="min-h-[40px] px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-bold flex items-center gap-1.5">
+                        <span data-icon="copy"></span>
+                        <span>نسخ النص</span>
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="closeWhatsAppModal()" class="min-h-[40px] px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs sm:text-sm font-bold">إغلاق</button>
+                        <button type="button" onclick="sendWhatsAppNow()" class="min-h-[40px] px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold shadow flex items-center gap-2">
+                            <span data-icon="whatsapp"></span>
+                            <span>إرسال عبر واتساب</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====================================================================== -->
     <!-- نافذة توثيق / تعديل محضر الاجتماع -->
+    <!-- ====================================================================== -->
     <div id="meeting-form-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-darkbg-950/70 backdrop-blur-sm p-2 sm:p-5 no-print">
         <div class="max-w-5xl mx-auto bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-3 fade-in">
-            <div class="bg-darkbg-900 text-white px-4 sm:px-5 py-4 flex items-center justify-between border-b-2 border-crimson-800">
+            <div class="bg-darkbg-900 text-white px-5 py-4 flex items-center justify-between border-b-2 border-crimson-800">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-crimson-800 border border-amberwarm-500/40 flex items-center justify-center text-amberwarm-400" data-icon="edit"></div>
                     <div>
@@ -484,7 +576,7 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button type="button" onclick="openSmartImportModal()" class="min-h-[36px] px-3 py-1.5 rounded-lg bg-darkbg-800 hover:bg-slate-700 text-amberwarm-400 text-xs font-bold border border-slate-700 flex items-center gap-1.5 transition">
+                    <button type="button" onclick="openSmartImportModal()" class="px-3 py-1.5 rounded-lg bg-darkbg-800 hover:bg-slate-700 text-amberwarm-400 text-xs font-bold border border-slate-700 flex items-center gap-1.5 transition">
                         <span class="inline-flex items-center" data-icon="sparkles"></span>
                         <span>لصق نص</span>
                     </button>
@@ -498,17 +590,16 @@
                 <div class="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
                         <div>
-                            <h3 class="text-sm font-extrabold text-darkbg-900 flex flex-wrap items-center gap-2">
+                            <h3 class="text-sm font-extrabold text-darkbg-900 flex items-center gap-2">
                                 <span class="inline-flex items-center text-crimson-800" data-icon="merge"></span>
                                 <span>اختيار القسم المعني أو دمج أكثر من قسم في اجتماع واحد</span>
                                 <span id="selected-depts-counter" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-crimson-800 text-white">0 قسم محدد</span>
                             </h3>
-                            <p class="text-xs text-slate-500 mt-0.5">حدّد قسماً واحداً أو عدة أقسام وسيتم دمج موظفيها وبنود أجندتها الخاصة تلقائياً</p>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
-                            <input type="text" id="dept-picker-search" oninput="filterDeptPickerPills()" placeholder="بحث سريع عن قسم..." class="min-h-[36px] px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-crimson-800">
-                            <button type="button" onclick="selectAllFormDepartments()" class="min-h-[36px] px-2.5 py-1.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-xs font-bold text-slate-700">تحديد الكل</button>
-                            <button type="button" onclick="clearAllFormDepartments()" class="min-h-[36px] px-2.5 py-1.5 rounded-xl bg-white border border-slate-300 hover:bg-rose-50 text-xs font-bold text-rose-600">إلغاء التحديد</button>
+                            <input type="text" id="dept-picker-search" oninput="filterDeptPickerPills()" placeholder="بحث سريع عن قسم..." class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-crimson-800">
+                            <button type="button" onclick="selectAllFormDepartments()" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-xs font-bold text-slate-700">تحديد الكل</button>
+                            <button type="button" onclick="clearAllFormDepartments()" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-300 hover:bg-rose-50 text-xs font-bold text-rose-600">إلغاء التحديد</button>
                         </div>
                     </div>
 
@@ -518,11 +609,11 @@
                         <div class="space-y-1">
                             <div class="flex flex-wrap items-center gap-2">
                                 <span id="dept-card-frequency" class="px-2.5 py-0.5 rounded-md text-xs font-extrabold bg-red-50 text-crimson-800 border border-red-200">أسبوعي</span>
-                                <span id="dept-card-schedule" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-amberwarm-50 text-amberwarm-600 border border-amberwarm-200">السبت 5:00 - 5:30 مساءً</span>
+                                <span id="dept-card-schedule" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-amberwarm-50 text-amberwarm-600 border border-amberwarm-200">السبت 6:00 - 6:30 مساءً</span>
                             </div>
                             <p id="dept-card-objective" class="text-xs text-slate-700 font-semibold pt-0.5">الهدف: مراجعة الأولويات وأهداف العمل</p>
                         </div>
-                        <button type="button" onclick="applyMergedAgendaToForm(true)" class="min-h-[38px] px-3.5 py-2 rounded-xl bg-darkbg-900 hover:bg-darkbg-800 text-white text-xs font-bold shrink-0 flex items-center justify-center gap-1.5 transition">
+                        <button type="button" onclick="applyMergedAgendaToForm(true)" class="px-3.5 py-2 rounded-xl bg-darkbg-900 hover:bg-darkbg-800 text-white text-xs font-bold shrink-0 flex items-center gap-1.5 transition">
                             <span class="inline-flex items-center text-amberwarm-400" data-icon="list"></span>
                             <span>تحديث الأجندة المدمجة</span>
                         </button>
@@ -531,7 +622,7 @@
 
                 <div class="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
-                        <h3 class="text-sm font-extrabold text-darkbg-900">بيانات المحضر وموعد الانعقاد</h3>
+                        <h3 class="text-sm font-extrabold text-darkbg-900">بيانات المحضر وموعد الانعقاد والتوقيعات</h3>
                         <div class="flex items-center gap-2 bg-white px-3 py-1 rounded-xl border border-slate-200">
                             <span class="text-xs font-bold text-slate-500">نوع المحضر:</span>
                             <select id="field-record-type" class="text-xs font-extrabold text-crimson-800 bg-transparent focus:outline-none">
@@ -584,15 +675,20 @@
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1.5">رئيس الاجتماع <span class="text-rose-500">*</span></label>
-                            <input type="text" id="field-chair" required placeholder="الاسم والمنصب" class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-crimson-800 focus:outline-none">
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">توقيع رئيس الاجتماع <span class="text-rose-500">*</span></label>
+                            <input type="text" id="field-chair" required placeholder="الاسم والمنصب" class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold focus:ring-2 focus:ring-crimson-800 focus:outline-none">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1.5">مقرر الاجتماع <span class="text-rose-500">*</span></label>
-                            <input type="text" id="field-secretary" required placeholder="اسم مقرر المحضر" class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-crimson-800 focus:outline-none">
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">توقيع مقرر الاجتماع <span class="text-rose-500">*</span></label>
+                            <input type="text" id="field-secretary" required placeholder="اسم مقرر المحضر" class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold focus:ring-2 focus:ring-crimson-800 focus:outline-none">
                         </div>
                     </div>
+
+                    <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer pt-1">
+                        <input type="checkbox" id="field-save-signatures-default" checked class="rounded text-crimson-800">
+                        <span>حفظ اسم رئيس الاجتماع ومقرره كتوقيع افتراضي دائم للاجتماعات القادمة</span>
+                    </label>
                 </div>
 
                 <div class="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200 space-y-3">
@@ -602,7 +698,6 @@
                                 <span>كشف الحضور السريع لموظفي الأقسام المختارة</span>
                                 <span id="form-attendance-badge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">0/0 (0%)</span>
                             </h3>
-                            <p class="text-[11px] text-slate-500 mt-0.5">يظهر اسم القسم بجانب كل موظف لتسهيل التمييز عند دمج الأقسام</p>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
                             <button type="button" onclick="markAllAttendees('present')" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition shadow-sm">
@@ -682,7 +777,9 @@
         </div>
     </div>
 
+    <!-- ====================================================================== -->
     <!-- نافذة تعديل موعد / يوم / بيانات القسم أو إضافة قسم -->
+    <!-- ====================================================================== -->
     <div id="dept-edit-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-darkbg-950/70 backdrop-blur-sm p-3 sm:p-4 no-print">
         <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-200 fade-in max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
@@ -719,16 +816,22 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1.5">فترة الوقت المعروضة <span class="text-rose-500">*</span></label>
-                        <input type="text" id="edit-dept-time-label" required placeholder="مثال: 5:00 - 5:30 مساءً" class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-crimson-800 focus:outline-none">
+                        <input type="text" id="edit-dept-time-label" required placeholder="مثال: 11:00 - 11:30 صباحاً" class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-crimson-800 focus:outline-none">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1.5">وقت البدء الافتراضي</label>
-                        <input type="time" id="edit-dept-default-time" value="17:00" class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-crimson-800 focus:outline-none">
+                        <input type="time" id="edit-dept-default-time" value="11:00" class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-crimson-800 focus:outline-none">
                     </div>
                 </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1.5">مدير القسم / رئيس الاجتماع</label>
-                    <input type="text" id="edit-dept-manager" placeholder="مدير القسم" class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-crimson-800 focus:outline-none">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">مدير القسم / رئيس الاجتماع</label>
+                        <input type="text" id="edit-dept-manager" placeholder="مدير القسم" class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-crimson-800 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">رقم واتساب القسم (اختياري)</label>
+                        <input type="tel" id="edit-dept-whatsapp" dir="ltr" placeholder="9733XXXXXXX" class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-left focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+                    </div>
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1.5">هدف الاجتماع الدوري</label>
@@ -746,7 +849,9 @@
         </div>
     </div>
 
+    <!-- ====================================================================== -->
     <!-- نافذة دمج أقسام في اجتماع دوري موحد -->
+    <!-- ====================================================================== -->
     <div id="merge-schedule-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-darkbg-950/70 backdrop-blur-sm p-3 sm:p-4 no-print">
         <div class="bg-white rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl border border-slate-200 fade-in max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
@@ -754,7 +859,7 @@
                     <div class="w-9 h-9 rounded-xl bg-amberwarm-100 text-amberwarm-600 flex items-center justify-center" data-icon="merge"></div>
                     <div>
                         <h3 id="merge-modal-title" class="text-base sm:text-lg font-extrabold text-darkbg-900">دمج أقسام في اجتماع دوري موحد</h3>
-                        <p class="text-xs text-slate-500">اختر قسمين أو أكثر لتحديد موعد دوري مشترك يجمعهم في الجدول</p>
+                        <p class="text-xs text-slate-500">اختر قسمين أو أكثر لتحديد موعد دوري مشترك يجمعهم</p>
                     </div>
                 </div>
                 <button type="button" onclick="closeMergeScheduleModal()" class="text-slate-400 hover:text-slate-700" data-icon="x"></button>
@@ -783,7 +888,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1.5">الوقت <span class="text-rose-500">*</span></label>
-                        <input type="text" id="merge-time-label" required value="5:00 - 5:30 مساءً" class="w-full min-h-[42px] px-3 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        <input type="text" id="merge-time-label" required value="11:00 - 11:30 صباحاً" class="w-full min-h-[42px] px-3 py-2.5 rounded-xl border border-slate-300 text-sm">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1.5">الدورية</label>
@@ -794,9 +899,15 @@
                         </select>
                     </div>
                 </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1.5">هدف الاجتماع المشترك</label>
-                    <input type="text" id="merge-objective" placeholder="التنسيق المشترك ومتابعة الأداء والتوصيات..." class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">هدف الاجتماع المشترك</label>
+                        <input type="text" id="merge-objective" placeholder="التنسيق المشترك ومتابعة الأداء..." class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">رقم واتساب المجموعة / المسؤول (اختياري)</label>
+                        <input type="tel" id="merge-whatsapp" dir="ltr" placeholder="9733XXXXXXX" class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-left">
+                    </div>
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
                     <button type="button" onclick="closeMergeScheduleModal()" class="min-h-[40px] px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-bold">إلغاء</button>
@@ -806,7 +917,9 @@
         </div>
     </div>
 
+    <!-- ====================================================================== -->
     <!-- نافذة معاينة وطباعة جدول الاجتماعات الدوري المعتمد -->
+    <!-- ====================================================================== -->
     <div id="schedule-print-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-darkbg-950/75 backdrop-blur-sm p-2.5 sm:p-6">
         <div class="max-w-5xl mx-auto bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-4 fade-in">
             <div class="bg-darkbg-900 text-white px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 no-print border-b-2 border-crimson-800">
@@ -826,7 +939,9 @@
         </div>
     </div>
 
+    <!-- ====================================================================== -->
     <!-- نافذة معاينة وطباعة محضر الاجتماع الرسمي -->
+    <!-- ====================================================================== -->
     <div id="minutes-view-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-darkbg-950/75 backdrop-blur-sm p-2.5 sm:p-6">
         <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-4 fade-in">
             <div class="bg-darkbg-900 text-white px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 no-print border-b-2 border-crimson-800">
@@ -944,11 +1059,10 @@
         </div>
     </div>
 
-    <!-- إشعارات Toast -->
     <div id="toast-container" class="fixed bottom-20 lg:bottom-5 left-4 right-4 sm:right-auto sm:left-5 z-50 flex flex-col gap-2 no-print"></div>
 
     <script>
-        // أيقونات SVG محلية مدمجة للعمل الفوري دون تأخير
+        // أيقونات SVG محلية مدمجة بالكامل
         const SVG_ICONS = {
             database: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>',
             download: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
@@ -960,54 +1074,75 @@
             'file-text': '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
             building: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M8 10h.01M16 10h.01M12 10h.01M8 14h.01M16 14h.01M12 14h.01"/></svg>',
             gavel: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m14.5 12.5-8 8a2.12 2.12 0 0 1-3-3l8-8"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/></svg>',
-            clock: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+            clock: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
             'check-circle': '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
             calendar: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
             folder: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>',
             list: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>',
             users: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
             merge: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 6h8"/><path d="M12 6v6"/><path d="m7 21 5-9 5 9"/></svg>',
+            split: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg>',
             printer: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>',
             plus: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
             'user-plus': '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>',
             edit: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>',
+            'pen-tool': '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>',
             trash: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
             x: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
-            alert: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'
+            alert: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+            whatsapp: '<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.458 3.474 1.328 4.988L2 22l5.188-1.36a9.927 9.927 0 0 0 4.843 1.25h.004c5.515 0 9.969-4.453 9.969-9.969A9.936 9.936 0 0 0 19.08 4.92 9.903 9.903 0 0 0 12.031 2zm5.822 14.236c-.246.693-1.425 1.326-1.976 1.409-.506.076-1.147.108-1.852-.116-.428-.136-.977-.318-1.681-.622-2.956-1.276-4.886-4.253-5.034-4.45-.148-.197-1.202-1.599-1.202-3.05 0-1.451.76-2.164 1.03-2.46.27-.295.59-.369.786-.369.197 0 .393.002.565.01.181.009.424-.069.663.506.246.591.836 2.042.909 2.19.074.148.123.32.025.517-.098.197-.148.32-.295.492-.148.172-.311.385-.443.517-.148.148-.302.308-.13.604.172.295.764 1.261 1.641 2.043 1.128 1.006 2.079 1.318 2.374 1.466.295.148.467.123.639-.074.172-.197.738-.861.935-1.157.197-.295.393-.246.663-.148.271.098 1.722.812 2.017.96.295.148.492.222.565.345.074.123.074.713-.172 1.406z"/></svg>',
+            copy: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+            eye: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>'
         };
 
         function getIcon(name) {
             return SVG_ICONS[name] || '';
         }
 
+        // توليد الشعار الرسمي الجديد لشركة ANDY MOON TRADING (حرفا A&M الأحمران مع القوس و ANDY MOON / TRADING)
+        function renderBrandLogo(variant = 'header') {
+            const isCompact = variant === 'header';
+            const heightClass = isCompact ? 'h-9 sm:h-11' : 'h-14 sm:h-16';
+            return `
+                <div class="inline-flex items-center gap-2 select-none" dir="ltr">
+                    <svg viewBox="0 0 120 105" class="${heightClass} w-auto shrink-0" aria-label="A and M Logo">
+                        <defs>
+                            <linearGradient id="amRedGrad_${variant}" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#e11d48"/>
+                                <stop offset="55%" stop-color="#b91c1c"/>
+                                <stop offset="100%" stop-color="#7f1d1d"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- القوس الأحمر الدائري المفتوح -->
+                        <path d="M 35 16 A 41 41 0 1 1 78 93" fill="none" stroke="url(#amRedGrad_${variant})" stroke-width="8" stroke-linecap="butt"/>
+                        <!-- حرف A الأحمر المتداخل -->
+                        <path d="M 18 76 L 37 16 L 44 16 L 58 64 L 49 64 L 46 52 L 30 52 L 26 76 Z M 32 45 L 44 45 L 40 28 Z" fill="url(#amRedGrad_${variant})"/>
+                        <!-- علامة & الحمراء أسفل حرف A -->
+                        <text x="23" y="86" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="18" fill="url(#amRedGrad_${variant})">&amp;</text>
+                        <!-- حرف M الأحمر المتداخل -->
+                        <path d="M 46 77 L 52 38 L 63 38 L 71 61 L 80 38 L 91 38 L 98 87 L 88 89 L 84 55 L 74 75 L 67 75 L 59 54 L 55 78 Z" fill="url(#amRedGrad_${variant})"/>
+                    </svg>
+                    <div class="flex flex-col leading-none text-left">
+                        <span class="font-heading font-black tracking-tight text-[#374151] ${isCompact ? 'text-xs sm:text-sm' : 'text-base sm:text-lg'}">ANDY MOON</span>
+                        <span class="font-sans font-medium tracking-[0.26em] text-[#6b7280] mt-1 ${isCompact ? 'text-[8px] sm:text-[9px]' : 'text-[10px] sm:text-xs'}">TRADING</span>
+                    </div>
+                </div>
+            `;
+        }
+
         function hydrateStaticIcons(root = document) {
+            const headerLogo = document.getElementById('header-brand-logo');
+            if (headerLogo) headerLogo.innerHTML = renderBrandLogo('header');
             root.querySelectorAll('[data-icon]').forEach(el => {
                 const name = el.getAttribute('data-icon');
                 if (SVG_ICONS[name]) el.innerHTML = SVG_ICONS[name];
             });
         }
 
-        function hydrateMobileNavIcons() {
-            const map = {
-                'mob-nav-schedule': ['calendar', 'الجدول'],
-                'mob-nav-meetings': ['folder', 'المحاضر'],
-                'mob-nav-tasks': ['list', 'المهام'],
-                'mob-nav-departments': ['users', 'الأقسام']
-            };
-            Object.entries(map).forEach(([id, [icon, label]]) => {
-                const btn = document.getElementById(id);
-                if (btn) {
-                    btn.innerHTML = `<span class="inline-flex items-center">${getIcon(icon)}</span><span class="truncate max-w-full">${label}</span>`;
-                }
-            });
-        }
-
-        // مفاتيح التخزين المحلي والبيانات المعتمدة
-        const STORAGE_KEYS = {
-            DEPARTMENTS: 'mihwar_amt_departments_v6',
-            MEETINGS: 'mihwar_amt_meetings_v6',
-            MERGED_SCHEDULES: 'mihwar_amt_merged_schedules_v6'
-        };
+        // =====================================================================
+        // 1. التخزين الدائم والبيانات الافتراضية المعتمدة (12 قسماً و 30 موظفاً)
+        // =====================================================================
+        const PERSISTENT_STORAGE_KEY = 'mihwar_andy_moon_persistent_state_v2';
 
         const DAYS_ORDER = ['السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
 
@@ -1032,10 +1167,11 @@
                 name: 'الإدارة (Management)',
                 frequency: 'أسبوعي (Weekly)',
                 day: 'السبت',
-                timeLabel: '5:00 - 5:30 مساءً',
-                defaultTime: '17:00',
+                timeLabel: '6:00 - 6:30 مساءً',
+                defaultTime: '18:00',
                 objective: 'مراجعة الأولويات الأسبوعية وأهداف العمل',
                 manager: 'المدير العام',
+                whatsappPhone: '',
                 specialAgenda: [
                     'مراجعة الأداء العام لجميع الأقسام والفروع',
                     'متابعة القرارات الاستراتيجية وتنفيذها',
@@ -1049,52 +1185,15 @@
                 ]
             },
             {
-                id: 'DEPT-02',
-                name: 'إدارة الموارد البشرية (Human Resources)',
-                frequency: 'كل أسبوعين (Every 2 Weeks)',
-                day: 'السبت',
-                timeLabel: '5:30 - 6:00 مساءً',
-                defaultTime: '17:30',
-                objective: 'مناقشة شؤون الموظفين وتحديثات الموارد البشرية',
-                manager: 'مدير الموارد البشرية',
-                specialAgenda: [
-                    'متابعة التوظيف والتعيينات الجديدة',
-                    'مراجعة تقييم أداء الموظفين الشهري',
-                    'متابعة الحضور والانضباط والإجازات',
-                    'الشكاوى والإنذارات والقضايا التأديبية'
-                ],
-                employees: [
-                    { id: 'EMP-04', name: 'يوسف جعفر يوسف يعقوب', role: 'أخصائي التوظيف وشؤون الموظفين', code: 'HR-02' }
-                ]
-            },
-            {
-                id: 'DEPT-03',
-                name: 'إدارة تقنية المعلومات (IT)',
-                frequency: 'كل أسبوعين (Every 2 Weeks)',
-                day: 'السبت',
-                timeLabel: '5:30 - 6:00 مساءً',
-                defaultTime: '17:30',
-                objective: 'مناقشة مشاريع تقنية المعلومات والأنظمة والدعم الفني',
-                manager: 'مدير تقنية المعلومات',
-                specialAgenda: [
-                    'متابعة أعطال الأنظمة (ODOO) وحلولها',
-                    'أمن البيانات والصلاحيات',
-                    'تطوير وصيانة الموقع الإلكتروني',
-                    'تحديث ومتابعة مشاريع الأتمتة (تقارير، تسويق، خدمة عملاء)'
-                ],
-                employees: [
-                    { id: 'EMP-05', name: 'عيسى محمد', role: 'مطور المواقع ومشاريع الأتمتة', code: 'IT-03' }
-                ]
-            },
-            {
                 id: 'DEPT-04',
                 name: 'إدارة المبيعات (Sales)',
                 frequency: 'كل أسبوعين (Every 2 Weeks)',
                 day: 'الأحد',
-                timeLabel: '5:00 - 5:30 مساءً',
-                defaultTime: '17:00',
+                timeLabel: '11:00 - 11:30 صباحاً',
+                defaultTime: '11:00',
                 objective: 'مراجعة أداء المبيعات والأهداف',
                 manager: 'مدير المبيعات',
+                whatsappPhone: '',
                 specialAgenda: [
                     'تحليل نتائج المبيعات مقابل المستهدف لكل فرع',
                     'أداء المنتجات الرئيسية والمخزون الراكد',
@@ -1119,10 +1218,11 @@
                 name: 'المشرفين (Supervisors)',
                 frequency: 'كل أسبوعين (Every 2 Weeks)',
                 day: 'الأحد',
-                timeLabel: '5:00 - 5:30 مساءً',
-                defaultTime: '17:00',
+                timeLabel: '11:00 - 11:30 صباحاً',
+                defaultTime: '11:00',
                 objective: 'مناقشة تحديثات الإشراف وسير العمل وأداء الفريق',
                 manager: 'مشرف عام الفروع',
+                whatsappPhone: '',
                 specialAgenda: [
                     'متابعة تنفيذ التعليمات والسياسات داخل الفروع',
                     'المشاكل اليومية في الفروع',
@@ -1139,10 +1239,11 @@
                 name: 'فريق العرض المرئي (Visual Merchandising Team)',
                 frequency: 'كل أسبوعين (Every 2 Weeks)',
                 day: 'الأحد',
-                timeLabel: '5:00 - 5:30 مساءً',
-                defaultTime: '17:00',
-                objective: 'مراجعة العروض المرئية الأسبوعية وتقارير الإنجاز',
+                timeLabel: '11:00 - 11:30 صباحاً',
+                defaultTime: '11:00',
+                objective: 'مراجعة العروض المرئية وتقارير الإنجاز',
                 manager: 'قائد فريق العرض المرئي',
+                whatsappPhone: '',
                 specialAgenda: [
                     'متابعة تنظيم صالات العرض ودقة العرض',
                     'التأكد من مطابقة الأسعار والمخزون المعروض',
@@ -1158,10 +1259,11 @@
                 name: 'إدارة التسويق (Marketing)',
                 frequency: 'كل أسبوعين (Every 2 Weeks)',
                 day: 'الإثنين',
-                timeLabel: '5:00 - 5:30 مساءً',
-                defaultTime: '17:00',
+                timeLabel: '11:00 - 11:30 صباحاً',
+                defaultTime: '11:00',
                 objective: 'مناقشة الحملات التسويقية والخطط القادمة',
                 manager: 'مدير التسويق',
+                whatsappPhone: '',
                 specialAgenda: [
                     'أداء الحملات الإعلانية (Meta Business / واتساب)',
                     'متابعة حملات المؤثرين والمدونين',
@@ -1179,10 +1281,11 @@
                 name: 'إدارة خدمة العملاء (Customer Service)',
                 frequency: 'كل أسبوعين (Every 2 Weeks)',
                 day: 'الإثنين',
-                timeLabel: '5:00 - 5:30 مساءً',
-                defaultTime: '17:00',
+                timeLabel: '11:00 - 11:30 صباحاً',
+                defaultTime: '11:00',
                 objective: 'مراجعة ملاحظات العملاء وأداء الخدمة',
                 manager: 'مدير خدمة العملاء',
+                whatsappPhone: '',
                 specialAgenda: [
                     'مراجعة شكاوى العملاء وطرق معالجتها',
                     'مؤشرات رضا العملاء وسرعة الاستجابة',
@@ -1198,10 +1301,11 @@
                 name: 'إدارة العمليات (Operations)',
                 frequency: 'كل أسبوعين (Every 2 Weeks)',
                 day: 'الثلاثاء',
-                timeLabel: '5:00 - 5:30 مساءً',
-                defaultTime: '17:00',
+                timeLabel: '11:00 - 11:30 صباحاً',
+                defaultTime: '11:00',
                 objective: 'مناقشة الأداء التشغيلي والتحديات',
                 manager: 'مدير العمليات',
+                whatsappPhone: '',
                 specialAgenda: [
                     'متابعة سير العمليات اليومية بين الفروع والمخازن',
                     'اللوجستيات والتوريد ومواعيد التسليم',
@@ -1214,33 +1318,15 @@
                 ]
             },
             {
-                id: 'DEPT-10',
-                name: 'الإدارة المالية (Finance)',
-                frequency: 'كل أسبوعين (Every 2 Weeks)',
-                day: 'الأربعاء',
-                timeLabel: '5:00 - 5:30 مساءً',
-                defaultTime: '17:00',
-                objective: 'مراجعة الميزانية والمصروفات والأداء المالي',
-                manager: 'المدير المالي',
-                specialAgenda: [
-                    'مراجعة التقارير المالية الدورية',
-                    'متابعة المصروفات مقابل الميزانية',
-                    'المستحقات والمدفوعات المعلقة',
-                    'متابعة دقة الحسابات على نظام ODOO'
-                ],
-                employees: [
-                    { id: 'EMP-25', name: 'فرح يوسف', role: 'محاسب', code: 'FIN-01' }
-                ]
-            },
-            {
                 id: 'DEPT-11',
                 name: 'عمال المخازن وورشة التصليح (Warehouse Workers & Workshop Repair)',
                 frequency: 'كل أسبوعين (Every 2 Weeks)',
-                day: 'الخميس',
-                timeLabel: '5:00 - 5:30 مساءً',
-                defaultTime: '17:00',
+                day: 'الثلاثاء',
+                timeLabel: '11:00 - 11:30 صباحاً',
+                defaultTime: '11:00',
                 objective: 'مراجعة لوجستيات المخازن والمخزون وأعمال الصيانة والتصليح',
                 manager: 'مشرف المخازن وورشة التصليح',
+                whatsappPhone: '',
                 specialAgenda: [
                     'نتائج جرد المخزون والفروقات إن وجدت',
                     'متابعة طلبات الصيانة والإصلاح المعلقة',
@@ -1253,14 +1339,75 @@
                 ]
             },
             {
+                id: 'DEPT-10',
+                name: 'الإدارة المالية (Finance)',
+                frequency: 'كل أسبوعين (Every 2 Weeks)',
+                day: 'الأربعاء',
+                timeLabel: '11:00 - 11:30 صباحاً',
+                defaultTime: '11:00',
+                objective: 'مراجعة الميزانية والمصروفات والأداء المالي',
+                manager: 'المدير المالي',
+                whatsappPhone: '',
+                specialAgenda: [
+                    'مراجعة التقارير المالية الدورية',
+                    'متابعة المصروفات مقابل الميزانية',
+                    'المستحقات والمدفوعات المعلقة',
+                    'متابعة دقة الحسابات على نظام ODOO'
+                ],
+                employees: [
+                    { id: 'EMP-25', name: 'فرح يوسف', role: 'محاسب', code: 'FIN-01' }
+                ]
+            },
+            {
+                id: 'DEPT-02',
+                name: 'إدارة الموارد البشرية (Human Resources)',
+                frequency: 'كل أسبوعين (Every 2 Weeks)',
+                day: 'الخميس',
+                timeLabel: '11:00 - 11:30 صباحاً',
+                defaultTime: '11:00',
+                objective: 'مناقشة شؤون الموظفين وتحديثات الموارد البشرية',
+                manager: 'مدير الموارد البشرية',
+                whatsappPhone: '',
+                specialAgenda: [
+                    'متابعة التوظيف والتعيينات الجديدة',
+                    'مراجعة تقييم أداء الموظفين الشهري',
+                    'متابعة الحضور والانضباط والإجازات',
+                    'الشكاوى والإنذارات والقضايا التأديبية'
+                ],
+                employees: [
+                    { id: 'EMP-04', name: 'يوسف جعفر يوسف يعقوب', role: 'أخصائي التوظيف وشؤون الموظفين', code: 'HR-02' }
+                ]
+            },
+            {
+                id: 'DEPT-03',
+                name: 'إدارة تقنية المعلومات (IT)',
+                frequency: 'كل أسبوعين (Every 2 Weeks)',
+                day: 'الخميس',
+                timeLabel: '11:00 - 11:30 صباحاً',
+                defaultTime: '11:00',
+                objective: 'مناقشة مشاريع تقنية المعلومات والأنظمة والدعم الفني',
+                manager: 'مدير تقنية المعلومات',
+                whatsappPhone: '',
+                specialAgenda: [
+                    'متابعة أعطال الأنظمة (ODOO) وحلولها',
+                    'أمن البيانات والصلاحيات',
+                    'تطوير وصيانة الموقع الإلكتروني',
+                    'تحديث ومتابعة مشاريع الأتمتة (تقارير، تسويق، خدمة عملاء)'
+                ],
+                employees: [
+                    { id: 'EMP-05', name: 'عيسى محمد', role: 'مطور المواقع ومشاريع الأتمتة', code: 'IT-03' }
+                ]
+            },
+            {
                 id: 'DEPT-1796141742056',
                 name: 'الأمن',
                 frequency: 'كل أسبوعين (Every 2 Weeks)',
                 day: 'الخميس',
-                timeLabel: '5:30 - 6:00 مساءً',
-                defaultTime: '17:30',
+                timeLabel: '11:00 - 11:30 صباحاً',
+                defaultTime: '11:00',
                 objective: 'مراجعة إجراءات الأمن والسلامة والحراسات',
                 manager: 'مشرف الأمن',
+                whatsappPhone: '',
                 specialAgenda: [
                     'مراجعة تقارير الأمن اليومية',
                     'متابعة كاميرات المراقبة وأنظمة الحماية',
@@ -1274,21 +1421,71 @@
             }
         ];
 
-        const DEFAULT_MERGED_SCHEDULES = [];
+        const DEFAULT_MERGED_SCHEDULES = [
+            {
+                id: 'MERGE-SUN-SALES',
+                title: 'الاجتماع المشترك: المبيعات والمشرفين والعرض المرئي',
+                departmentIds: ['DEPT-04', 'DEPT-05', 'DEPT-06'],
+                day: 'الأحد',
+                timeLabel: '11:00 - 11:30 صباحاً',
+                frequency: 'كل أسبوعين (Every 2 Weeks)',
+                objective: 'مراجعة أداء المبيعات، متابعة الفروع والإشراف، وتنسيق العرض المرئي',
+                whatsappPhone: ''
+            },
+            {
+                id: 'MERGE-MON-MKT',
+                title: 'الاجتماع المشترك: إدارة التسويق وخدمة العملاء',
+                departmentIds: ['DEPT-07', 'DEPT-08'],
+                day: 'الإثنين',
+                timeLabel: '11:00 - 11:30 صباحاً',
+                frequency: 'كل أسبوعين (Every 2 Weeks)',
+                objective: 'تنسيق الحملات التسويقية ومراجعة ملاحظات ورضا العملاء',
+                whatsappPhone: ''
+            },
+            {
+                id: 'MERGE-TUE-OPS',
+                title: 'الاجتماع المشترك: إدارة العمليات وعمال المخازن وورشة التصليح',
+                departmentIds: ['DEPT-09', 'DEPT-11'],
+                day: 'الثلاثاء',
+                timeLabel: '11:00 - 11:30 صباحاً',
+                frequency: 'كل أسبوعين (Every 2 Weeks)',
+                objective: 'متابعة سير العمليات واللوجستيات والمخزون وأعمال الصيانة',
+                whatsappPhone: ''
+            },
+            {
+                id: 'MERGE-THU-HRS',
+                title: 'الاجتماع المشترك: الموارد البشرية وتقنية المعلومات والأمن',
+                departmentIds: ['DEPT-02', 'DEPT-03', 'DEPT-1796141742056'],
+                day: 'الخميس',
+                timeLabel: '11:00 - 11:30 صباحاً',
+                frequency: 'كل أسبوعين (Every 2 Weeks)',
+                objective: 'متابعة شؤون الموظفين، الأنظمة التقنية، وإجراءات الأمن والسلامة',
+                whatsappPhone: ''
+            }
+        ];
+
+        const DEFAULT_SIGNATURES = {
+            chair: '',
+            secretary: 'مقرر لجنة الاجتماعات الدورية',
+            approver: 'الإدارة العليا - ANDY MOON TRADING'
+        };
+
         const DEFAULT_MEETINGS = [];
         /* SEED_DATA_END */
 
         let departments = [];
         let mergedSchedules = [];
         let meetings = [];
+        let signatures = { ...DEFAULT_SIGNATURES };
+        let mergeModeEnabled = true;
         let currentTab = 'schedule';
+        let currentScheduleDay = 'all';
         let currentTaskFilter = 'all';
         let currentFormSelectedDeptIds = [];
         let currentFormAttachments = [];
 
         document.addEventListener('DOMContentLoaded', () => {
             hydrateStaticIcons();
-            hydrateMobileNavIcons();
             loadAllData();
             setupFileDragAndDrop();
             refreshUI();
@@ -1302,41 +1499,77 @@
             });
         });
 
+        // =====================================================================
+        // 2. إدارة التخزين الدائم والمستقر (لا تتغير التعديلات أبداً عند إعادة الفتح)
+        // =====================================================================
         function loadAllData() {
             try {
-                const savedDepts = localStorage.getItem(STORAGE_KEYS.DEPARTMENTS);
-                departments = savedDepts ? JSON.parse(savedDepts) : JSON.parse(JSON.stringify(DEFAULT_DEPARTMENTS));
-
-                const savedMerged = localStorage.getItem(STORAGE_KEYS.MERGED_SCHEDULES);
-                mergedSchedules = savedMerged ? JSON.parse(savedMerged) : JSON.parse(JSON.stringify(DEFAULT_MERGED_SCHEDULES));
-
-                const savedMeetings = localStorage.getItem(STORAGE_KEYS.MEETINGS);
-                meetings = savedMeetings ? JSON.parse(savedMeetings) : JSON.parse(JSON.stringify(DEFAULT_MEETINGS));
+                const rawState = localStorage.getItem(PERSISTENT_STORAGE_KEY);
+                if (rawState) {
+                    const parsed = JSON.parse(rawState);
+                    departments = Array.isArray(parsed.departments) && parsed.departments.length > 0
+                        ? parsed.departments
+                        : JSON.parse(JSON.stringify(DEFAULT_DEPARTMENTS));
+                    mergedSchedules = Array.isArray(parsed.mergedSchedules)
+                        ? parsed.mergedSchedules
+                        : JSON.parse(JSON.stringify(DEFAULT_MERGED_SCHEDULES));
+                    meetings = Array.isArray(parsed.meetings)
+                        ? parsed.meetings
+                        : JSON.parse(JSON.stringify(DEFAULT_MEETINGS));
+                    signatures = parsed.signatures
+                        ? { ...DEFAULT_SIGNATURES, ...parsed.signatures }
+                        : { ...DEFAULT_SIGNATURES };
+                    mergeModeEnabled = typeof parsed.mergeModeEnabled === 'boolean'
+                        ? parsed.mergeModeEnabled
+                        : true;
+                } else {
+                    departments = JSON.parse(JSON.stringify(DEFAULT_DEPARTMENTS));
+                    mergedSchedules = JSON.parse(JSON.stringify(DEFAULT_MERGED_SCHEDULES));
+                    meetings = JSON.parse(JSON.stringify(DEFAULT_MEETINGS));
+                    signatures = { ...DEFAULT_SIGNATURES };
+                    mergeModeEnabled = true;
+                    persistAllState(false);
+                }
             } catch (e) {
                 departments = JSON.parse(JSON.stringify(DEFAULT_DEPARTMENTS));
                 mergedSchedules = JSON.parse(JSON.stringify(DEFAULT_MERGED_SCHEDULES));
                 meetings = JSON.parse(JSON.stringify(DEFAULT_MEETINGS));
+                signatures = { ...DEFAULT_SIGNATURES };
+                mergeModeEnabled = true;
             }
         }
 
-        function saveDepartments() {
-            try { localStorage.setItem(STORAGE_KEYS.DEPARTMENTS, JSON.stringify(departments)); }
-            catch (e) { showToast('تعذر حفظ بيانات الأقسام', 'error'); }
+        function persistAllState(flashIndicator = true) {
+            try {
+                const state = {
+                    savedAt: new Date().toISOString(),
+                    departments,
+                    mergedSchedules,
+                    meetings,
+                    signatures,
+                    mergeModeEnabled
+                };
+                localStorage.setItem(PERSISTENT_STORAGE_KEY, JSON.stringify(state));
+                if (flashIndicator) {
+                    const el = document.getElementById('save-status-indicator');
+                    if (el) {
+                        el.textContent = 'تم الحفظ الدائم ✓';
+                        setTimeout(() => { el.textContent = 'محفوظ تلقائياً ✓'; }, 2000);
+                    }
+                }
+            } catch (e) {
+                showToast('تعذر الحفظ: مساحة التخزين ممتلئة، قلل حجم المرفقات', 'error');
+            }
         }
 
-        function saveMergedSchedules() {
-            try { localStorage.setItem(STORAGE_KEYS.MERGED_SCHEDULES, JSON.stringify(mergedSchedules)); }
-            catch (e) { showToast('تعذر حفظ الاجتماعات المدمجة', 'error'); }
-        }
-
-        function saveMeetings() {
-            try { localStorage.setItem(STORAGE_KEYS.MEETINGS, JSON.stringify(meetings)); }
-            catch (e) { showToast('تعذر الحفظ: مساحة التخزين ممتلئة، قلل حجم المرفقات', 'error'); }
-        }
+        function saveDepartments() { persistAllState(true); }
+        function saveMergedSchedules() { persistAllState(true); }
+        function saveMeetings() { persistAllState(true); }
 
         function refreshUI() {
             updateKPIs();
             updateDepartmentFilterOptions();
+            updateMergeModeUI();
             renderCurrentView();
         }
 
@@ -1367,23 +1600,21 @@
             const totalEmployees = departments.reduce((sum, d) => sum + (d.employees || []).length, 0);
 
             document.getElementById('kpi-total-meetings').textContent = totalMeetings;
-            document.getElementById('kpi-archived-count').textContent = `منها ${archivedCount} أرشيف سابق`;
+            document.getElementById('kpi-archived-count').textContent = `منها ${archivedCount} أرشيف`;
             document.getElementById('kpi-total-depts').textContent = departments.length;
-            document.getElementById('kpi-merged-count').textContent = `${mergedSchedules.length} اجتماع مدمج`;
+            document.getElementById('kpi-merged-count').textContent = mergeModeEnabled
+                ? `${mergedSchedules.length} اجتماعات مدمجة`
+                : 'وضع عدم الدمج (منفرد)';
             document.getElementById('kpi-total-decisions').textContent = totalDecisions;
-            document.getElementById('kpi-attendance-rate').textContent = `متوسط الحضور: ${attendanceRate}%`;
+            document.getElementById('kpi-attendance-rate').textContent = `الحضور: ${attendanceRate}%`;
             document.getElementById('kpi-pending-tasks').textContent = pendingTasks;
             document.getElementById('kpi-completed-tasks').textContent = completedTasks;
-            document.getElementById('kpi-completion-rate').textContent = `نسبة الإنجاز: ${completionRate}%`;
+            document.getElementById('kpi-completion-rate').textContent = `الإنجاز: ${completionRate}%`;
 
-            document.getElementById('badge-schedule-count').textContent = departments.length + mergedSchedules.length;
+            document.getElementById('badge-schedule-count').textContent = departments.length;
             document.getElementById('badge-meetings-count').textContent = totalMeetings;
             document.getElementById('badge-pending-tasks').textContent = pendingTasks;
             document.getElementById('badge-total-employees').textContent = totalEmployees;
-            document.getElementById('schedule-main-heading').innerHTML = `
-                <span class="inline-flex items-center text-amberwarm-400">${getIcon('calendar')}</span>
-                <span>الجدول المحدث للاجتماعات الدورية مع أقسام الشركة (${departments.length} قسماً)</span>
-            `;
         }
 
         function updateDepartmentFilterOptions() {
@@ -1408,24 +1639,33 @@
             currentTab = tab;
             const tabs = ['schedule', 'meetings', 'tasks', 'departments'];
             const filtersBar = document.getElementById('meetings-filters-bar');
+            const scheduleActions = document.getElementById('schedule-actions-bar');
 
             tabs.forEach(t => {
                 const btn = document.getElementById(`tab-btn-${t}`);
                 const view = document.getElementById(`view-${t}`);
                 const mobBtn = document.getElementById(`mob-nav-${t}`);
                 if (t === tab) {
-                    btn.className = 'min-h-[42px] px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-white text-darkbg-900 shadow-sm';
+                    btn.className = 'min-h-[42px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-white text-darkbg-900 shadow-sm';
                     view.classList.remove('hidden');
-                    if (mobBtn) mobBtn.className = 'min-h-[46px] px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-amberwarm-400 bg-white/10 transition';
+                    if (mobBtn) mobBtn.className = 'py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-amberwarm-400 bg-white/10';
                 } else {
-                    btn.className = 'min-h-[42px] px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-600 hover:text-darkbg-900';
+                    btn.className = 'min-h-[42px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-600 hover:text-darkbg-900';
                     view.classList.add('hidden');
-                    if (mobBtn) mobBtn.className = 'min-h-[46px] px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-400 transition';
+                    if (mobBtn) mobBtn.className = 'py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-400';
                 }
             });
 
-            if (tab === 'meetings') filtersBar.classList.remove('hidden');
-            else filtersBar.classList.add('hidden');
+            if (tab === 'meetings') {
+                filtersBar.classList.remove('hidden');
+                scheduleActions.classList.add('hidden');
+            } else if (tab === 'schedule') {
+                filtersBar.classList.add('hidden');
+                scheduleActions.classList.remove('hidden');
+            } else {
+                filtersBar.classList.add('hidden');
+                scheduleActions.classList.add('hidden');
+            }
 
             renderCurrentView();
         }
@@ -1437,123 +1677,434 @@
             else if (currentTab === 'departments') renderDepartmentsView();
         }
 
-        function renderApprovedScheduleView() {
-            const mergedSection = document.getElementById('merged-meetings-section');
-            const mergedList = document.getElementById('merged-schedule-list');
-            const dayFilter = document.getElementById('schedule-day-filter').value;
+        // =====================================================================
+        // 3. خيار التبديل بين الدمج وعدم الدمج + بطاقات الأقسام النظيفة
+        // =====================================================================
+        function toggleMergeMode() {
+            mergeModeEnabled = !mergeModeEnabled;
+            persistAllState(true);
+            refreshUI();
+            showToast(
+                mergeModeEnabled
+                    ? 'تم تفعيل عرض الاجتماعات المدمجة للأقسام'
+                    : 'تم التبديل إلى عرض الأقسام منفردة (بدون دمج)',
+                'success'
+            );
+        }
 
-            const filteredMerged = mergedSchedules.filter(ms => dayFilter === 'all' || ms.day === dayFilter);
-            if (mergedSchedules.length > 0) {
-                mergedSection.classList.remove('hidden');
-                mergedList.innerHTML = filteredMerged.length > 0 ? filteredMerged.map(ms => {
-                    const includedDepts = departments.filter(d => (ms.departmentIds || []).includes(d.id));
-                    const totalEmps = includedDepts.reduce((s, d) => s + (d.employees || []).length, 0);
-                    return `
-                        <div class="p-4 sm:p-5 bg-white hover:bg-amberwarm-50/40 transition flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                            <div class="space-y-2 flex-1">
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-amberwarm-500 text-darkbg-950">اجتماع موحد مدمج</span>
-                                    <h4 class="text-base font-extrabold text-darkbg-900">${escapeHTML(ms.title)}</h4>
-                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-darkbg-900 text-amberwarm-400">${escapeHTML(ms.day)} | ${escapeHTML(ms.timeLabel)}</span>
-                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700">${escapeHTML(ms.frequency)}</span>
-                                </div>
-                                <div class="flex flex-wrap items-center gap-1.5">
-                                    <span class="text-xs font-bold text-slate-500">الأقسام المدمجة:</span>
-                                    ${includedDepts.map(d => `<span class="px-2 py-0.5 rounded-md text-xs font-bold bg-red-50 text-crimson-800 border border-red-200">${escapeHTML(d.name)}</span>`).join('')}
-                                </div>
-                                ${ms.objective ? `<p class="text-xs text-slate-700 font-semibold"><span class="text-crimson-800 font-bold">الهدف:</span> ${escapeHTML(ms.objective)}</p>` : ''}
-                            </div>
-                            <div class="flex flex-wrap items-center gap-2 shrink-0">
-                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-bold text-slate-700">${totalEmps} موظف</span>
-                                <button type="button" onclick="openMergeScheduleModal('${ms.id}')" class="min-h-[38px] px-3 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-xs font-bold text-slate-700 flex items-center gap-1">
-                                    <span>${getIcon('edit')}</span>
-                                    <span>تعديل</span>
-                                </button>
-                                <button type="button" onclick="deleteMergedSchedule('${ms.id}')" class="min-h-[38px] p-2 rounded-xl bg-white border border-slate-200 hover:bg-rose-50 text-rose-600" title="حذف">${getIcon('trash')}</button>
-                                <button type="button" onclick="startMergedMeeting('${ms.id}')" class="min-h-[38px] px-4 py-2 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-sm">
-                                    <span class="text-amberwarm-400">${getIcon('plus-circle')}</span>
-                                    <span>بدء توثيق المحضر</span>
-                                </button>
-                            </div>
-                        </div>
-                    `;
-                }).join('') : '<p class="p-4 text-xs text-slate-500 text-center">لا توجد اجتماعات مدمجة في هذا اليوم.</p>';
+        function updateMergeModeUI() {
+            const btn = document.getElementById('btn-toggle-merge-mode');
+            const label = document.getElementById('label-toggle-merge-mode');
+            const banner = document.getElementById('merge-mode-banner');
+            const statusText = document.getElementById('merge-mode-status-text');
+            const quickLink = document.getElementById('merge-mode-quick-link');
+
+            if (mergeModeEnabled) {
+                btn.className = 'min-h-[40px] px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-darkbg-900 text-xs font-bold flex items-center gap-1.5 transition shadow-sm';
+                label.textContent = 'عرض الأقسام منفردة (بدون دمج)';
+                banner.className = 'bg-amberwarm-50 border border-amberwarm-300 rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs';
+                statusText.textContent = 'وضع الاجتماعات المدمجة مفعّل: تظهر الاجتماعات المشتركة للأقسام المدمجة مع إمكانية فك الدمج أو عقد اجتماع منفرد.';
+                quickLink.textContent = 'التبديل إلى العرض بدون دمج';
             } else {
-                mergedSection.classList.add('hidden');
+                btn.className = 'min-h-[40px] px-3.5 py-2 rounded-xl bg-crimson-800 text-white border border-crimson-800 text-xs font-extrabold flex items-center gap-1.5 transition shadow-sm';
+                label.textContent = 'تفعيل دمج الأقسام في الاجتماعات';
+                banner.className = 'bg-slate-100 border border-slate-300 rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs';
+                statusText.textContent = 'وضع عدم الدمج مفعّل حالياً: جميع الأقسام الـ 12 معروضة بشكل مستقل لعقد اجتماعات منفردة لكل قسم.';
+                quickLink.textContent = 'إعادة تفعيل الاجتماعات المدمجة';
+            }
+        }
+
+        function setScheduleDayFilter(day) {
+            currentScheduleDay = day;
+            document.querySelectorAll('.day-pill').forEach(btn => {
+                const isSelected = btn.dataset.day === day;
+                btn.className = isSelected
+                    ? 'day-pill shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-darkbg-900 text-white transition shadow-sm'
+                    : 'day-pill shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+            });
+            renderApprovedScheduleView();
+        }
+
+        function toggleStandardAgendaDrawer() {
+            document.getElementById('standard-agenda-drawer').classList.toggle('hidden');
+        }
+
+        function renderApprovedScheduleView() {
+            const grid = document.getElementById('approved-schedule-grid');
+            const query = (document.getElementById('cards-search-input')?.value || '').trim().toLowerCase();
+            const cards = [];
+
+            const mergedDeptIds = new Set();
+            if (mergeModeEnabled) {
+                mergedSchedules.forEach(ms => {
+                    (ms.departmentIds || []).forEach(id => mergedDeptIds.add(id));
+
+                    const includedDepts = departments.filter(d => (ms.departmentIds || []).includes(d.id));
+                    const deptNames = includedDepts.map(d => d.name.split('(')[0].trim());
+                    const matchesDay = currentScheduleDay === 'all' || ms.day === currentScheduleDay;
+                    const matchesQuery = !query || ms.title.toLowerCase().includes(query) || deptNames.some(n => n.toLowerCase().includes(query));
+
+                    if (matchesDay && matchesQuery) {
+                        const empCount = includedDepts.reduce((s, d) => s + (d.employees || []).length, 0);
+                        cards.push({
+                            type: 'merged',
+                            id: ms.id,
+                            day: ms.day || 'الأحد',
+                            timeLabel: ms.timeLabel || '11:00 - 11:30 صباحاً',
+                            frequency: ms.frequency || 'كل أسبوعين (Every 2 Weeks)',
+                            title: ms.title,
+                            deptBadges: deptNames,
+                            objective: ms.objective || 'اجتماع دوري مشترك للأقسام المدمجة',
+                            empCount
+                        });
+                    }
+                });
             }
 
-            const list = document.getElementById('approved-schedule-list');
-            const filteredDepts = departments.filter(d => dayFilter === 'all' || d.day === dayFilter);
+            departments.forEach(dept => {
+                if (mergeModeEnabled && mergedDeptIds.has(dept.id)) return;
 
-            if (filteredDepts.length === 0) {
-                list.innerHTML = '<div class="p-8 text-center text-sm text-slate-500">لا توجد اجتماعات دورية مجدولة في هذا اليوم.</div>';
+                const matchesDay = currentScheduleDay === 'all' || dept.day === currentScheduleDay;
+                const matchesQuery = !query || dept.name.toLowerCase().includes(query) || (dept.objective || '').toLowerCase().includes(query);
+
+                if (matchesDay && matchesQuery) {
+                    cards.push({
+                        type: 'single',
+                        id: dept.id,
+                        day: dept.day || 'السبت',
+                        timeLabel: dept.timeLabel || '11:00 - 11:30 صباحاً',
+                        frequency: dept.frequency || 'كل أسبوعين (Every 2 Weeks)',
+                        title: dept.name,
+                        deptBadges: [],
+                        objective: dept.objective || 'مراجعة سير العمل والأهداف الدورية',
+                        empCount: (dept.employees || []).length
+                    });
+                }
+            });
+
+            cards.sort((a, b) => {
+                const idxA = DAYS_ORDER.indexOf(a.day);
+                const idxB = DAYS_ORDER.indexOf(b.day);
+                return (idxA === -1 ? 99 : idxA) - (idxB === -1 ? 99 : idxB);
+            });
+
+            if (cards.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center">
+                        <p class="text-sm font-bold text-slate-600">لا توجد أقسام مطابقة للبحث أو اليوم المحدد.</p>
+                    </div>
+                `;
                 return;
             }
 
-            list.innerHTML = filteredDepts.map((dept, index) => {
-                const specialItems = dept.specialAgenda || [];
-                const empCount = (dept.employees || []).length;
-                const meetingCount = meetings.filter(m => (m.departmentIds || []).includes(dept.id) || m.department.includes(dept.name)).length;
+            grid.innerHTML = cards.map(card => {
+                const isMerged = card.type === 'merged';
+                const isWeekly = card.frequency && card.frequency.includes('أسبوعي (');
+                const startFn = isMerged ? `startMergedMeeting('${card.id}')` : `startSingleDepartmentMeeting('${card.id}')`;
+                const waFn = isMerged ? `openWhatsAppModal('merged', '${card.id}')` : `openWhatsAppModal('dept', '${card.id}')`;
+                const editFn = isMerged ? `openMergeScheduleModal('${card.id}')` : `openDepartmentEditModal('${card.id}')`;
+                const detailsFn = isMerged ? `openMergedDetailsModal('${card.id}')` : `openDeptDetailsModal('${card.id}')`;
 
                 return `
-                    <div class="p-4 sm:p-5 hover:bg-slate-50/90 transition flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-5">
-                        <div class="space-y-2.5 flex-1">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="w-7 h-7 rounded-lg bg-darkbg-900 text-amberwarm-400 text-xs font-extrabold flex items-center justify-center shrink-0">${index + 1}</span>
-                                <h3 class="text-sm sm:text-base font-extrabold text-darkbg-900">${escapeHTML(dept.name)}</h3>
-                                <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amberwarm-100 text-amberwarm-600 border border-amberwarm-200 inline-flex items-center gap-1">
-                                    ${getIcon('calendar')}
-                                    ${escapeHTML(dept.day || 'السبت')}
+                    <article class="bg-white rounded-2xl border ${isMerged ? 'border-amberwarm-400/90 ring-1 ring-amberwarm-400/30' : 'border-slate-200/90'} shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden">
+                        <div class="p-4 sm:p-5 space-y-3.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold ${isMerged ? 'bg-amberwarm-100 text-amberwarm-600' : (isWeekly ? 'bg-red-50 text-crimson-800' : 'bg-slate-100 text-slate-700')}">
+                                    ${isMerged ? 'اجتماع مشترك مدمج' : (isWeekly ? 'أسبوعي' : 'كل أسبوعين')}
                                 </span>
-                                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-800 inline-flex items-center gap-1">
-                                    ${getIcon('clock')}
-                                    ${escapeHTML(dept.timeLabel || '5:00 - 5:30 مساءً')}
-                                </span>
-                                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${dept.frequency && dept.frequency.includes('أسبوعي (') ? 'bg-red-50 text-crimson-800 border border-red-200' : 'bg-indigo-50 text-indigo-700 border border-indigo-200'}">
-                                    ${escapeHTML(dept.frequency || 'كل أسبوعين (Every 2 Weeks)')}
-                                </span>
+                                <span class="text-xs font-bold text-slate-400">${card.empCount} موظف</span>
                             </div>
 
-                            <p class="text-xs sm:text-sm text-slate-700 font-semibold">
-                                <span class="text-crimson-800 font-bold">هدف الاجتماع:</span> ${escapeHTML(dept.objective || '-')}
-                            </p>
+                            <h3 onclick="${detailsFn}" class="text-base sm:text-[17px] font-extrabold text-darkbg-900 hover:text-crimson-800 cursor-pointer leading-snug transition">
+                                ${escapeHTML(card.title)}
+                            </h3>
 
-                            ${specialItems.length > 0 ? `
-                                <div class="bg-slate-50/90 rounded-xl p-3 border border-slate-200/80">
-                                    <span class="block text-[11px] font-bold text-slate-500 mb-1.5">البنود الخاصة بطبيعة عمل القسم (البند 4 في الأجندة):</span>
-                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                                        ${specialItems.map(item => `
-                                            <div class="flex items-start gap-1.5 text-xs text-slate-800">
-                                                <span class="text-crimson-800 font-bold">•</span>
-                                                <span>${escapeHTML(item)}</span>
-                                            </div>
-                                        `).join('')}
-                                    </div>
+                            ${isMerged && card.deptBadges.length > 0 ? `
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${card.deptBadges.map(b => `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-red-50 text-crimson-800 border border-red-100">${escapeHTML(b)}</span>`).join('')}
                                 </div>
                             ` : ''}
+
+                            <!-- صندوق اليوم والوقت البارز -->
+                            <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3 flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2 text-darkbg-900">
+                                    <span class="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-crimson-800 shrink-0">${getIcon('calendar')}</span>
+                                    <div>
+                                        <span class="block text-[10px] text-slate-400 font-bold">يوم الاجتماع</span>
+                                        <span class="text-xs sm:text-sm font-extrabold text-darkbg-900">${escapeHTML(card.day)}</span>
+                                    </div>
+                                </div>
+                                <div class="h-7 w-px bg-slate-200"></div>
+                                <div class="flex items-center gap-2 text-darkbg-900">
+                                    <span class="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-amberwarm-600 shrink-0">${getIcon('clock')}</span>
+                                    <div>
+                                        <span class="block text-[10px] text-slate-400 font-bold">وقت الاجتماع</span>
+                                        <span class="text-xs sm:text-sm font-extrabold text-darkbg-900">${escapeHTML(card.timeLabel)}</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed">
+                                ${escapeHTML(card.objective)}
+                            </p>
                         </div>
 
-                        <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-between gap-2.5 shrink-0 border-t lg:border-t-0 pt-3 lg:pt-0 border-slate-100">
-                            <div class="flex items-center justify-between sm:justify-start gap-2 text-xs">
-                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 font-bold text-slate-700">${empCount} موظف</span>
-                                <span class="px-2.5 py-1 rounded-lg bg-red-50 font-bold text-crimson-800">${meetingCount} محضر</span>
-                            </div>
-                            <div class="grid grid-cols-2 sm:flex items-center gap-2">
-                                <button type="button" onclick="openDepartmentEditModal('${dept.id}')" class="min-h-[38px] px-3 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-darkbg-900 text-xs font-bold flex items-center justify-center gap-1.5 transition">
-                                    <span class="text-amberwarm-600">${getIcon('edit')}</span>
-                                    <span>تعديل الموعد</span>
-                                </button>
-                                <button type="button" onclick="startSingleDepartmentMeeting('${dept.id}')" class="min-h-[38px] px-3.5 py-2 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-xs font-extrabold shadow-sm flex items-center justify-center gap-1.5 transition">
-                                    <span class="text-amberwarm-400">${getIcon('plus-circle')}</span>
-                                    <span>بدء التوثيق</span>
-                                </button>
-                            </div>
+                        <!-- شريط الأزرار السفلي المرن -->
+                        <div class="px-4 py-3 bg-slate-50/80 border-t border-slate-100 flex items-center gap-1.5">
+                            <button type="button" onclick="${startFn}" class="flex-1 min-h-[38px] px-3 py-2 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-sm transition active:scale-95">
+                                <span class="text-amberwarm-400">${getIcon('plus-circle')}</span>
+                                <span>توثيق</span>
+                            </button>
+                            <button type="button" onclick="${waFn}" class="min-h-[38px] px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition active:scale-95" title="إرسال تذكير واتساب">
+                                <span>${getIcon('whatsapp')}</span>
+                                <span class="hidden sm:inline">واتساب</span>
+                            </button>
+                            <button type="button" onclick="${editFn}" class="min-h-[38px] w-9 rounded-xl bg-white border border-slate-200 hover:border-slate-300 text-slate-600 hover:text-darkbg-900 flex items-center justify-center transition" title="تعديل الموعد">
+                                ${getIcon('edit')}
+                            </button>
+                            <button type="button" onclick="${detailsFn}" class="min-h-[38px] w-9 rounded-xl bg-white border border-slate-200 hover:border-slate-300 text-slate-600 hover:text-crimson-800 flex items-center justify-center transition" title="عرض التفاصيل والأجندة">
+                                ${getIcon('eye')}
+                            </button>
                         </div>
-                    </div>
+                    </article>
                 `;
             }).join('');
         }
 
+        // نافذة تفاصيل القسم المنفرد
+        function openDeptDetailsModal(deptId) {
+            const d = departments.find(x => x.id === deptId);
+            if (!d) return;
+
+            document.getElementById('detail-modal-badge').textContent = d.frequency || 'دوري';
+            document.getElementById('detail-modal-title').textContent = d.name;
+            document.getElementById('detail-modal-schedule').textContent = `${d.day} | ${d.timeLabel}`;
+
+            const emps = d.employees || [];
+            const agenda = d.specialAgenda || [];
+
+            document.getElementById('detail-modal-body').innerHTML = `
+                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                    <span class="block text-xs font-bold text-slate-500 mb-1">هدف الاجتماع:</span>
+                    <p class="text-sm font-bold text-darkbg-900">${escapeHTML(d.objective || '-')}</p>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-extrabold text-crimson-800 mb-2">البنود الخاصة بالقسم (البند 4 في الأجندة):</h4>
+                    ${agenda.length > 0 ? `
+                        <ul class="space-y-1.5 bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs text-slate-800">
+                            ${agenda.map(item => `<li class="flex items-start gap-2"><span class="text-crimson-800 font-bold">•</span><span>${escapeHTML(item)}</span></li>`).join('')}
+                        </ul>
+                    ` : '<p class="text-xs text-slate-400">لا توجد بنود خاصة مضافة.</p>'}
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-extrabold text-darkbg-900 mb-2">منسوبو القسم (${emps.length} موظف):</h4>
+                    <div class="flex flex-wrap gap-1.5">
+                        ${emps.map(e => `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-bold text-slate-700">${escapeHTML(e.name)} <span class="text-[10px] text-slate-400">(${escapeHTML(e.role)})</span></span>`).join('')}
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('detail-modal-footer').innerHTML = `
+                <button type="button" onclick="closeDeptDetailsModal(); openDepartmentEditModal('${d.id}')" class="min-h-[38px] px-3.5 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-bold">تعديل الموعد</button>
+                <button type="button" onclick="closeDeptDetailsModal(); openWhatsAppModal('dept', '${d.id}')" class="min-h-[38px] px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold flex items-center gap-1.5">${getIcon('whatsapp')}<span>تذكير واتساب</span></button>
+                <button type="button" onclick="closeDeptDetailsModal(); startSingleDepartmentMeeting('${d.id}')" class="min-h-[38px] px-4 py-2 rounded-xl bg-crimson-800 text-white text-xs font-extrabold">بدء توثيق المحضر</button>
+            `;
+
+            document.getElementById('dept-details-modal').classList.remove('hidden');
+        }
+
+        // نافذة تفاصيل الاجتماع المشترك المدمج (مع خيار فك الدمج وعقد اجتماع منفرد)
+        function openMergedDetailsModal(mergeId) {
+            const ms = mergedSchedules.find(x => x.id === mergeId);
+            if (!ms) return;
+
+            const includedDepts = departments.filter(d => (ms.departmentIds || []).includes(d.id));
+            document.getElementById('detail-modal-badge').textContent = 'اجتماع دوري مدمج';
+            document.getElementById('detail-modal-title').textContent = ms.title;
+            document.getElementById('detail-modal-schedule').textContent = `${ms.day} | ${ms.timeLabel} (${ms.frequency})`;
+
+            document.getElementById('detail-modal-body').innerHTML = `
+                <div class="bg-amberwarm-50 p-3.5 rounded-xl border border-amberwarm-200">
+                    <span class="block text-xs font-bold text-amberwarm-600 mb-1">هدف الاجتماع المشترك:</span>
+                    <p class="text-sm font-bold text-darkbg-900">${escapeHTML(ms.objective || '-')}</p>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-extrabold text-darkbg-900 mb-2">الأقسام المشاركة في هذا الاجتماع (${includedDepts.length} أقسام):</h4>
+                    <div class="space-y-2">
+                        ${includedDepts.map(d => `
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                                <div>
+                                    <p class="text-xs font-extrabold text-darkbg-900">${escapeHTML(d.name)}</p>
+                                    <p class="text-[11px] text-slate-500">${(d.employees || []).length} موظف</p>
+                                </div>
+                                <button type="button" onclick="closeDeptDetailsModal(); startSingleDepartmentMeeting('${d.id}')" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-[11px] font-bold text-crimson-800">
+                                    توثيق اجتماع منفرد لهذا القسم
+                                </button>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('detail-modal-footer').innerHTML = `
+                <button type="button" onclick="closeDeptDetailsModal(); deleteMergedSchedule('${ms.id}')" class="min-h-[38px] px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 text-rose-700 text-xs font-bold">فك الدمج نهائياً</button>
+                <button type="button" onclick="closeDeptDetailsModal(); openMergeScheduleModal('${ms.id}')" class="min-h-[38px] px-3.5 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-bold">تعديل الدمج</button>
+                <button type="button" onclick="closeDeptDetailsModal(); openWhatsAppModal('merged', '${ms.id}')" class="min-h-[38px] px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold flex items-center gap-1.5">${getIcon('whatsapp')}<span>تذكير واتساب</span></button>
+                <button type="button" onclick="closeDeptDetailsModal(); startMergedMeeting('${ms.id}')" class="min-h-[38px] px-4 py-2 rounded-xl bg-crimson-800 text-white text-xs font-extrabold">توثيق الاجتماع المدمج</button>
+            `;
+
+            document.getElementById('dept-details-modal').classList.remove('hidden');
+        }
+
+        function closeDeptDetailsModal() {
+            document.getElementById('dept-details-modal').classList.add('hidden');
+        }
+
+        // =====================================================================
+        // 4. ميزة إرسال تذكير واتساب للأقسام والاجتماعات المدمجة
+        // =====================================================================
+        function openWhatsAppModal(targetType, targetId) {
+            document.getElementById('wa-target-type').value = targetType;
+            document.getElementById('wa-target-id').value = targetId;
+
+            let title = '';
+            let day = '';
+            let timeLabel = '';
+            let frequency = '';
+            let objective = '';
+            let phone = '';
+            let agendaLines = [];
+
+            if (targetType === 'merged') {
+                const ms = mergedSchedules.find(m => m.id === targetId);
+                if (!ms) return;
+                const depts = departments.filter(d => (ms.departmentIds || []).includes(d.id));
+                title = ms.title;
+                day = ms.day;
+                timeLabel = ms.timeLabel;
+                frequency = ms.frequency;
+                objective = ms.objective || 'التنسيق المشترك ومتابعة سير العمل';
+                phone = ms.whatsappPhone || '';
+                depts.forEach(d => {
+                    const shortName = d.name.split('(')[0].trim();
+                    (d.specialAgenda || []).slice(0, 2).forEach(item => agendaLines.push(`• [${shortName}] ${item}`));
+                });
+            } else {
+                const d = departments.find(x => x.id === targetId);
+                if (!d) return;
+                title = d.name;
+                day = d.day;
+                timeLabel = d.timeLabel;
+                frequency = d.frequency;
+                objective = d.objective || 'مراجعة سير العمل والأهداف الدورية';
+                phone = d.whatsappPhone || '';
+                (d.specialAgenda || []).forEach(item => agendaLines.push(`• ${item}`));
+            }
+
+            document.getElementById('wa-modal-subtitle').textContent = title;
+            document.getElementById('wa-phone-input').value = phone;
+
+            const messageText = `السلام عليكم ورحمة الله وبركاته،،
+*شركة ANDY MOON TRADING — منصة مِحْوَر*
+
+*تذكير بموعد الاجتماع الدوري:*
+📌 *الجهة / القسم:* ${title}
+📅 *اليوم:* ${day}
+⏰ *الوقت:* ${timeLabel}
+🔄 *الدورية:* ${frequency}
+🎯 *الهدف:* ${objective}
+
+*أبرز محاور النقاش:*
+${agendaLines.length > 0 ? agendaLines.join('\n') : '• مراجعة مؤشرات الأداء والمهام الجارية'}
+
+نرجو من الجميع الحضور في الموعد المحدد مع تجهيز التقارير والمستجدات.
+مع التحية، إدارة الشركة.`;
+
+            document.getElementById('wa-message-textarea').value = messageText;
+            document.getElementById('whatsapp-reminder-modal').classList.remove('hidden');
+        }
+
+        function closeWhatsAppModal() {
+            document.getElementById('whatsapp-reminder-modal').classList.add('hidden');
+        }
+
+        function saveWhatsAppPhoneForTarget() {
+            const type = document.getElementById('wa-target-type').value;
+            const id = document.getElementById('wa-target-id').value;
+            const phone = document.getElementById('wa-phone-input').value.trim();
+
+            if (type === 'merged') {
+                const ms = mergedSchedules.find(m => m.id === id);
+                if (ms) ms.whatsappPhone = phone;
+            } else {
+                const d = departments.find(x => x.id === id);
+                if (d) d.whatsappPhone = phone;
+            }
+            persistAllState(true);
+            showToast('تم حفظ رقم الواتساب لهذا القسم بشكل دائم', 'success');
+        }
+
+        function copyWhatsAppMessage() {
+            const textarea = document.getElementById('wa-message-textarea');
+            textarea.select();
+            textarea.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast('تم نسخ رسالة التذكير إلى الحافظة', 'success');
+            } catch {
+                showToast('حدد النص وانسخه يدوياً', 'error');
+            }
+        }
+
+        function sendWhatsAppNow() {
+            const rawPhone = document.getElementById('wa-phone-input').value.trim();
+            const cleanPhone = rawPhone.replace(/[^\d]/g, '');
+            const text = document.getElementById('wa-message-textarea').value.trim();
+            const encodedText = encodeURIComponent(text);
+
+            if (rawPhone) {
+                saveWhatsAppPhoneForTarget();
+            }
+
+            const waUrl = cleanPhone
+                ? `https://wa.me/${cleanPhone}?text=${encodedText}`
+                : `https://wa.me/?text=${encodedText}`;
+
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        // =====================================================================
+        // 5. التوقيعات الافتراضية المحفوظة
+        // =====================================================================
+        function openSignaturesModal() {
+            document.getElementById('sig-default-chair').value = signatures.chair || '';
+            document.getElementById('sig-default-secretary').value = signatures.secretary || '';
+            document.getElementById('sig-default-approver').value = signatures.approver || '';
+            document.getElementById('signatures-modal').classList.remove('hidden');
+        }
+
+        function closeSignaturesModal() {
+            document.getElementById('signatures-modal').classList.add('hidden');
+        }
+
+        function saveSignaturesForm(e) {
+            e.preventDefault();
+            signatures = {
+                chair: document.getElementById('sig-default-chair').value.trim(),
+                secretary: document.getElementById('sig-default-secretary').value.trim(),
+                approver: document.getElementById('sig-default-approver').value.trim()
+            };
+            persistAllState(true);
+            closeSignaturesModal();
+            showToast('تم حفظ التوقيعات المعتمدة بشكل دائم', 'success');
+        }
+
+        // =====================================================================
+        // 6. نوافذ دمج الأقسام وطباعة الجدول المعتمد
+        // =====================================================================
         function openMergeScheduleModal(mergeId = null) {
             const modal = document.getElementById('merge-schedule-modal');
             const box = document.getElementById('merge-depts-checkboxes');
@@ -1569,15 +2120,17 @@
                     document.getElementById('merge-time-label').value = existing.timeLabel;
                     document.getElementById('merge-frequency').value = existing.frequency;
                     document.getElementById('merge-objective').value = existing.objective || '';
+                    document.getElementById('merge-whatsapp').value = existing.whatsappPhone || '';
                     selectedIds = existing.departmentIds || [];
                 }
             } else {
                 document.getElementById('merge-modal-title').textContent = 'دمج أقسام في اجتماع دوري موحد';
                 document.getElementById('merge-title').value = '';
                 document.getElementById('merge-day').value = 'الأحد';
-                document.getElementById('merge-time-label').value = '5:00 - 5:30 مساءً';
+                document.getElementById('merge-time-label').value = '11:00 - 11:30 صباحاً';
                 document.getElementById('merge-frequency').value = 'كل أسبوعين (Every 2 Weeks)';
                 document.getElementById('merge-objective').value = '';
+                document.getElementById('merge-whatsapp').value = '';
             }
 
             box.innerHTML = departments.map(d => `
@@ -1599,7 +2152,7 @@
                     const d = departments.find(x => x.id === id);
                     return d ? d.name.split('(')[0].trim() : '';
                 }).filter(Boolean);
-                document.getElementById('merge-title').value = `الاجتماع الدوري المشترك (${names.join(' + ')})`;
+                document.getElementById('merge-title').value = `الاجتماع المشترك: ${names.join(' + ')}`;
             }
         }
 
@@ -1623,16 +2176,18 @@
                 day: document.getElementById('merge-day').value,
                 timeLabel: document.getElementById('merge-time-label').value.trim(),
                 frequency: document.getElementById('merge-frequency').value,
-                objective: document.getElementById('merge-objective').value.trim()
+                objective: document.getElementById('merge-objective').value.trim(),
+                whatsappPhone: document.getElementById('merge-whatsapp').value.trim()
             };
 
             if (editId) {
                 const idx = mergedSchedules.findIndex(m => m.id === editId);
                 if (idx !== -1) mergedSchedules[idx] = obj;
-                showToast('تم تحديث الاجتماع المدمج بنجاح', 'success');
+                showToast('تم تحديث الاجتماع المدمج وحفظه بشكل دائم', 'success');
             } else {
                 mergedSchedules.push(obj);
-                showToast('تم دمج الأقسام وإضافة الاجتماع الموحد للجدول', 'success');
+                mergeModeEnabled = true;
+                showToast('تم دمج الأقسام وحفظ الاجتماع الموحد بشكل دائم', 'success');
             }
 
             saveMergedSchedules();
@@ -1641,18 +2196,22 @@
         }
 
         function deleteMergedSchedule(mergeId) {
-            openConfirmDialog('حذف الاجتماع المدمج', 'هل أنت متأكد من حذف هذا الاجتماع المدمج من الجدول الدوري؟', () => {
+            openConfirmDialog('فك دمج الأقسام', 'هل أنت متأكد من فك الدمج وإلغاء هذا الاجتماع المشترك؟ ستعود الأقسام للظهور كبطاقات منفردة.', () => {
                 mergedSchedules = mergedSchedules.filter(m => m.id !== mergeId);
                 saveMergedSchedules();
                 refreshUI();
-                showToast('تم حذف الاجتماع المدمج', 'success');
+                showToast('تم فك الدمج وحفظ التغيير', 'success');
             });
         }
 
         function startMergedMeeting(mergeId) {
             const ms = mergedSchedules.find(m => m.id === mergeId);
             if (!ms) return;
-            openMeetingModal(null, null, ms.departmentIds, { title: ms.title, day: ms.day });
+            openMeetingModal(null, null, ms.departmentIds, {
+                title: ms.title,
+                day: ms.day,
+                time: parseTimeFromLabel(ms.timeLabel)
+            });
         }
 
         function startSingleDepartmentMeeting(deptId) {
@@ -1661,38 +2220,51 @@
             openMeetingModal(null, null, [dept.id], {
                 title: `الاجتماع الدوري - ${dept.name}`,
                 day: dept.day,
-                time: dept.defaultTime || '17:00',
-                chair: dept.manager || ''
+                time: dept.defaultTime || parseTimeFromLabel(dept.timeLabel),
+                chair: signatures.chair || dept.manager || ''
             });
+        }
+
+        function parseTimeFromLabel(label) {
+            if (!label) return '11:00';
+            if (label.includes('6:00')) return '18:00';
+            if (label.includes('5:30')) return '17:30';
+            if (label.includes('5:00')) return '17:00';
+            return '11:00';
         }
 
         function openSchedulePrintModal() {
             const modal = document.getElementById('schedule-print-modal');
             const area = document.getElementById('printable-schedule-area');
             const scheduleEntries = [];
+            const mergedDeptIds = new Set();
 
-            mergedSchedules.forEach(ms => {
-                const depts = departments.filter(d => (ms.departmentIds || []).includes(d.id));
-                const deptNames = depts.map(d => d.name).join(' + ');
-                const specialPoints = [];
-                depts.forEach(d => {
-                    (d.specialAgenda || []).forEach(p => specialPoints.push(`${d.name.split('(')[0].trim()}: ${p}`));
+            if (mergeModeEnabled) {
+                mergedSchedules.forEach(ms => {
+                    (ms.departmentIds || []).forEach(id => mergedDeptIds.add(id));
+                    const depts = departments.filter(d => (ms.departmentIds || []).includes(d.id));
+                    const deptNames = depts.map(d => d.name).join(' + ');
+                    const specialPoints = [];
+                    depts.forEach(d => {
+                        (d.specialAgenda || []).forEach(p => specialPoints.push(`${d.name.split('(')[0].trim()}: ${p}`));
+                    });
+                    scheduleEntries.push({
+                        day: ms.day || 'الأحد',
+                        timeLabel: ms.timeLabel || '11:00 - 11:30 صباحاً',
+                        frequency: ms.frequency || 'كل أسبوعين',
+                        deptName: `[اجتماع مدمج] ${ms.title} (${deptNames})`,
+                        objective: ms.objective || 'التنسيق المشترك ومتابعة الأداء والتوصيات',
+                        specialAgenda: specialPoints,
+                        isMerged: true
+                    });
                 });
-                scheduleEntries.push({
-                    day: ms.day || 'الأحد',
-                    timeLabel: ms.timeLabel || '5:00 - 5:30 مساءً',
-                    frequency: ms.frequency || 'كل أسبوعين',
-                    deptName: `[اجتماع موحد مدمج] ${ms.title} (${deptNames})`,
-                    objective: ms.objective || 'التنسيق المشترك ومتابعة الأداء والتوصيات',
-                    specialAgenda: specialPoints,
-                    isMerged: true
-                });
-            });
+            }
 
             departments.forEach(d => {
+                if (mergeModeEnabled && mergedDeptIds.has(d.id)) return;
                 scheduleEntries.push({
                     day: d.day || 'السبت',
-                    timeLabel: d.timeLabel || '5:00 - 5:30 مساءً',
+                    timeLabel: d.timeLabel || '11:00 - 11:30 صباحاً',
                     frequency: d.frequency || 'كل أسبوعين (Every 2 Weeks)',
                     deptName: d.name,
                     objective: d.objective || '-',
@@ -1711,25 +2283,17 @@
 
             area.innerHTML = `
                 <div class="border-b-2 border-crimson-800 pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div class="flex items-center gap-3.5">
-                        <div class="w-16 h-16 rounded-2xl bg-white flex items-center justify-center shrink-0 p-1.5 border-2 border-crimson-800">
-                            <svg viewBox="0 0 100 100" class="w-full h-full">
-                                <path d="M18 22 A 40 40 0 1 1 78 78" fill="none" stroke="#8B1E24" stroke-width="6.5" stroke-linecap="round"/>
-                                <text x="13" y="62" font-family="Arial, sans-serif" font-weight="900" font-size="38" fill="#8B1E24">A</text>
-                                <text x="22" y="81" font-family="Arial, sans-serif" font-weight="800" font-size="18" fill="#d97706">&amp;</text>
-                                <text x="43" y="76" font-family="Arial, sans-serif" font-weight="900" font-size="42" fill="#8B1E24">M</text>
-                            </svg>
-                        </div>
+                    <div class="flex items-center gap-4">
+                        <div class="shrink-0 bg-white px-2 py-1 rounded-xl border border-slate-200">${renderBrandLogo('print')}</div>
                         <div>
-                            <p class="text-sm font-black text-crimson-800 tracking-wider" dir="ltr">ANDY MOON TRADING</p>
-                            <h1 class="text-xl sm:text-2xl font-extrabold text-darkbg-900 mt-0.5">الجدول المحدث للاجتماعات الدورية مع أقسام الشركة</h1>
+                            <h1 class="text-xl sm:text-2xl font-extrabold text-darkbg-900">الجدول المحدث للاجتماعات الدورية مع أقسام الشركة</h1>
                             <p class="text-xs text-slate-600 font-semibold mt-0.5">لجنة متابعة الإنجاز والتوصيات — مرتب حسب أيام الأسبوع</p>
                         </div>
                     </div>
                     <div class="text-right sm:text-left bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200 text-xs">
                         <p class="text-slate-500">تاريخ الإصدار:</p>
                         <p class="font-extrabold text-darkbg-900">${todayFormatted}</p>
-                        <p class="text-crimson-800 font-bold mt-0.5">إجمالي البنود: ${scheduleEntries.length}</p>
+                        <p class="text-crimson-800 font-bold mt-0.5">إجمالي الاجتماعات: ${scheduleEntries.length}</p>
                     </div>
                 </div>
 
@@ -1738,7 +2302,7 @@
                         <thead>
                             <tr class="bg-darkbg-900 text-white font-bold">
                                 <th class="py-3 px-3 border border-slate-700 w-24">اليوم</th>
-                                <th class="py-3 px-3 border border-slate-700 w-32">الوقت والدورية</th>
+                                <th class="py-3 px-3 border border-slate-700 w-36">الوقت والدورية</th>
                                 <th class="py-3 px-3 border border-slate-700">القسم / الجهة</th>
                                 <th class="py-3 px-3 border border-slate-700">هدف الاجتماع والبنود الخاصة (البند 4)</th>
                             </tr>
@@ -1766,29 +2330,15 @@
                     </table>
                 </div>
 
-                <div class="bg-slate-50 p-4 rounded-xl border border-slate-300">
-                    <h3 class="text-sm font-extrabold text-darkbg-900 mb-2">هيكل الأجندة الثابتة المعتمدة لجميع الاجتماعات الدورية (8 بنود):</h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-slate-800">
-                        <p><strong>1.</strong> الترحيب بالحضور وتسجيل الحضور والغياب رسمياً</p>
-                        <p><strong>5.</strong> التحديات والمعوقات (مناقشة الصعوبات الحالية وسبل الحل)</p>
-                        <p><strong>2.</strong> متابعة محضر الاجتماع السابق ومراجعة القرارات والمهام ونسبة إنجازها</p>
-                        <p><strong>6.</strong> المبادرات والمهام الجديدة (تحديد مهام جديدة مع تعيين المسؤول والموعد النهائي)</p>
-                        <p><strong>3.</strong> مراجعة مؤشرات الأداء وعرض نتائج القسم الشهرية / الأسبوعية مقارنة بالمستهدف</p>
-                        <p><strong>7.</strong> ما يستجد من أعمال وأي مواضيع إضافية خارج جدول الأعمال</p>
-                        <p><strong>4.</strong> البنود الخاصة بطبيعة عمل القسم (كما هو موضح في الجدول أعلاه)</p>
-                        <p><strong>8.</strong> الختام وتلخيص القرارات وتحديد موعد الاجتماع القادم</p>
-                    </div>
-                </div>
-
                 <div class="pt-6 border-t border-slate-300 grid grid-cols-2 gap-8 text-center text-xs">
                     <div>
                         <p class="font-bold text-slate-500 mb-8">إعداد وتنسيق</p>
-                        <p class="font-extrabold text-darkbg-900">مقرر لجنة الاجتماعات الدورية</p>
+                        <p class="font-extrabold text-darkbg-900">${escapeHTML(signatures.secretary || 'مقرر لجنة الاجتماعات الدورية')}</p>
                         <p class="text-slate-400 mt-1">التوقيع: ..............................</p>
                     </div>
                     <div>
                         <p class="font-bold text-slate-500 mb-8">يُعتمد / الإدارة العليا</p>
-                        <p class="font-extrabold text-darkbg-900" dir="ltr">ANDY MOON TRADING</p>
+                        <p class="font-extrabold text-darkbg-900">${escapeHTML(signatures.approver || 'ANDY MOON TRADING')}</p>
                         <p class="text-slate-400 mt-1">التوقيع والختم: ..............................</p>
                     </div>
                 </div>
@@ -1807,21 +2357,17 @@
             window.print();
         }
 
+        // =====================================================================
+        // 7. نموذج توثيق / تعديل الاجتماع الشامل
+        // =====================================================================
         function buildMergedAgendaForDepartments(selectedDepts) {
             const specialItems = [];
-            if (selectedDepts.length === 1) {
-                const d = selectedDepts[0];
+            selectedDepts.forEach(d => {
+                const shortName = d.name.split('(')[0].trim();
                 (d.specialAgenda || []).forEach(item => {
-                    specialItems.push(`4. [${d.name.split('(')[0].trim()}] ${item}`);
+                    specialItems.push(`4. [${shortName}] ${item}`);
                 });
-            } else if (selectedDepts.length > 1) {
-                selectedDepts.forEach(d => {
-                    const shortName = d.name.split('(')[0].trim();
-                    (d.specialAgenda || []).forEach(item => {
-                        specialItems.push(`4. [${shortName}] ${item}`);
-                    });
-                });
-            }
+            });
 
             if (specialItems.length === 0) specialItems.push('4. البنود الخاصة بطبيعة عمل القسم');
 
@@ -1895,7 +2441,7 @@
             } else if (selectedDepts.length === 1) {
                 const d = selectedDepts[0];
                 document.getElementById('dept-card-frequency').textContent = d.frequency || 'كل أسبوعين';
-                document.getElementById('dept-card-schedule').textContent = `${d.day || 'السبت'} | ${d.timeLabel || '5:00 - 5:30 مساءً'}`;
+                document.getElementById('dept-card-schedule').textContent = `${d.day || 'السبت'} | ${d.timeLabel || '11:00 - 11:30 صباحاً'}`;
                 document.getElementById('dept-card-objective').textContent = `الهدف: ${d.objective || '-'}`;
             } else {
                 const names = selectedDepts.map(d => d.name.split('(')[0].trim()).join(' + ');
@@ -1917,7 +2463,9 @@
                 }
 
                 if (selectedDepts.length === 1) {
-                    if (selectedDepts[0].manager) document.getElementById('field-chair').value = selectedDepts[0].manager;
+                    if (!document.getElementById('field-chair').value) {
+                        document.getElementById('field-chair').value = signatures.chair || selectedDepts[0].manager || '';
+                    }
                     if (selectedDepts[0].defaultTime) document.getElementById('field-time').value = selectedDepts[0].defaultTime;
                     if (selectedDepts[0].day) document.getElementById('field-day').value = selectedDepts[0].day;
                 }
@@ -1994,7 +2542,7 @@
                 document.getElementById('field-status').value = m.status || 'approved';
                 document.getElementById('field-date').value = m.date;
                 document.getElementById('field-day').value = m.day || 'السبت';
-                document.getElementById('field-time').value = m.time || '17:00';
+                document.getElementById('field-time').value = m.time || '11:00';
                 document.getElementById('field-location').value = m.location || '';
                 document.getElementById('field-chair').value = m.chair || '';
                 document.getElementById('field-secretary').value = m.secretary || '';
@@ -2018,10 +2566,10 @@
                 document.getElementById('field-status').value = 'approved';
                 document.getElementById('field-date').value = prefillData.date || new Date().toISOString().split('T')[0];
                 syncMeetingDayFromDate();
-                document.getElementById('field-time').value = '17:00';
+                document.getElementById('field-time').value = '11:00';
                 document.getElementById('field-location').value = 'مقر شركة ANDY MOON TRADING';
-                document.getElementById('field-chair').value = prefillData.chair || '';
-                document.getElementById('field-secretary').value = prefillData.secretary || '';
+                document.getElementById('field-chair').value = prefillData.chair || signatures.chair || '';
+                document.getElementById('field-secretary').value = prefillData.secretary || signatures.secretary || '';
                 document.getElementById('field-summary').value = prefillData.summary || '';
 
                 currentFormSelectedDeptIds = prefillData.departmentIds || (departments[0] ? [departments[0].id] : []);
@@ -2037,8 +2585,10 @@
                 document.getElementById('field-record-type').value = 'regular';
                 document.getElementById('field-date').value = new Date().toISOString().split('T')[0];
                 syncMeetingDayFromDate();
-                document.getElementById('field-time').value = (customMeta && customMeta.time) || '17:00';
+                document.getElementById('field-time').value = (customMeta && customMeta.time) || '11:00';
                 document.getElementById('field-location').value = 'قاعة الاجتماعات - ANDY MOON TRADING';
+                document.getElementById('field-chair').value = (customMeta && customMeta.chair) || signatures.chair || '';
+                document.getElementById('field-secretary').value = signatures.secretary || 'مقرر لجنة الاجتماعات الدورية';
 
                 currentFormSelectedDeptIds = Array.isArray(preselectedDeptIds) && preselectedDeptIds.length > 0
                     ? [...preselectedDeptIds]
@@ -2191,6 +2741,14 @@
                 ? selectedDepts.map(d => d.name).join(' + ')
                 : 'اجتماع عام';
 
+            const chairVal = document.getElementById('field-chair').value.trim();
+            const secretaryVal = document.getElementById('field-secretary').value.trim();
+
+            if (document.getElementById('field-save-signatures-default').checked) {
+                if (chairVal) signatures.chair = chairVal;
+                if (secretaryVal) signatures.secretary = secretaryVal;
+            }
+
             const attendees = [];
             document.querySelectorAll('.attendee-row').forEach(row => {
                 const name = row.querySelector('.att-name').value.trim();
@@ -2243,8 +2801,8 @@
                 day: document.getElementById('field-day').value,
                 time: document.getElementById('field-time').value,
                 location: document.getElementById('field-location').value.trim(),
-                chair: document.getElementById('field-chair').value.trim(),
-                secretary: document.getElementById('field-secretary').value.trim(),
+                chair: chairVal,
+                secretary: secretaryVal,
                 summary: document.getElementById('field-summary').value.trim(),
                 attendees,
                 attachments: currentFormAttachments,
@@ -2256,10 +2814,10 @@
             if (existingId) {
                 const idx = meetings.findIndex(m => m.id === existingId);
                 if (idx !== -1) meetings[idx] = meetingObj;
-                showToast('تم تحديث المحضر بنجاح', 'success');
+                showToast('تم تحديث المحضر وحفظ التوقيعات بنجاح', 'success');
             } else {
                 meetings.unshift(meetingObj);
-                showToast('تم حفظ واعتماد محضر الاجتماع بنجاح', 'success');
+                showToast('تم حفظ واعتماد محضر الاجتماع وتثبيت التوقيعات', 'success');
             }
 
             saveMeetings();
@@ -2268,6 +2826,9 @@
             refreshUI();
         }
 
+        // =====================================================================
+        // 8. سجل المحاضر ومعاينة المحضر الرسمي للطباعة
+        // =====================================================================
         function renderMeetingsGrid() {
             const grid = document.getElementById('meetings-grid');
             const emptyState = document.getElementById('empty-meetings-state');
@@ -2380,19 +2941,10 @@
 
             document.getElementById('printable-minutes-area').innerHTML = `
                 <div class="border-b-2 border-crimson-800 pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div class="flex items-start gap-3.5">
-                        <div class="w-14 h-14 rounded-2xl bg-white flex items-center justify-center shrink-0 p-1.5 border-2 border-crimson-800">
-                            <svg viewBox="0 0 100 100" class="w-full h-full">
-                                <path d="M18 22 A 40 40 0 1 1 78 78" fill="none" stroke="#8B1E24" stroke-width="6.5" stroke-linecap="round"/>
-                                <text x="13" y="62" font-family="Arial, sans-serif" font-weight="900" font-size="38" fill="#8B1E24">A</text>
-                                <text x="22" y="81" font-family="Arial, sans-serif" font-weight="800" font-size="18" fill="#d97706">&amp;</text>
-                                <text x="43" y="76" font-family="Arial, sans-serif" font-weight="900" font-size="42" fill="#8B1E24">M</text>
-                            </svg>
-                        </div>
+                    <div class="flex items-start gap-4">
+                        <div class="shrink-0 bg-white px-2 py-1 rounded-xl border border-slate-200">${renderBrandLogo('print')}</div>
                         <div>
                             <div class="flex flex-wrap items-center gap-2 text-crimson-800 font-black text-xs mb-1">
-                                <span dir="ltr">ANDY MOON TRADING</span>
-                                <span>•</span>
                                 <span>المرجع: ${escapeHTML(m.id)}</span>
                             </div>
                             <h1 class="text-xl sm:text-2xl font-extrabold text-darkbg-900">${escapeHTML(m.title)}</h1>
@@ -2516,12 +3068,12 @@
 
                 <div class="pt-8 mt-8 border-t border-slate-300 grid grid-cols-2 gap-8 text-center text-sm">
                     <div>
-                        <p class="font-bold text-slate-500 mb-8">مقرر الاجتماع</p>
+                        <p class="font-bold text-slate-500 mb-8">توقيع مقرر الاجتماع</p>
                         <p class="font-extrabold text-darkbg-900">${escapeHTML(m.secretary)}</p>
                         <p class="text-xs text-slate-400 mt-1">التوقيع: ..............................</p>
                     </div>
                     <div>
-                        <p class="font-bold text-slate-500 mb-8">يُعتمد / رئيس الاجتماع</p>
+                        <p class="font-bold text-slate-500 mb-8">يُعتمد / توقيع رئيس الاجتماع</p>
                         <p class="font-extrabold text-darkbg-900">${escapeHTML(m.chair)}</p>
                         <p class="text-xs text-slate-400 mt-1">التوقيع: ..............................</p>
                     </div>
@@ -2541,6 +3093,9 @@
             window.print();
         }
 
+        // =====================================================================
+        // 9. متابعة المهام والأقسام والموظفين
+        // =====================================================================
         function setTaskStatusFilter(filter) {
             currentTaskFilter = filter;
             ['all', 'pending', 'overdue', 'completed'].forEach(p => {
@@ -2641,7 +3196,7 @@
                                 </div>
                                 <div class="flex flex-wrap items-center gap-2 mt-1.5 text-xs text-slate-600">
                                     <span class="font-bold text-amberwarm-600">${escapeHTML(dept.day || 'السبت')} • ${escapeHTML(dept.timeLabel || '')}</span>
-                                    ${dept.manager ? `<span>| المدير: <strong>${escapeHTML(dept.manager)}</strong></span>` : ''}
+                                    ${dept.whatsappPhone ? `<span class="text-emerald-700 font-bold" dir="ltr">(${escapeHTML(dept.whatsappPhone)})</span>` : ''}
                                 </div>
                             </div>
                             <div class="flex items-center gap-1 shrink-0">
@@ -2693,9 +3248,10 @@
                 document.getElementById('edit-dept-name').value = d.name;
                 document.getElementById('edit-dept-day').value = d.day || 'السبت';
                 document.getElementById('edit-dept-frequency').value = d.frequency || 'كل أسبوعين (Every 2 Weeks)';
-                document.getElementById('edit-dept-time-label').value = d.timeLabel || '5:00 - 5:30 مساءً';
-                document.getElementById('edit-dept-default-time').value = d.defaultTime || '17:00';
+                document.getElementById('edit-dept-time-label').value = d.timeLabel || '11:00 - 11:30 صباحاً';
+                document.getElementById('edit-dept-default-time').value = d.defaultTime || '11:00';
                 document.getElementById('edit-dept-manager').value = d.manager || '';
+                document.getElementById('edit-dept-whatsapp').value = d.whatsappPhone || '';
                 document.getElementById('edit-dept-objective').value = d.objective || '';
                 document.getElementById('edit-dept-agenda').value = (d.specialAgenda || []).join('\n');
             } else {
@@ -2703,9 +3259,10 @@
                 document.getElementById('edit-dept-name').value = '';
                 document.getElementById('edit-dept-day').value = 'الأحد';
                 document.getElementById('edit-dept-frequency').value = 'كل أسبوعين (Every 2 Weeks)';
-                document.getElementById('edit-dept-time-label').value = '5:00 - 5:30 مساءً';
-                document.getElementById('edit-dept-default-time').value = '17:00';
+                document.getElementById('edit-dept-time-label').value = '11:00 - 11:30 صباحاً';
+                document.getElementById('edit-dept-default-time').value = '11:00';
                 document.getElementById('edit-dept-manager').value = '';
+                document.getElementById('edit-dept-whatsapp').value = '';
                 document.getElementById('edit-dept-objective').value = '';
                 document.getElementById('edit-dept-agenda').value = '';
             }
@@ -2724,8 +3281,9 @@
             const day = document.getElementById('edit-dept-day').value;
             const frequency = document.getElementById('edit-dept-frequency').value;
             const timeLabel = document.getElementById('edit-dept-time-label').value.trim();
-            const defaultTime = document.getElementById('edit-dept-default-time').value || '17:00';
+            const defaultTime = document.getElementById('edit-dept-default-time').value || '11:00';
             const manager = document.getElementById('edit-dept-manager').value.trim();
+            const whatsappPhone = document.getElementById('edit-dept-whatsapp').value.trim();
             const objective = document.getElementById('edit-dept-objective').value.trim();
             const specialAgenda = document.getElementById('edit-dept-agenda').value
                 .split(/\r?\n/)
@@ -2741,10 +3299,11 @@
                     d.timeLabel = timeLabel;
                     d.defaultTime = defaultTime;
                     d.manager = manager;
+                    d.whatsappPhone = whatsappPhone;
                     d.objective = objective;
                     d.specialAgenda = specialAgenda;
                 }
-                showToast('تم تحديث موعد وبيانات القسم بنجاح', 'success');
+                showToast('تم حفظ موعد وبيانات القسم بشكل دائم', 'success');
             } else {
                 departments.push({
                     id: 'DEPT-' + Date.now(),
@@ -2754,11 +3313,12 @@
                     timeLabel,
                     defaultTime,
                     manager,
+                    whatsappPhone,
                     objective,
                     specialAgenda,
                     employees: manager ? [{ id: 'EMP-' + Date.now(), name: manager, role: 'مدير القسم', code: '' }] : []
                 });
-                showToast('تمت إضافة القسم الجديد بنجاح', 'success');
+                showToast('تمت إضافة القسم الجديد وحفظه بشكل دائم', 'success');
             }
 
             saveDepartments();
@@ -2844,6 +3404,9 @@
             showToast('تم حذف الموظف', 'success');
         }
 
+        // =====================================================================
+        // 10. المرفقات والاستيراد الذكي للنصوص والنسخ الاحتياطي
+        // =====================================================================
         function setupFileDragAndDrop() {
             const dropZone = document.getElementById('file-drop-zone');
             if (!dropZone) return;
@@ -3019,12 +3582,14 @@
         function exportDataJSON() {
             document.getElementById('data-dropdown').classList.add('hidden');
             const payload = {
-                version: '6.0',
+                version: '8.0',
                 company: 'ANDY MOON TRADING',
                 exportedAt: new Date().toISOString(),
                 departments,
                 mergedSchedules,
-                meetings
+                meetings,
+                signatures,
+                mergeModeEnabled
             };
             const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
@@ -3046,13 +3611,15 @@
                     if (Array.isArray(data)) {
                         meetings = data;
                     } else if (data && typeof data === 'object') {
-                        if (Array.isArray(data.departments)) { departments = data.departments; saveDepartments(); }
-                        if (Array.isArray(data.mergedSchedules)) { mergedSchedules = data.mergedSchedules; saveMergedSchedules(); }
-                        if (Array.isArray(data.meetings)) { meetings = data.meetings; }
+                        if (Array.isArray(data.departments)) departments = data.departments;
+                        if (Array.isArray(data.mergedSchedules)) mergedSchedules = data.mergedSchedules;
+                        if (Array.isArray(data.meetings)) meetings = data.meetings;
+                        if (data.signatures) signatures = { ...DEFAULT_SIGNATURES, ...data.signatures };
+                        if (typeof data.mergeModeEnabled === 'boolean') mergeModeEnabled = data.mergeModeEnabled;
                     }
-                    saveMeetings();
+                    persistAllState(true);
                     refreshUI();
-                    showToast('تم استيراد البيانات بنجاح', 'success');
+                    showToast('تم استيراد البيانات وحفظها بشكل دائم', 'success');
                 } catch {
                     showToast('ملف JSON غير صالح', 'error');
                 }
@@ -3066,7 +3633,7 @@
             document.getElementById('data-dropdown').classList.add('hidden');
             try {
                 let htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-                const seedReplacement = `/* SEED_DATA_START */\n        const DEFAULT_DEPARTMENTS = ${JSON.stringify(departments, null, 12)};\n\n        const DEFAULT_MERGED_SCHEDULES = ${JSON.stringify(mergedSchedules, null, 12)};\n        const DEFAULT_MEETINGS = ${JSON.stringify(meetings, null, 12)};\n        /* SEED_DATA_END */`;
+                const seedReplacement = `/* SEED_DATA_START */\n        const DEFAULT_DEPARTMENTS = ${JSON.stringify(departments, null, 12)};\n\n        const DEFAULT_MERGED_SCHEDULES = ${JSON.stringify(mergedSchedules, null, 12)};\n\n        const DEFAULT_SIGNATURES = ${JSON.stringify(signatures, null, 12)};\n\n        const DEFAULT_MEETINGS = ${JSON.stringify(meetings, null, 12)};\n        /* SEED_DATA_END */`;
                 const regex = /\/\* SEED_DATA_START \*\/[\s\S]*?\/\* SEED_DATA_END \*\//;
 
                 if (regex.test(htmlContent)) {
@@ -3078,7 +3645,7 @@
                     a.download = 'mihwar-andy-moon-updated.html';
                     a.click();
                     URL.revokeObjectURL(url);
-                    showToast('تم تنزيل ملف mihwar-andy-moon-updated.html شاملاً كافة بياناتك', 'success');
+                    showToast('تم تنزيل ملف mihwar-andy-moon-updated.html شاملاً كافة تعديلاتك وتوقيعاتك', 'success');
                 } else {
                     showToast('تعذر تضمين البيانات تلقائياً، استخدم تصدير JSON', 'error');
                 }
@@ -3091,16 +3658,16 @@
             document.getElementById('data-dropdown').classList.add('hidden');
             openConfirmDialog(
                 'إعادة ضبط البيانات الافتراضية',
-                'سيؤدي ذلك إلى استعادة الأقسام الـ 12 والموظفين الـ 30 المعتمدين لشركة ANDY MOON TRADING. هل تود المتابعة؟',
+                'سيؤدي ذلك إلى استعادة الجدول والمواعيد المعتمدة والأقسام الـ 12 والموظفين الـ 30 لشركة ANDY MOON TRADING. هل تود المتابعة؟',
                 () => {
                     departments = JSON.parse(JSON.stringify(DEFAULT_DEPARTMENTS));
                     mergedSchedules = JSON.parse(JSON.stringify(DEFAULT_MERGED_SCHEDULES));
                     meetings = JSON.parse(JSON.stringify(DEFAULT_MEETINGS));
-                    saveDepartments();
-                    saveMergedSchedules();
-                    saveMeetings();
+                    signatures = { ...DEFAULT_SIGNATURES };
+                    mergeModeEnabled = true;
+                    persistAllState(true);
                     refreshUI();
-                    showToast('تمت استعادة البيانات الافتراضية بنجاح', 'success');
+                    showToast('تمت استعادة البيانات الافتراضية المعتمدة', 'success');
                 }
             );
         }
