@@ -4,9 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ANDY MOON TRADING | منصة مِحْوَر لتوثيق وإدارة الاجتماعات الدورية</title>
+    <!-- خطوط عربية واضحة ودعم متجاوب -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS للتصميم المتجاوب -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -44,11 +46,13 @@
             font-family: 'Tajawal', 'Cairo', sans-serif;
             background-color: #f8fafc;
             color: #111827;
+            overflow-x: hidden;
         }
         h1, h2, h3, h4, .font-heading {
             font-family: 'Cairo', 'Tajawal', sans-serif;
         }
 
+        /* شريط تمرير ناعم */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -64,6 +68,7 @@
             background: #94a3b8;
         }
 
+        /* تنسيقات الطباعة الرسمية A4 للمحضر أو الجدول الدوري */
         @media print {
             body * {
                 visibility: hidden;
@@ -118,11 +123,12 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col pb-24 lg:pb-0">
 
-    <!-- الشريط العلوي -->
+    <!-- الشريط العلوي بهوية ANDY MOON TRADING -->
     <header class="bg-darkbg-900 text-white shadow-xl sticky top-0 z-30 no-print border-b-2 border-crimson-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- شعار الشركة وعنوان المنصة -->
             <div class="flex items-center gap-3">
                 <div class="w-11 h-11 rounded-2xl bg-white flex items-center justify-center shadow-md shrink-0 p-1.5 border-2 border-amberwarm-500">
                     <svg viewBox="0 0 100 100" class="w-full h-full">
@@ -141,9 +147,10 @@
                 </div>
             </div>
 
+            <!-- أزرار التحكم السريع -->
             <div class="flex flex-wrap items-center gap-2">
                 <div class="relative" id="data-menu-container">
-                    <button type="button" onclick="toggleDataMenu()" class="px-3 py-2 rounded-xl bg-darkbg-800 hover:bg-slate-700 text-slate-100 text-xs sm:text-sm font-bold border border-slate-700 transition flex items-center gap-1.5">
+                    <button type="button" onclick="toggleDataMenu()" class="min-h-[40px] px-3 py-2 rounded-xl bg-darkbg-800 hover:bg-slate-700 text-slate-100 text-xs sm:text-sm font-bold border border-slate-700 transition flex items-center gap-1.5">
                         <span class="inline-flex items-center text-amberwarm-400" data-icon="database"></span>
                         <span>البيانات ▾</span>
                     </button>
@@ -170,12 +177,12 @@
                     </div>
                 </div>
 
-                <button type="button" onclick="openSmartImportModal()" class="px-3 py-2 rounded-xl bg-darkbg-800 hover:bg-slate-700 text-amberwarm-400 border border-slate-700 font-bold text-xs sm:text-sm transition flex items-center gap-1.5">
+                <button type="button" onclick="openSmartImportModal()" class="min-h-[40px] px-3 py-2 rounded-xl bg-darkbg-800 hover:bg-slate-700 text-amberwarm-400 border border-slate-700 font-bold text-xs sm:text-sm transition flex items-center gap-1.5">
                     <span class="inline-flex items-center" data-icon="sparkles"></span>
                     <span>استيراد نص</span>
                 </button>
 
-                <button type="button" onclick="openMeetingModal()" class="px-3.5 py-2 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white font-bold text-xs sm:text-sm shadow-lg shadow-crimson-900/30 border border-amberwarm-500/30 transition flex items-center gap-1.5 active:scale-95">
+                <button type="button" onclick="openMeetingModal()" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white font-bold text-xs sm:text-sm shadow-lg shadow-crimson-900/30 border border-amberwarm-500/30 transition flex items-center gap-1.5 active:scale-95">
                     <span class="inline-flex items-center text-amberwarm-400" data-icon="plus-circle"></span>
                     <span>+ توثيق اجتماع جديد</span>
                 </button>
@@ -184,10 +191,10 @@
     </header>
 
     <!-- المحتوى الرئيسي -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 no-print">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-8 no-print">
 
         <!-- بطاقات مؤشرات الأداء -->
-        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-6 sm:mb-8">
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 sm:gap-4 mb-6 sm:mb-8">
             <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm flex items-center justify-between">
                 <div>
                     <p class="text-xs font-bold text-slate-500 mb-1">إجمالي المحاضر الموثقة</p>
@@ -237,36 +244,37 @@
         <!-- شريط التبويبات الـ 4 الرئيسية -->
         <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 border-b border-slate-200 pb-4 mb-6">
             <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 bg-slate-200/80 p-1.5 rounded-2xl w-full xl:w-auto">
-                <button type="button" onclick="switchTab('schedule')" id="tab-btn-schedule" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-white text-darkbg-900 shadow-sm">
+                <button type="button" onclick="switchTab('schedule')" id="tab-btn-schedule" class="min-h-[42px] px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-white text-darkbg-900 shadow-sm">
                     <span class="inline-flex items-center text-crimson-800" data-icon="calendar"></span>
                     <span>جدول الاجتماعات والأجندة المعتمد</span>
                     <span id="badge-schedule-count" class="px-2 py-0.5 text-xs rounded-full bg-red-100 text-crimson-800 font-extrabold">12</span>
                 </button>
-                <button type="button" onclick="switchTab('meetings')" id="tab-btn-meetings" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-600 hover:text-darkbg-900">
+                <button type="button" onclick="switchTab('meetings')" id="tab-btn-meetings" class="min-h-[42px] px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-600 hover:text-darkbg-900">
                     <span class="inline-flex items-center text-teal-600" data-icon="folder"></span>
                     <span>سجل المحاضر</span>
                     <span id="badge-meetings-count" class="px-2 py-0.5 text-xs rounded-full bg-slate-200 text-slate-700 font-bold">0</span>
                 </button>
-                <button type="button" onclick="switchTab('tasks')" id="tab-btn-tasks" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-600 hover:text-darkbg-900">
+                <button type="button" onclick="switchTab('tasks')" id="tab-btn-tasks" class="min-h-[42px] px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-600 hover:text-darkbg-900">
                     <span class="inline-flex items-center text-amberwarm-600" data-icon="list"></span>
                     <span>متابعة المهام والتوصيات</span>
                     <span id="badge-pending-tasks" class="px-2 py-0.5 text-xs rounded-full bg-amber-100 text-amber-800 font-bold">0</span>
                 </button>
-                <button type="button" onclick="switchTab('departments')" id="tab-btn-departments" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-600 hover:text-darkbg-900">
+                <button type="button" onclick="switchTab('departments')" id="tab-btn-departments" class="min-h-[42px] px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-600 hover:text-darkbg-900">
                     <span class="inline-flex items-center text-indigo-600" data-icon="users"></span>
                     <span>الأقسام والموظفون</span>
                     <span id="badge-total-employees" class="px-2 py-0.5 text-xs rounded-full bg-indigo-100 text-indigo-800 font-bold">30</span>
                 </button>
             </div>
 
+            <!-- شريط البحث والفلترة في تبويب سجل المحاضر -->
             <div id="meetings-filters-bar" class="hidden flex flex-wrap items-center gap-2 w-full xl:w-auto">
                 <div class="relative flex-1 sm:w-52">
-                    <input type="text" id="search-input" oninput="renderMeetingsGrid()" placeholder="بحث في العناوين، القرارات..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-crimson-800">
+                    <input type="text" id="search-input" oninput="renderMeetingsGrid()" placeholder="بحث في العناوين، القرارات..." class="w-full min-h-[40px] px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-crimson-800">
                 </div>
-                <select id="filter-department" onchange="renderMeetingsGrid()" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-crimson-800 max-w-[210px]">
+                <select id="filter-department" onchange="renderMeetingsGrid()" class="min-h-[40px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-crimson-800 max-w-[210px]">
                     <option value="all">جميع الأقسام</option>
                 </select>
-                <select id="filter-type" onchange="renderMeetingsGrid()" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-crimson-800">
+                <select id="filter-type" onchange="renderMeetingsGrid()" class="min-h-[40px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-crimson-800">
                     <option value="all">جميع السجلات</option>
                     <option value="regular">اجتماع دوري حالي</option>
                     <option value="archived">محضر سابق (أرشيف)</option>
@@ -276,7 +284,7 @@
 
         <!-- التبويب 1: جدول الاجتماعات والأجندة المعتمد -->
         <section id="view-schedule" class="fade-in space-y-6">
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-4">
                     <div>
                         <div class="flex flex-wrap items-center gap-2">
@@ -286,11 +294,11 @@
                         <p class="text-xs text-slate-500 mt-1">تُدرج هذه البنود تلقائياً في كل محضر مع دمج البنود الخاصة بالقسم أو الأقسام المختارة في البند رقم (4).</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-                        <button type="button" onclick="openMergeScheduleModal()" class="px-4 py-2.5 rounded-xl bg-amberwarm-500 hover:bg-amberwarm-600 text-darkbg-950 text-xs sm:text-sm font-extrabold shadow-sm flex items-center gap-2 transition">
+                        <button type="button" onclick="openMergeScheduleModal()" class="min-h-[40px] px-4 py-2.5 rounded-xl bg-amberwarm-500 hover:bg-amberwarm-600 text-darkbg-950 text-xs sm:text-sm font-extrabold shadow-sm flex items-center gap-2 transition">
                             <span class="inline-flex items-center" data-icon="merge"></span>
                             <span>دمج أقسام في اجتماع موحد</span>
                         </button>
-                        <button type="button" onclick="openSchedulePrintModal()" class="px-4 py-2.5 rounded-xl bg-darkbg-900 hover:bg-darkbg-800 text-white text-xs sm:text-sm font-bold shadow-sm flex items-center gap-2 transition">
+                        <button type="button" onclick="openSchedulePrintModal()" class="min-h-[40px] px-4 py-2.5 rounded-xl bg-darkbg-900 hover:bg-darkbg-800 text-white text-xs sm:text-sm font-bold shadow-sm flex items-center gap-2 transition">
                             <span class="inline-flex items-center text-amberwarm-400" data-icon="printer"></span>
                             <span>طباعة جدول الاجتماعات المعتمد</span>
                         </button>
@@ -333,6 +341,7 @@
                 </div>
             </div>
 
+            <!-- الاجتماعات الدورية المدمجة -->
             <div id="merged-meetings-section" class="hidden bg-white rounded-2xl border-2 border-amberwarm-400 shadow-sm overflow-hidden">
                 <div class="p-4 sm:p-5 bg-amberwarm-50 border-b border-amberwarm-200 flex flex-wrap items-center justify-between gap-3">
                     <div class="flex items-center gap-2.5">
@@ -346,8 +355,9 @@
                 <div id="merged-schedule-list" class="divide-y divide-amberwarm-100"></div>
             </div>
 
+            <!-- جدول الأقسام الدورية -->
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                <div class="p-5 bg-darkbg-900 text-white flex flex-wrap items-center justify-between gap-3 border-b-2 border-crimson-800">
+                <div class="p-4 sm:p-5 bg-darkbg-900 text-white flex flex-wrap items-center justify-between gap-3 border-b-2 border-crimson-800">
                     <div>
                         <h2 id="schedule-main-heading" class="text-base sm:text-lg font-extrabold flex items-center gap-2">
                             <span class="inline-flex items-center text-amberwarm-400" data-icon="calendar"></span>
@@ -356,7 +366,7 @@
                         <p class="text-xs text-slate-300 mt-0.5">يمكنك تعديل اليوم أو الوقت أو الدورية لأي قسم مباشرة أو بدء توثيق اجتماعه فوراً</p>
                     </div>
                     <div class="flex items-center gap-2">
-                        <select id="schedule-day-filter" onchange="renderApprovedScheduleView()" class="px-3 py-2 rounded-xl bg-darkbg-800 text-white border border-slate-700 text-xs font-bold focus:outline-none">
+                        <select id="schedule-day-filter" onchange="renderApprovedScheduleView()" class="min-h-[38px] px-3 py-2 rounded-xl bg-darkbg-800 text-white border border-slate-700 text-xs font-bold focus:outline-none">
                             <option value="all">جميع أيام الأسبوع</option>
                             <option value="السبت">السبت</option>
                             <option value="الأحد">الأحد</option>
@@ -374,16 +384,16 @@
         <!-- التبويب 2: سجل المحاضر -->
         <section id="view-meetings" class="hidden fade-in">
             <div id="meetings-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-            <div id="empty-meetings-state" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 p-12 text-center my-4">
+            <div id="empty-meetings-state" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 p-10 sm:p-12 text-center my-4">
                 <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4" data-icon="file-text"></div>
                 <h3 class="text-lg font-bold text-darkbg-900 mb-1">لا توجد محاضر موثقة حالياً</h3>
                 <p class="text-sm text-slate-500 mb-5">ابدأ بتوثيق اجتماع دوري جديد أو استورد نص محضر سابق لأرشفته في النظام.</p>
                 <div class="flex flex-wrap justify-center gap-3">
-                    <button type="button" onclick="openMeetingModal()" class="px-5 py-2.5 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-sm font-bold inline-flex items-center gap-2 transition">
+                    <button type="button" onclick="openMeetingModal()" class="min-h-[42px] px-5 py-2.5 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-sm font-bold inline-flex items-center gap-2 transition">
                         <span class="inline-flex items-center" data-icon="plus"></span>
                         <span>توثيق اجتماع جديد</span>
                     </button>
-                    <button type="button" onclick="switchTab('schedule')" class="px-5 py-2.5 rounded-xl bg-darkbg-900 hover:bg-darkbg-800 text-white text-sm font-bold inline-flex items-center gap-2 transition">
+                    <button type="button" onclick="switchTab('schedule')" class="min-h-[42px] px-5 py-2.5 rounded-xl bg-darkbg-900 hover:bg-darkbg-800 text-white text-sm font-bold inline-flex items-center gap-2 transition">
                         <span class="inline-flex items-center text-amberwarm-400" data-icon="calendar"></span>
                         <span>جدول الأقسام الدورية</span>
                     </button>
@@ -400,14 +410,14 @@
                         <p class="text-xs text-slate-500">انقر على زر الحالة لتبديل حالة المهمة مباشرة (قيد التنفيذ / مكتملة / متأخرة)</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <button type="button" onclick="setTaskStatusFilter('all')" id="task-pill-all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-darkbg-900 text-white transition">الكل</button>
-                        <button type="button" onclick="setTaskStatusFilter('pending')" id="task-pill-pending" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">قيد التنفيذ</button>
-                        <button type="button" onclick="setTaskStatusFilter('overdue')" id="task-pill-overdue" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">متأخرة</button>
-                        <button type="button" onclick="setTaskStatusFilter('completed')" id="task-pill-completed" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">مكتملة</button>
+                        <button type="button" onclick="setTaskStatusFilter('all')" id="task-pill-all" class="min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold bg-darkbg-900 text-white transition">الكل</button>
+                        <button type="button" onclick="setTaskStatusFilter('pending')" id="task-pill-pending" class="min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">قيد التنفيذ</button>
+                        <button type="button" onclick="setTaskStatusFilter('overdue')" id="task-pill-overdue" class="min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">متأخرة</button>
+                        <button type="button" onclick="setTaskStatusFilter('completed')" id="task-pill-completed" class="min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">مكتملة</button>
                     </div>
                 </div>
                 <div class="overflow-x-auto">
-                    <table class="w-full text-right border-collapse">
+                    <table class="w-full text-right border-collapse min-w-[600px]">
                         <thead>
                             <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-500">
                                 <th class="py-3.5 px-4">الحالة (انقر للتغيير)</th>
@@ -429,7 +439,7 @@
 
         <!-- التبويب 4: الأقسام والموظفون -->
         <section id="view-departments" class="hidden fade-in space-y-6">
-            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                     <h2 class="text-lg font-extrabold text-darkbg-900 flex items-center gap-2">
                         <span class="inline-flex items-center text-crimson-800" data-icon="building"></span>
@@ -438,11 +448,11 @@
                     <p class="text-xs text-slate-500 mt-1">إدارة كاملة للأقسام ومواعيدها الدورية والموظفين التابعين لكل قسم.</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2.5">
-                    <button type="button" onclick="openDepartmentEditModal()" class="px-4 py-2.5 rounded-xl bg-darkbg-900 hover:bg-darkbg-800 text-white text-sm font-bold flex items-center gap-2 transition">
+                    <button type="button" onclick="openDepartmentEditModal()" class="min-h-[40px] px-4 py-2.5 rounded-xl bg-darkbg-900 hover:bg-darkbg-800 text-white text-sm font-bold flex items-center gap-2 transition">
                         <span class="inline-flex items-center text-amberwarm-400" data-icon="plus"></span>
                         <span>إضافة قسم جديد</span>
                     </button>
-                    <button type="button" onclick="openEmployeeModal()" class="px-4 py-2.5 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-sm font-bold flex items-center gap-2 transition shadow-sm">
+                    <button type="button" onclick="openEmployeeModal()" class="min-h-[40px] px-4 py-2.5 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-sm font-bold flex items-center gap-2 transition shadow-sm">
                         <span class="inline-flex items-center" data-icon="user-plus"></span>
                         <span>إضافة موظف</span>
                     </button>
@@ -452,10 +462,20 @@
         </section>
     </main>
 
+    <!-- شريط تنقل سفلي ثابت على الجوال لسهولة الوصول السريع -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-darkbg-950/95 backdrop-blur-md text-white border-t border-slate-800 px-2 py-1.5 no-print shadow-2xl">
+        <div class="grid grid-cols-4 gap-1 text-[11px] font-bold">
+            <button type="button" onclick="switchTab('schedule')" id="mob-nav-schedule" class="min-h-[46px] px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-amberwarm-400 bg-white/10 transition"></button>
+            <button type="button" onclick="switchTab('meetings')" id="mob-nav-meetings" class="min-h-[46px] px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-400 transition"></button>
+            <button type="button" onclick="switchTab('tasks')" id="mob-nav-tasks" class="min-h-[46px] px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-400 transition"></button>
+            <button type="button" onclick="switchTab('departments')" id="mob-nav-departments" class="min-h-[46px] px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-400 transition"></button>
+        </div>
+    </nav>
+
     <!-- نافذة توثيق / تعديل محضر الاجتماع -->
     <div id="meeting-form-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-darkbg-950/70 backdrop-blur-sm p-2 sm:p-5 no-print">
         <div class="max-w-5xl mx-auto bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-3 fade-in">
-            <div class="bg-darkbg-900 text-white px-5 py-4 flex items-center justify-between border-b-2 border-crimson-800">
+            <div class="bg-darkbg-900 text-white px-4 sm:px-5 py-4 flex items-center justify-between border-b-2 border-crimson-800">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-crimson-800 border border-amberwarm-500/40 flex items-center justify-center text-amberwarm-400" data-icon="edit"></div>
                     <div>
@@ -464,7 +484,7 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button type="button" onclick="openSmartImportModal()" class="px-3 py-1.5 rounded-lg bg-darkbg-800 hover:bg-slate-700 text-amberwarm-400 text-xs font-bold border border-slate-700 flex items-center gap-1.5 transition">
+                    <button type="button" onclick="openSmartImportModal()" class="min-h-[36px] px-3 py-1.5 rounded-lg bg-darkbg-800 hover:bg-slate-700 text-amberwarm-400 text-xs font-bold border border-slate-700 flex items-center gap-1.5 transition">
                         <span class="inline-flex items-center" data-icon="sparkles"></span>
                         <span>لصق نص</span>
                     </button>
@@ -478,7 +498,7 @@
                 <div class="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
                         <div>
-                            <h3 class="text-sm font-extrabold text-darkbg-900 flex items-center gap-2">
+                            <h3 class="text-sm font-extrabold text-darkbg-900 flex flex-wrap items-center gap-2">
                                 <span class="inline-flex items-center text-crimson-800" data-icon="merge"></span>
                                 <span>اختيار القسم المعني أو دمج أكثر من قسم في اجتماع واحد</span>
                                 <span id="selected-depts-counter" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-crimson-800 text-white">0 قسم محدد</span>
@@ -486,9 +506,9 @@
                             <p class="text-xs text-slate-500 mt-0.5">حدّد قسماً واحداً أو عدة أقسام وسيتم دمج موظفيها وبنود أجندتها الخاصة تلقائياً</p>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
-                            <input type="text" id="dept-picker-search" oninput="filterDeptPickerPills()" placeholder="بحث سريع عن قسم..." class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-crimson-800">
-                            <button type="button" onclick="selectAllFormDepartments()" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-xs font-bold text-slate-700">تحديد الكل</button>
-                            <button type="button" onclick="clearAllFormDepartments()" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-300 hover:bg-rose-50 text-xs font-bold text-rose-600">إلغاء التحديد</button>
+                            <input type="text" id="dept-picker-search" oninput="filterDeptPickerPills()" placeholder="بحث سريع عن قسم..." class="min-h-[36px] px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-crimson-800">
+                            <button type="button" onclick="selectAllFormDepartments()" class="min-h-[36px] px-2.5 py-1.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-xs font-bold text-slate-700">تحديد الكل</button>
+                            <button type="button" onclick="clearAllFormDepartments()" class="min-h-[36px] px-2.5 py-1.5 rounded-xl bg-white border border-slate-300 hover:bg-rose-50 text-xs font-bold text-rose-600">إلغاء التحديد</button>
                         </div>
                     </div>
 
@@ -502,7 +522,7 @@
                             </div>
                             <p id="dept-card-objective" class="text-xs text-slate-700 font-semibold pt-0.5">الهدف: مراجعة الأولويات وأهداف العمل</p>
                         </div>
-                        <button type="button" onclick="applyMergedAgendaToForm(true)" class="px-3.5 py-2 rounded-xl bg-darkbg-900 hover:bg-darkbg-800 text-white text-xs font-bold shrink-0 flex items-center gap-1.5 transition">
+                        <button type="button" onclick="applyMergedAgendaToForm(true)" class="min-h-[38px] px-3.5 py-2 rounded-xl bg-darkbg-900 hover:bg-darkbg-800 text-white text-xs font-bold shrink-0 flex items-center justify-center gap-1.5 transition">
                             <span class="inline-flex items-center text-amberwarm-400" data-icon="list"></span>
                             <span>تحديث الأجندة المدمجة</span>
                         </button>
@@ -524,12 +544,12 @@
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <div class="md:col-span-2">
                             <label class="block text-xs font-bold text-slate-700 mb-1.5">عنوان الاجتماع <span class="text-rose-500">*</span></label>
-                            <input type="text" id="field-title" required placeholder="مثال: الاجتماع الدوري المشترك لإدارة المبيعات والمشرفين" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold focus:ring-2 focus:ring-crimson-800 focus:outline-none">
+                            <input type="text" id="field-title" required placeholder="مثال: الاجتماع الدوري المشترك لإدارة المبيعات والمشرفين" class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold focus:ring-2 focus:ring-crimson-800 focus:outline-none">
                         </div>
 
                         <div>
                             <label class="block text-xs font-bold text-slate-700 mb-1.5">حالة المحضر</label>
-                            <select id="field-status" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:ring-2 focus:ring-crimson-800 focus:outline-none">
+                            <select id="field-status" class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:ring-2 focus:ring-crimson-800 focus:outline-none">
                                 <option value="approved">معتمد ونهائي</option>
                                 <option value="draft">مسودة قيد المراجعة</option>
                             </select>
@@ -537,12 +557,12 @@
 
                         <div>
                             <label class="block text-xs font-bold text-slate-700 mb-1.5">تاريخ الاجتماع <span class="text-rose-500">*</span></label>
-                            <input type="date" id="field-date" required onchange="syncMeetingDayFromDate()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-crimson-800 focus:outline-none">
+                            <input type="date" id="field-date" required onchange="syncMeetingDayFromDate()" class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-crimson-800 focus:outline-none">
                         </div>
 
                         <div>
                             <label class="block text-xs font-bold text-slate-700 mb-1.5">يوم الاجتماع <span class="text-rose-500">*</span></label>
-                            <select id="field-day" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-darkbg-900 focus:ring-2 focus:ring-crimson-800 focus:outline-none">
+                            <select id="field-day" required class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-darkbg-900 focus:ring-2 focus:ring-crimson-800 focus:outline-none">
                                 <option value="السبت">السبت</option>
                                 <option value="الأحد">الأحد</option>
                                 <option value="الإثنين">الإثنين</option>
@@ -555,22 +575,22 @@
 
                         <div>
                             <label class="block text-xs font-bold text-slate-700 mb-1.5">وقت الانعقاد <span class="text-rose-500">*</span></label>
-                            <input type="time" id="field-time" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-crimson-800 focus:outline-none">
+                            <input type="time" id="field-time" required class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-crimson-800 focus:outline-none">
                         </div>
 
                         <div>
                             <label class="block text-xs font-bold text-slate-700 mb-1.5">مقر الاجتماع / الرابط <span class="text-rose-500">*</span></label>
-                            <input type="text" id="field-location" required placeholder="قاعة الاجتماعات - ANDY MOON TRADING" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-crimson-800 focus:outline-none">
+                            <input type="text" id="field-location" required placeholder="قاعة الاجتماعات - ANDY MOON TRADING" class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-crimson-800 focus:outline-none">
                         </div>
 
                         <div>
                             <label class="block text-xs font-bold text-slate-700 mb-1.5">رئيس الاجتماع <span class="text-rose-500">*</span></label>
-                            <input type="text" id="field-chair" required placeholder="الاسم والمنصب" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-crimson-800 focus:outline-none">
+                            <input type="text" id="field-chair" required placeholder="الاسم والمنصب" class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-crimson-800 focus:outline-none">
                         </div>
 
                         <div>
                             <label class="block text-xs font-bold text-slate-700 mb-1.5">مقرر الاجتماع <span class="text-rose-500">*</span></label>
-                            <input type="text" id="field-secretary" required placeholder="اسم مقرر المحضر" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-crimson-800 focus:outline-none">
+                            <input type="text" id="field-secretary" required placeholder="اسم مقرر المحضر" class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-crimson-800 focus:outline-none">
                         </div>
                     </div>
                 </div>
@@ -578,17 +598,17 @@
                 <div class="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200 space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
                         <div>
-                            <h3 class="text-sm font-extrabold text-darkbg-900 flex items-center gap-2">
+                            <h3 class="text-sm font-extrabold text-darkbg-900 flex flex-wrap items-center gap-2">
                                 <span>كشف الحضور السريع لموظفي الأقسام المختارة</span>
                                 <span id="form-attendance-badge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">0/0 (0%)</span>
                             </h3>
                             <p class="text-[11px] text-slate-500 mt-0.5">يظهر اسم القسم بجانب كل موظف لتسهيل التمييز عند دمج الأقسام</p>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
-                            <button type="button" onclick="markAllAttendees('present')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition shadow-sm">
+                            <button type="button" onclick="markAllAttendees('present')" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition shadow-sm">
                                 تحديد الكل حاضر ✓
                             </button>
-                            <button type="button" onclick="addAttendeeRow()" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-bold flex items-center gap-1.5 transition">
+                            <button type="button" onclick="addAttendeeRow()" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-bold flex items-center gap-1.5 transition">
                                 <span class="inline-flex items-center text-crimson-800" data-icon="user-plus"></span>
                                 <span>+ مشارك خارجي</span>
                             </button>
@@ -600,7 +620,7 @@
                 <div class="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200 space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
                         <h3 class="text-sm font-extrabold text-darkbg-900">جدول الأعمال (الأجندة الثابتة وبنود الأقسام المختارة)</h3>
-                        <button type="button" onclick="addAgendaRow()" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-darkbg-900 text-xs font-bold flex items-center gap-1.5 transition">
+                        <button type="button" onclick="addAgendaRow()" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-darkbg-900 text-xs font-bold flex items-center gap-1.5 transition">
                             <span class="inline-flex items-center text-crimson-800" data-icon="plus"></span>
                             <span>إضافة بند إضافي</span>
                         </button>
@@ -617,7 +637,7 @@
                     <div class="space-y-2.5">
                         <div class="flex items-center justify-between">
                             <label class="text-xs font-bold text-slate-700">القرارات والتوصيات المعتمدة</label>
-                            <button type="button" onclick="addDecisionRow()" class="px-3 py-1.5 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-xs font-bold flex items-center gap-1.5 transition">
+                            <button type="button" onclick="addDecisionRow()" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-xs font-bold flex items-center gap-1.5 transition">
                                 <span class="inline-flex items-center" data-icon="plus"></span>
                                 <span>إضافة قرار</span>
                             </button>
@@ -629,7 +649,7 @@
                 <div class="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200 space-y-3">
                     <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
                         <h3 class="text-sm font-extrabold text-darkbg-900">المهام والتكليفات التنفيذية</h3>
-                        <button type="button" onclick="addTaskRow()" class="px-3 py-1.5 rounded-xl bg-darkbg-900 hover:bg-darkbg-800 text-white text-xs font-bold flex items-center gap-1.5 transition">
+                        <button type="button" onclick="addTaskRow()" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-darkbg-900 hover:bg-darkbg-800 text-white text-xs font-bold flex items-center gap-1.5 transition">
                             <span class="inline-flex items-center text-amberwarm-400" data-icon="plus"></span>
                             <span>إضافة مهمة</span>
                         </button>
@@ -652,8 +672,8 @@
                 </div>
 
                 <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-200 sticky bottom-0 bg-white py-3">
-                    <button type="button" onclick="closeMeetingModal()" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-bold transition">إلغاء</button>
-                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-sm font-extrabold shadow-lg flex items-center gap-2 transition">
+                    <button type="button" onclick="closeMeetingModal()" class="min-h-[42px] px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-bold transition">إلغاء</button>
+                    <button type="submit" class="min-h-[42px] px-6 py-2.5 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-sm font-extrabold shadow-lg flex items-center gap-2 transition">
                         <span class="inline-flex items-center text-amberwarm-400" data-icon="check-circle"></span>
                         <span>حفظ واعتماد المحضر</span>
                     </button>
@@ -663,8 +683,8 @@
     </div>
 
     <!-- نافذة تعديل موعد / يوم / بيانات القسم أو إضافة قسم -->
-    <div id="dept-edit-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-darkbg-950/70 backdrop-blur-sm p-4 no-print">
-        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 fade-in max-h-[90vh] overflow-y-auto">
+    <div id="dept-edit-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-darkbg-950/70 backdrop-blur-sm p-3 sm:p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-200 fade-in max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
                 <h3 id="dept-edit-modal-title" class="text-lg font-extrabold text-darkbg-900">تعديل موعد وبيانات القسم</h3>
                 <button type="button" onclick="closeDepartmentEditModal()" class="text-slate-400 hover:text-slate-700" data-icon="x"></button>
@@ -673,12 +693,12 @@
                 <input type="hidden" id="edit-dept-id">
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1.5">اسم القسم <span class="text-rose-500">*</span></label>
-                    <input type="text" id="edit-dept-name" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:ring-2 focus:ring-crimson-800 focus:outline-none">
+                    <input type="text" id="edit-dept-name" required class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:ring-2 focus:ring-crimson-800 focus:outline-none">
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1.5">يوم الاجتماع الدوري <span class="text-rose-500">*</span></label>
-                        <select id="edit-dept-day" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold bg-white focus:ring-2 focus:ring-crimson-800 focus:outline-none">
+                        <select id="edit-dept-day" required class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold bg-white focus:ring-2 focus:ring-crimson-800 focus:outline-none">
                             <option value="السبت">السبت</option>
                             <option value="الأحد">الأحد</option>
                             <option value="الإثنين">الإثنين</option>
@@ -689,7 +709,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1.5">الدورية <span class="text-rose-500">*</span></label>
-                        <select id="edit-dept-frequency" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold bg-white focus:ring-2 focus:ring-crimson-800 focus:outline-none">
+                        <select id="edit-dept-frequency" required class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold bg-white focus:ring-2 focus:ring-crimson-800 focus:outline-none">
                             <option value="أسبوعي (Weekly)">أسبوعي (Weekly)</option>
                             <option value="كل أسبوعين (Every 2 Weeks)">كل أسبوعين (Every 2 Weeks)</option>
                             <option value="شهري (Monthly)">شهري (Monthly)</option>
@@ -699,41 +719,41 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1.5">فترة الوقت المعروضة <span class="text-rose-500">*</span></label>
-                        <input type="text" id="edit-dept-time-label" required placeholder="مثال: 5:00 - 5:30 مساءً" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-crimson-800 focus:outline-none">
+                        <input type="text" id="edit-dept-time-label" required placeholder="مثال: 5:00 - 5:30 مساءً" class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-crimson-800 focus:outline-none">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1.5">وقت البدء الافتراضي</label>
-                        <input type="time" id="edit-dept-default-time" value="17:00" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-crimson-800 focus:outline-none">
+                        <input type="time" id="edit-dept-default-time" value="17:00" class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-crimson-800 focus:outline-none">
                     </div>
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1.5">مدير القسم / رئيس الاجتماع</label>
-                    <input type="text" id="edit-dept-manager" placeholder="مدير القسم" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-crimson-800 focus:outline-none">
+                    <input type="text" id="edit-dept-manager" placeholder="مدير القسم" class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-crimson-800 focus:outline-none">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1.5">هدف الاجتماع الدوري</label>
-                    <input type="text" id="edit-dept-objective" placeholder="هدف الاجتماع مع هذا القسم..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-crimson-800 focus:outline-none">
+                    <input type="text" id="edit-dept-objective" placeholder="هدف الاجتماع مع هذا القسم..." class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-crimson-800 focus:outline-none">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1.5">البنود الخاصة بالقسم (البند 4 - بند واحد في كل سطر)</label>
                     <textarea id="edit-dept-agenda" rows="4" placeholder="اكتب كل بند في سطر منفصل..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs leading-relaxed focus:ring-2 focus:ring-crimson-800 focus:outline-none"></textarea>
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeDepartmentEditModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-bold">إلغاء</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-sm font-extrabold">حفظ التعديلات</button>
+                    <button type="button" onclick="closeDepartmentEditModal()" class="min-h-[40px] px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-bold">إلغاء</button>
+                    <button type="submit" class="min-h-[40px] px-5 py-2 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-sm font-extrabold">حفظ التعديلات</button>
                 </div>
             </form>
         </div>
     </div>
 
     <!-- نافذة دمج أقسام في اجتماع دوري موحد -->
-    <div id="merge-schedule-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-darkbg-950/70 backdrop-blur-sm p-4 no-print">
-        <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl border border-slate-200 fade-in max-h-[90vh] overflow-y-auto">
+    <div id="merge-schedule-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-darkbg-950/70 backdrop-blur-sm p-3 sm:p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl border border-slate-200 fade-in max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
                 <div class="flex items-center gap-2">
                     <div class="w-9 h-9 rounded-xl bg-amberwarm-100 text-amberwarm-600 flex items-center justify-center" data-icon="merge"></div>
                     <div>
-                        <h3 id="merge-modal-title" class="text-lg font-extrabold text-darkbg-900">دمج أقسام في اجتماع دوري موحد</h3>
+                        <h3 id="merge-modal-title" class="text-base sm:text-lg font-extrabold text-darkbg-900">دمج أقسام في اجتماع دوري موحد</h3>
                         <p class="text-xs text-slate-500">اختر قسمين أو أكثر لتحديد موعد دوري مشترك يجمعهم في الجدول</p>
                     </div>
                 </div>
@@ -747,12 +767,12 @@
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1.5">عنوان الاجتماع المشترك <span class="text-rose-500">*</span></label>
-                    <input type="text" id="merge-title" required placeholder="مثال: الاجتماع الدوري المشترك (المبيعات + المشرفين + العرض المرئي)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:ring-2 focus:ring-crimson-800 focus:outline-none">
+                    <input type="text" id="merge-title" required placeholder="مثال: الاجتماع الدوري المشترك (المبيعات + المشرفين + العرض المرئي)" class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:ring-2 focus:ring-crimson-800 focus:outline-none">
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1.5">اليوم <span class="text-rose-500">*</span></label>
-                        <select id="merge-day" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold bg-white">
+                        <select id="merge-day" required class="w-full min-h-[42px] px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold bg-white">
                             <option value="السبت">السبت</option>
                             <option value="الأحد">الأحد</option>
                             <option value="الإثنين">الإثنين</option>
@@ -763,11 +783,11 @@
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1.5">الوقت <span class="text-rose-500">*</span></label>
-                        <input type="text" id="merge-time-label" required value="5:00 - 5:30 مساءً" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        <input type="text" id="merge-time-label" required value="5:00 - 5:30 مساءً" class="w-full min-h-[42px] px-3 py-2.5 rounded-xl border border-slate-300 text-sm">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1.5">الدورية</label>
-                        <select id="merge-frequency" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold bg-white">
+                        <select id="merge-frequency" class="w-full min-h-[42px] px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold bg-white">
                             <option value="كل أسبوعين (Every 2 Weeks)">كل أسبوعين</option>
                             <option value="أسبوعي (Weekly)">أسبوعي</option>
                             <option value="شهري (Monthly)">شهري</option>
@@ -776,64 +796,64 @@
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1.5">هدف الاجتماع المشترك</label>
-                    <input type="text" id="merge-objective" placeholder="التنسيق المشترك ومتابعة الأداء والتوصيات..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <input type="text" id="merge-objective" placeholder="التنسيق المشترك ومتابعة الأداء والتوصيات..." class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeMergeScheduleModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-bold">إلغاء</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl bg-amberwarm-500 hover:bg-amberwarm-600 text-darkbg-950 text-sm font-extrabold">حفظ الاجتماع المدمج</button>
+                    <button type="button" onclick="closeMergeScheduleModal()" class="min-h-[40px] px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-bold">إلغاء</button>
+                    <button type="submit" class="min-h-[40px] px-5 py-2 rounded-xl bg-amberwarm-500 hover:bg-amberwarm-600 text-darkbg-950 text-sm font-extrabold">حفظ الاجتماع المدمج</button>
                 </div>
             </form>
         </div>
     </div>
 
     <!-- نافذة معاينة وطباعة جدول الاجتماعات الدوري المعتمد -->
-    <div id="schedule-print-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-darkbg-950/75 backdrop-blur-sm p-3 sm:p-6">
+    <div id="schedule-print-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-darkbg-950/75 backdrop-blur-sm p-2.5 sm:p-6">
         <div class="max-w-5xl mx-auto bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-4 fade-in">
-            <div class="bg-darkbg-900 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 no-print border-b-2 border-crimson-800">
+            <div class="bg-darkbg-900 text-white px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 no-print border-b-2 border-crimson-800">
                 <div class="flex items-center gap-2.5">
                     <span class="inline-flex items-center text-amberwarm-400" data-icon="calendar"></span>
-                    <span class="font-extrabold text-sm sm:text-base">معاينة جدول الاجتماعات الدورية المعتمد (مرتب حسب أيام الأسبوع)</span>
+                    <span class="font-extrabold text-xs sm:text-base">معاينة جدول الاجتماعات الدورية المعتمد (مرتب حسب أيام الأسبوع)</span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button type="button" onclick="triggerPrintSchedule()" class="px-4 py-2 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-xs sm:text-sm font-extrabold flex items-center gap-2 shadow transition">
+                    <button type="button" onclick="triggerPrintSchedule()" class="min-h-[38px] px-4 py-2 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-xs sm:text-sm font-extrabold flex items-center gap-2 shadow transition">
                         <span class="inline-flex items-center text-amberwarm-400" data-icon="printer"></span>
                         <span>طباعة الجدول / تصدير PDF</span>
                     </button>
                     <button type="button" onclick="closeSchedulePrintModal()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-darkbg-800" data-icon="x"></button>
                 </div>
             </div>
-            <div id="printable-schedule-area" class="p-6 sm:p-10 bg-white text-slate-900 space-y-6"></div>
+            <div id="printable-schedule-area" class="p-4 sm:p-10 bg-white text-slate-900 space-y-6"></div>
         </div>
     </div>
 
     <!-- نافذة معاينة وطباعة محضر الاجتماع الرسمي -->
-    <div id="minutes-view-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-darkbg-950/75 backdrop-blur-sm p-3 sm:p-6">
+    <div id="minutes-view-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-darkbg-950/75 backdrop-blur-sm p-2.5 sm:p-6">
         <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-4 fade-in">
-            <div class="bg-darkbg-900 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 no-print border-b-2 border-crimson-800">
+            <div class="bg-darkbg-900 text-white px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 no-print border-b-2 border-crimson-800">
                 <div class="flex items-center gap-2.5">
                     <span class="inline-flex items-center text-amberwarm-400" data-icon="file-text"></span>
                     <span class="font-extrabold text-sm sm:text-base">معاينة محضر الاجتماع الرسمي</span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button type="button" onclick="triggerPrintMinutes()" class="px-4 py-2 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-xs sm:text-sm font-extrabold flex items-center gap-2 shadow transition">
+                    <button type="button" onclick="triggerPrintMinutes()" class="min-h-[38px] px-3.5 py-2 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-xs sm:text-sm font-extrabold flex items-center gap-2 shadow transition">
                         <span class="inline-flex items-center text-amberwarm-400" data-icon="printer"></span>
-                        <span>طباعة المحضر / تصدير PDF</span>
+                        <span>طباعة / PDF</span>
                     </button>
-                    <button type="button" id="view-edit-btn" class="px-3.5 py-2 rounded-xl bg-darkbg-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-bold flex items-center gap-1.5 border border-slate-700 transition">
+                    <button type="button" id="view-edit-btn" class="min-h-[38px] px-3 py-2 rounded-xl bg-darkbg-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-bold flex items-center gap-1.5 border border-slate-700 transition">
                         <span class="inline-flex items-center" data-icon="edit"></span>
                         <span>تعديل</span>
                     </button>
                     <button type="button" onclick="closeMinutesView()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-darkbg-800 transition" data-icon="x"></button>
                 </div>
             </div>
-            <div id="printable-minutes-area" class="p-6 sm:p-10 bg-white text-slate-900 space-y-6"></div>
+            <div id="printable-minutes-area" class="p-4 sm:p-10 bg-white text-slate-900 space-y-6"></div>
         </div>
     </div>
 
     <!-- نافذة الاستيراد الذكي للنصوص -->
     <div id="smart-import-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-darkbg-950/75 backdrop-blur-sm p-3 sm:p-6 no-print">
-        <div class="max-w-2xl mx-auto bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-8 fade-in">
-            <div class="bg-darkbg-900 text-white px-6 py-4 flex items-center justify-between border-b-2 border-crimson-800">
+        <div class="max-w-2xl mx-auto bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-6 fade-in">
+            <div class="bg-darkbg-900 text-white px-5 py-4 flex items-center justify-between border-b-2 border-crimson-800">
                 <div class="flex items-center gap-2.5">
                     <span class="inline-flex items-center text-amberwarm-400" data-icon="sparkles"></span>
                     <div>
@@ -843,13 +863,13 @@
                 </div>
                 <button type="button" onclick="closeSmartImportModal()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-darkbg-800" data-icon="x"></button>
             </div>
-            <div class="p-6 space-y-4">
+            <div class="p-5 sm:p-6 space-y-4">
                 <textarea id="smart-import-textarea" rows="10" placeholder="الصق نص المحضر السابق هنا..." class="w-full p-4 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-crimson-800 focus:outline-none leading-relaxed"></textarea>
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
                     <button type="button" onclick="fillSampleRawText()" class="text-xs font-bold text-crimson-800 hover:underline">إدراج نص تجريبي للاختبار</button>
                     <div class="flex items-center gap-2.5">
-                        <button type="button" onclick="closeSmartImportModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-bold">إلغاء</button>
-                        <button type="button" onclick="processSmartImportText()" class="px-5 py-2.5 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-sm font-extrabold flex items-center gap-2 shadow">
+                        <button type="button" onclick="closeSmartImportModal()" class="min-h-[40px] px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-bold">إلغاء</button>
+                        <button type="button" onclick="processSmartImportText()" class="min-h-[40px] px-5 py-2.5 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-sm font-extrabold flex items-center gap-2 shadow">
                             <span class="inline-flex items-center text-amberwarm-400" data-icon="sparkles"></span>
                             <span>تحليل وتعبئة النموذج</span>
                         </button>
@@ -860,8 +880,8 @@
     </div>
 
     <!-- نافذة إضافة / تعديل موظف -->
-    <div id="employee-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-darkbg-950/70 backdrop-blur-sm p-4 no-print">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 fade-in">
+    <div id="employee-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-darkbg-950/70 backdrop-blur-sm p-3 sm:p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200 fade-in">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
                 <h3 id="emp-modal-title" class="text-lg font-extrabold text-darkbg-900">إضافة موظف جديد</h3>
                 <button type="button" onclick="closeEmployeeModal()" class="text-slate-400 hover:text-slate-700" data-icon="x"></button>
@@ -870,23 +890,23 @@
                 <input type="hidden" id="emp-edit-id">
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1.5">القسم التابع له <span class="text-rose-500">*</span></label>
-                    <select id="emp-dept-select" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:ring-2 focus:ring-crimson-800 focus:outline-none"></select>
+                    <select id="emp-dept-select" required class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:ring-2 focus:ring-crimson-800 focus:outline-none"></select>
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1.5">الاسم الكامل للموظف <span class="text-rose-500">*</span></label>
-                    <input type="text" id="emp-name" required placeholder="الاسم الكامل" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-crimson-800 focus:outline-none">
+                    <input type="text" id="emp-name" required placeholder="الاسم الكامل" class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-crimson-800 focus:outline-none">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1.5">المسمى الوظيفي <span class="text-rose-500">*</span></label>
-                    <input type="text" id="emp-role" required placeholder="المسمى الوظيفي" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-crimson-800 focus:outline-none">
+                    <input type="text" id="emp-role" required placeholder="المسمى الوظيفي" class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-crimson-800 focus:outline-none">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1.5">الكود الوظيفي (اختياري)</label>
-                    <input type="text" id="emp-code" placeholder="مثال: SLS-04" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-crimson-800 focus:outline-none">
+                    <input type="text" id="emp-code" placeholder="مثال: SLS-04" class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-crimson-800 focus:outline-none">
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeEmployeeModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-bold">إلغاء</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-sm font-extrabold">حفظ البيانات</button>
+                    <button type="button" onclick="closeEmployeeModal()" class="min-h-[40px] px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-bold">إلغاء</button>
+                    <button type="submit" class="min-h-[40px] px-5 py-2 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-sm font-extrabold">حفظ البيانات</button>
                 </div>
             </form>
         </div>
@@ -910,24 +930,25 @@
     </div>
 
     <!-- نافذة تأكيد -->
-    <div id="confirm-dialog" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-darkbg-950/70 backdrop-blur-sm p-4 no-print">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 fade-in">
+    <div id="confirm-dialog" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-darkbg-950/70 backdrop-blur-sm p-3 sm:p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200 fade-in">
             <div class="flex items-center gap-3 text-rose-600 mb-3">
                 <div class="w-10 h-10 rounded-full bg-rose-50 flex items-center justify-center" data-icon="alert"></div>
                 <h3 id="confirm-title" class="text-lg font-extrabold text-darkbg-900">تأكيد الإجراء</h3>
             </div>
             <p id="confirm-message" class="text-sm text-slate-600 mb-6 leading-relaxed"></p>
             <div class="flex items-center justify-end gap-3">
-                <button type="button" onclick="closeConfirmDialog()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-bold">إلغاء</button>
-                <button type="button" id="confirm-yes-btn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-extrabold shadow">نعم، متابعة</button>
+                <button type="button" onclick="closeConfirmDialog()" class="min-h-[40px] px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-bold">إلغاء</button>
+                <button type="button" id="confirm-yes-btn" class="min-h-[40px] px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-extrabold shadow">نعم، متابعة</button>
             </div>
         </div>
     </div>
 
-    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 no-print"></div>
+    <!-- إشعارات Toast -->
+    <div id="toast-container" class="fixed bottom-20 lg:bottom-5 left-4 right-4 sm:right-auto sm:left-5 z-50 flex flex-col gap-2 no-print"></div>
 
     <script>
-        // أيقونات SVG محلية مستقلة تماماً عن الشبكة لتعمل على الجوال والكمبيوتر فوراً
+        // أيقونات SVG محلية مدمجة للعمل الفوري دون تأخير
         const SVG_ICONS = {
             database: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>',
             download: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
@@ -966,9 +987,22 @@
             });
         }
 
-        // =====================================================================
-        // 1. الثوابت وقاعدة البيانات الافتراضية الكاملة (12 قسماً و 30 موظفاً)
-        // =====================================================================
+        function hydrateMobileNavIcons() {
+            const map = {
+                'mob-nav-schedule': ['calendar', 'الجدول'],
+                'mob-nav-meetings': ['folder', 'المحاضر'],
+                'mob-nav-tasks': ['list', 'المهام'],
+                'mob-nav-departments': ['users', 'الأقسام']
+            };
+            Object.entries(map).forEach(([id, [icon, label]]) => {
+                const btn = document.getElementById(id);
+                if (btn) {
+                    btn.innerHTML = `<span class="inline-flex items-center">${getIcon(icon)}</span><span class="truncate max-w-full">${label}</span>`;
+                }
+            });
+        }
+
+        // مفاتيح التخزين المحلي والبيانات المعتمدة
         const STORAGE_KEYS = {
             DEPARTMENTS: 'mihwar_amt_departments_v6',
             MEETINGS: 'mihwar_amt_meetings_v6',
@@ -1254,6 +1288,7 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             hydrateStaticIcons();
+            hydrateMobileNavIcons();
             loadAllData();
             setupFileDragAndDrop();
             refreshUI();
@@ -1377,12 +1412,15 @@
             tabs.forEach(t => {
                 const btn = document.getElementById(`tab-btn-${t}`);
                 const view = document.getElementById(`view-${t}`);
+                const mobBtn = document.getElementById(`mob-nav-${t}`);
                 if (t === tab) {
-                    btn.className = 'px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-white text-darkbg-900 shadow-sm';
+                    btn.className = 'min-h-[42px] px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-white text-darkbg-900 shadow-sm';
                     view.classList.remove('hidden');
+                    if (mobBtn) mobBtn.className = 'min-h-[46px] px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-amberwarm-400 bg-white/10 transition';
                 } else {
-                    btn.className = 'px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-600 hover:text-darkbg-900';
+                    btn.className = 'min-h-[42px] px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-600 hover:text-darkbg-900';
                     view.classList.add('hidden');
+                    if (mobBtn) mobBtn.className = 'min-h-[46px] px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-400 transition';
                 }
             });
 
@@ -1427,12 +1465,12 @@
                             </div>
                             <div class="flex flex-wrap items-center gap-2 shrink-0">
                                 <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-bold text-slate-700">${totalEmps} موظف</span>
-                                <button type="button" onclick="openMergeScheduleModal('${ms.id}')" class="px-3 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-xs font-bold text-slate-700 flex items-center gap-1">
+                                <button type="button" onclick="openMergeScheduleModal('${ms.id}')" class="min-h-[38px] px-3 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-xs font-bold text-slate-700 flex items-center gap-1">
                                     <span>${getIcon('edit')}</span>
                                     <span>تعديل</span>
                                 </button>
-                                <button type="button" onclick="deleteMergedSchedule('${ms.id}')" class="p-2 rounded-xl bg-white border border-slate-200 hover:bg-rose-50 text-rose-600" title="حذف">${getIcon('trash')}</button>
-                                <button type="button" onclick="startMergedMeeting('${ms.id}')" class="px-4 py-2 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-sm">
+                                <button type="button" onclick="deleteMergedSchedule('${ms.id}')" class="min-h-[38px] p-2 rounded-xl bg-white border border-slate-200 hover:bg-rose-50 text-rose-600" title="حذف">${getIcon('trash')}</button>
+                                <button type="button" onclick="startMergedMeeting('${ms.id}')" class="min-h-[38px] px-4 py-2 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-sm">
                                     <span class="text-amberwarm-400">${getIcon('plus-circle')}</span>
                                     <span>بدء توثيق المحضر</span>
                                 </button>
@@ -1458,11 +1496,11 @@
                 const meetingCount = meetings.filter(m => (m.departmentIds || []).includes(dept.id) || m.department.includes(dept.name)).length;
 
                 return `
-                    <div class="p-5 hover:bg-slate-50/90 transition flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                    <div class="p-4 sm:p-5 hover:bg-slate-50/90 transition flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-5">
                         <div class="space-y-2.5 flex-1">
                             <div class="flex flex-wrap items-center gap-2">
                                 <span class="w-7 h-7 rounded-lg bg-darkbg-900 text-amberwarm-400 text-xs font-extrabold flex items-center justify-center shrink-0">${index + 1}</span>
-                                <h3 class="text-base font-extrabold text-darkbg-900">${escapeHTML(dept.name)}</h3>
+                                <h3 class="text-sm sm:text-base font-extrabold text-darkbg-900">${escapeHTML(dept.name)}</h3>
                                 <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amberwarm-100 text-amberwarm-600 border border-amberwarm-200 inline-flex items-center gap-1">
                                     ${getIcon('calendar')}
                                     ${escapeHTML(dept.day || 'السبت')}
@@ -1481,7 +1519,7 @@
                             </p>
 
                             ${specialItems.length > 0 ? `
-                                <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80">
+                                <div class="bg-slate-50/90 rounded-xl p-3 border border-slate-200/80">
                                     <span class="block text-[11px] font-bold text-slate-500 mb-1.5">البنود الخاصة بطبيعة عمل القسم (البند 4 في الأجندة):</span>
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                                         ${specialItems.map(item => `
@@ -1495,19 +1533,19 @@
                             ` : ''}
                         </div>
 
-                        <div class="flex flex-row lg:flex-col items-center lg:items-end justify-between gap-2.5 shrink-0 border-t lg:border-t-0 pt-3 lg:pt-0 border-slate-100">
-                            <div class="flex items-center gap-2 text-xs">
+                        <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-between gap-2.5 shrink-0 border-t lg:border-t-0 pt-3 lg:pt-0 border-slate-100">
+                            <div class="flex items-center justify-between sm:justify-start gap-2 text-xs">
                                 <span class="px-2.5 py-1 rounded-lg bg-slate-100 font-bold text-slate-700">${empCount} موظف</span>
                                 <span class="px-2.5 py-1 rounded-lg bg-red-50 font-bold text-crimson-800">${meetingCount} محضر</span>
                             </div>
-                            <div class="flex flex-wrap items-center gap-2">
-                                <button type="button" onclick="openDepartmentEditModal('${dept.id}')" class="px-3 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-darkbg-900 text-xs font-bold flex items-center gap-1.5 transition">
+                            <div class="grid grid-cols-2 sm:flex items-center gap-2">
+                                <button type="button" onclick="openDepartmentEditModal('${dept.id}')" class="min-h-[38px] px-3 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-darkbg-900 text-xs font-bold flex items-center justify-center gap-1.5 transition">
                                     <span class="text-amberwarm-600">${getIcon('edit')}</span>
-                                    <span>تعديل الموعد / اليوم</span>
+                                    <span>تعديل الموعد</span>
                                 </button>
-                                <button type="button" onclick="startSingleDepartmentMeeting('${dept.id}')" class="px-3.5 py-2 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-xs font-extrabold shadow-sm flex items-center gap-1.5 transition">
+                                <button type="button" onclick="startSingleDepartmentMeeting('${dept.id}')" class="min-h-[38px] px-3.5 py-2 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-xs font-extrabold shadow-sm flex items-center justify-center gap-1.5 transition">
                                     <span class="text-amberwarm-400">${getIcon('plus-circle')}</span>
-                                    <span>بدء توثيق اجتماع القسم</span>
+                                    <span>بدء التوثيق</span>
                                 </button>
                             </div>
                         </div>
@@ -1696,7 +1734,7 @@
                 </div>
 
                 <div class="overflow-x-auto border border-slate-300 rounded-xl">
-                    <table class="w-full text-right text-xs border-collapse">
+                    <table class="w-full text-right text-xs border-collapse min-w-[600px]">
                         <thead>
                             <tr class="bg-darkbg-900 text-white font-bold">
                                 <th class="py-3 px-3 border border-slate-700 w-24">اليوم</th>
@@ -2041,18 +2079,18 @@
             div.innerHTML = `
                 <div class="flex-1 flex flex-wrap sm:flex-nowrap items-center gap-2">
                     ${data.deptName ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-red-50 text-crimson-800 border border-red-200 shrink-0">${escapeHTML(data.deptName)}</span>` : ''}
-                    <input type="text" placeholder="اسم المشارك" value="${escapeHTML(data.name)}" class="att-name flex-1 min-w-[140px] px-2.5 py-1 rounded-lg border border-slate-200 text-xs sm:text-sm font-bold text-darkbg-900 focus:ring-1 focus:ring-crimson-800 focus:outline-none">
-                    <input type="text" placeholder="المسمى الوظيفي" value="${escapeHTML(data.role || '')}" class="att-role w-full sm:w-44 px-2.5 py-1 rounded-lg border border-slate-200 text-xs text-slate-600 focus:ring-1 focus:ring-crimson-800 focus:outline-none">
+                    <input type="text" placeholder="اسم المشارك" value="${escapeHTML(data.name)}" class="att-name flex-1 min-w-[140px] px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs sm:text-sm font-bold text-darkbg-900 focus:ring-1 focus:ring-crimson-800 focus:outline-none">
+                    <input type="text" placeholder="المسمى الوظيفي" value="${escapeHTML(data.role || '')}" class="att-role w-full sm:w-44 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-600 focus:ring-1 focus:ring-crimson-800 focus:outline-none">
                 </div>
                 <div class="flex items-center justify-between sm:justify-end gap-1.5 shrink-0">
                     <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
-                        <button type="button" onclick="setAttendeeRowStatus(this, 'present')" class="att-btn-present px-2.5 py-1 rounded-lg text-xs font-extrabold transition ${status === 'present' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 hover:bg-white'}">
+                        <button type="button" onclick="setAttendeeRowStatus(this, 'present')" class="att-btn-present min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-extrabold transition ${status === 'present' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 hover:bg-white'}">
                             ✓ حاضر
                         </button>
-                        <button type="button" onclick="setAttendeeRowStatus(this, 'absent')" class="att-btn-absent px-2.5 py-1 rounded-lg text-xs font-extrabold transition ${status === 'absent' ? 'bg-rose-600 text-white shadow-sm' : 'text-slate-600 hover:bg-white'}">
+                        <button type="button" onclick="setAttendeeRowStatus(this, 'absent')" class="att-btn-absent min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-extrabold transition ${status === 'absent' ? 'bg-rose-600 text-white shadow-sm' : 'text-slate-600 hover:bg-white'}">
                             ✗ غائب
                         </button>
-                        <button type="button" onclick="setAttendeeRowStatus(this, 'excused')" class="att-btn-excused px-2.5 py-1 rounded-lg text-xs font-extrabold transition ${status === 'excused' ? 'bg-amberwarm-500 text-white shadow-sm' : 'text-slate-600 hover:bg-white'}">
+                        <button type="button" onclick="setAttendeeRowStatus(this, 'excused')" class="att-btn-excused min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-extrabold transition ${status === 'excused' ? 'bg-amberwarm-500 text-white shadow-sm' : 'text-slate-600 hover:bg-white'}">
                             ! معتذر
                         </button>
                     </div>
@@ -2066,9 +2104,9 @@
             const row = btn.closest('.attendee-row');
             row.dataset.status = newStatus;
 
-            row.querySelector('.att-btn-present').className = `att-btn-present px-2.5 py-1 rounded-lg text-xs font-extrabold transition ${newStatus === 'present' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 hover:bg-white'}`;
-            row.querySelector('.att-btn-absent').className = `att-btn-absent px-2.5 py-1 rounded-lg text-xs font-extrabold transition ${newStatus === 'absent' ? 'bg-rose-600 text-white shadow-sm' : 'text-slate-600 hover:bg-white'}`;
-            row.querySelector('.att-btn-excused').className = `att-btn-excused px-2.5 py-1 rounded-lg text-xs font-extrabold transition ${newStatus === 'excused' ? 'bg-amberwarm-500 text-white shadow-sm' : 'text-slate-600 hover:bg-white'}`;
+            row.querySelector('.att-btn-present').className = `att-btn-present min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-extrabold transition ${newStatus === 'present' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 hover:bg-white'}`;
+            row.querySelector('.att-btn-absent').className = `att-btn-absent min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-extrabold transition ${newStatus === 'absent' ? 'bg-rose-600 text-white shadow-sm' : 'text-slate-600 hover:bg-white'}`;
+            row.querySelector('.att-btn-excused').className = `att-btn-excused min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-extrabold transition ${newStatus === 'excused' ? 'bg-amberwarm-500 text-white shadow-sm' : 'text-slate-600 hover:bg-white'}`;
 
             updateFormAttendanceStats();
         }
@@ -2099,7 +2137,7 @@
             div.className = 'flex items-center gap-2 agenda-row';
             div.innerHTML = `
                 <span class="w-6 h-6 rounded-full bg-red-100 text-crimson-800 text-xs font-extrabold flex items-center justify-center shrink-0">•</span>
-                <input type="text" placeholder="بند جدول الأعمال..." value="${escapeHTML(value)}" class="agenda-input flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm focus:ring-1 focus:ring-crimson-800 focus:outline-none">
+                <input type="text" placeholder="بند جدول الأعمال..." value="${escapeHTML(value)}" class="agenda-input flex-1 min-h-[40px] px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm focus:ring-1 focus:ring-crimson-800 focus:outline-none">
                 <button type="button" onclick="this.closest('.agenda-row').remove()" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg">${getIcon('trash')}</button>
             `;
             container.appendChild(div);
@@ -2111,7 +2149,7 @@
             div.className = 'flex items-center gap-2 decision-row';
             div.innerHTML = `
                 <span class="w-6 h-6 rounded-lg bg-darkbg-900 text-amberwarm-400 text-xs font-extrabold flex items-center justify-center shrink-0">✓</span>
-                <input type="text" placeholder="نص القرار أو التوصية..." value="${escapeHTML(value)}" class="decision-input flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:ring-1 focus:ring-crimson-800 focus:outline-none">
+                <input type="text" placeholder="نص القرار أو التوصية..." value="${escapeHTML(value)}" class="decision-input flex-1 min-h-[40px] px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:ring-1 focus:ring-crimson-800 focus:outline-none">
                 <button type="button" onclick="this.closest('.decision-row').remove()" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg">${getIcon('trash')}</button>
             `;
             container.appendChild(div);
@@ -2128,13 +2166,13 @@
 
             div.innerHTML = `
                 <div class="flex items-center gap-2">
-                    <input type="text" placeholder="وصف المهمة المطلوب تنفيذها..." value="${escapeHTML(data.description)}" class="task-desc flex-1 px-3 py-2 rounded-lg border border-slate-200 text-sm focus:ring-1 focus:ring-crimson-800 focus:outline-none">
+                    <input type="text" placeholder="وصف المهمة المطلوب تنفيذها..." value="${escapeHTML(data.description)}" class="task-desc flex-1 min-h-[40px] px-3 py-2 rounded-lg border border-slate-200 text-sm focus:ring-1 focus:ring-crimson-800 focus:outline-none">
                     <button type="button" onclick="this.closest('.task-row').remove()" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg">${getIcon('trash')}</button>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                    <input type="text" placeholder="المسؤول عن التنفيذ" value="${escapeHTML(data.assignee)}" class="task-assignee w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs focus:ring-1 focus:ring-crimson-800 focus:outline-none">
-                    <input type="date" value="${data.dueDate || ''}" class="task-due w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs focus:ring-1 focus:ring-crimson-800 focus:outline-none">
-                    <select class="task-priority w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs bg-slate-50 font-bold">
+                    <input type="text" placeholder="المسؤول عن التنفيذ" value="${escapeHTML(data.assignee)}" class="task-assignee w-full min-h-[38px] px-3 py-1.5 rounded-lg border border-slate-200 text-xs focus:ring-1 focus:ring-crimson-800 focus:outline-none">
+                    <input type="date" value="${data.dueDate || ''}" class="task-due w-full min-h-[38px] px-3 py-1.5 rounded-lg border border-slate-200 text-xs focus:ring-1 focus:ring-crimson-800 focus:outline-none">
+                    <select class="task-priority w-full min-h-[38px] px-3 py-1.5 rounded-lg border border-slate-200 text-xs bg-slate-50 font-bold">
                         <option value="high" ${data.priority === 'high' ? 'selected' : ''}>أولوية عالية</option>
                         <option value="medium" ${data.priority === 'medium' ? 'selected' : ''}>أولوية متوسطة</option>
                         <option value="low" ${data.priority === 'low' ? 'selected' : ''}>أولوية منخفضة</option>
@@ -2307,12 +2345,12 @@
                         </div>
 
                         <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
-                            <button type="button" onclick="openMinutesView('${m.id}')" class="flex-1 py-2 px-3 rounded-xl bg-darkbg-900 hover:bg-crimson-800 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+                            <button type="button" onclick="openMinutesView('${m.id}')" class="flex-1 min-h-[38px] py-2 px-3 rounded-xl bg-darkbg-900 hover:bg-crimson-800 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
                                 <span class="text-amberwarm-400">${getIcon('printer')}</span>
                                 <span>معاينة وطباعة المحضر</span>
                             </button>
-                            <button type="button" onclick="openMeetingModal('${m.id}')" class="p-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-darkbg-900 transition" title="تعديل">${getIcon('edit')}</button>
-                            <button type="button" onclick="confirmDeleteMeeting('${m.id}')" class="p-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-rose-600 transition" title="حذف">${getIcon('trash')}</button>
+                            <button type="button" onclick="openMeetingModal('${m.id}')" class="min-h-[38px] p-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-darkbg-900 transition" title="تعديل">${getIcon('edit')}</button>
+                            <button type="button" onclick="confirmDeleteMeeting('${m.id}')" class="min-h-[38px] p-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-rose-600 transition" title="حذف">${getIcon('trash')}</button>
                         </div>
                     </article>
                 `;
@@ -2383,7 +2421,7 @@
                         <span class="text-xs font-bold bg-slate-100 px-3 py-1 rounded-full">نسبة الحضور: ${attPct}% (${presentCount} من ${totalAtt})</span>
                     </div>
                     <div class="overflow-x-auto border border-slate-200 rounded-xl">
-                        <table class="w-full text-right text-xs sm:text-sm border-collapse">
+                        <table class="w-full text-right text-xs sm:text-sm border-collapse min-w-[520px]">
                             <thead class="bg-slate-100 text-slate-700 font-bold">
                                 <tr>
                                     <th class="py-2 px-3 border-b border-slate-200 w-10">#</th>
@@ -2452,7 +2490,7 @@
                     <h2 class="text-base font-extrabold text-darkbg-900 border-r-4 border-crimson-800 pr-3 mb-2.5">خامساً: المهام والتكليفات التنفيذية</h2>
                     ${(m.tasks && m.tasks.length > 0) ? `
                         <div class="overflow-x-auto border border-slate-200 rounded-xl">
-                            <table class="w-full text-right text-xs sm:text-sm border-collapse">
+                            <table class="w-full text-right text-xs sm:text-sm border-collapse min-w-[520px]">
                                 <thead class="bg-slate-100 text-slate-700 font-bold">
                                     <tr>
                                         <th class="py-2 px-3 border-b border-slate-200">المهمة</th>
@@ -2509,8 +2547,8 @@
                 const el = document.getElementById(`task-pill-${p}`);
                 if (el) {
                     el.className = p === filter
-                        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-darkbg-900 text-white transition'
-                        : 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition';
+                        ? 'min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold bg-darkbg-900 text-white transition'
+                        : 'min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition';
                 }
             });
             renderTasksTable();
@@ -2607,12 +2645,12 @@
                                 </div>
                             </div>
                             <div class="flex items-center gap-1 shrink-0">
-                                <button type="button" onclick="openDepartmentEditModal('${dept.id}')" class="p-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-amberwarm-600" title="تعديل بيانات وموعد القسم">${getIcon('edit')}</button>
-                                <button type="button" onclick="openEmployeeModal('${dept.id}')" class="px-2.5 py-1.5 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-xs font-bold flex items-center gap-1">
+                                <button type="button" onclick="openDepartmentEditModal('${dept.id}')" class="min-h-[36px] p-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-amberwarm-600" title="تعديل بيانات وموعد القسم">${getIcon('edit')}</button>
+                                <button type="button" onclick="openEmployeeModal('${dept.id}')" class="min-h-[36px] px-2.5 py-1.5 rounded-xl bg-crimson-800 hover:bg-crimson-700 text-white text-xs font-bold flex items-center gap-1">
                                     <span>${getIcon('user-plus')}</span>
                                     <span>موظف</span>
                                 </button>
-                                <button type="button" onclick="confirmDeleteDepartment('${dept.id}')" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50" title="حذف القسم">${getIcon('trash')}</button>
+                                <button type="button" onclick="confirmDeleteDepartment('${dept.id}')" class="min-h-[36px] p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50" title="حذف القسم">${getIcon('trash')}</button>
                             </div>
                         </div>
 
@@ -2621,16 +2659,16 @@
                                 <div class="divide-y divide-slate-100">
                                     ${emps.map(emp => `
                                         <div class="py-2.5 flex items-center justify-between gap-2">
-                                            <div class="flex items-center gap-3">
+                                            <div class="flex items-center gap-3 min-w-0">
                                                 <div class="w-8 h-8 rounded-full bg-darkbg-900 text-amberwarm-400 font-extrabold text-xs flex items-center justify-center shrink-0">
                                                     ${escapeHTML(emp.name.replace(/^(أ\.|م\.|د\.)\s*/g, '').charAt(0))}
                                                 </div>
-                                                <div>
-                                                    <p class="text-sm font-bold text-darkbg-900">${escapeHTML(emp.name)}</p>
-                                                    <p class="text-xs text-slate-500">${escapeHTML(emp.role)} ${emp.code ? `• <span class="font-bold text-crimson-800">${escapeHTML(emp.code)}</span>` : ''}</p>
+                                                <div class="min-w-0">
+                                                    <p class="text-sm font-bold text-darkbg-900 truncate">${escapeHTML(emp.name)}</p>
+                                                    <p class="text-xs text-slate-500 truncate">${escapeHTML(emp.role)} ${emp.code ? `• <span class="font-bold text-crimson-800">${escapeHTML(emp.code)}</span>` : ''}</p>
                                                 </div>
                                             </div>
-                                            <div class="flex items-center gap-1">
+                                            <div class="flex items-center gap-1 shrink-0">
                                                 <button type="button" onclick="openEmployeeModal('${dept.id}', '${emp.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-darkbg-900 hover:bg-slate-100" title="تعديل">${getIcon('edit')}</button>
                                                 <button type="button" onclick="deleteEmployee('${dept.id}', '${emp.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50" title="حذف">${getIcon('trash')}</button>
                                             </div>
