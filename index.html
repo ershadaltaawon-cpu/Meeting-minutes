@@ -2132,27 +2132,27 @@
                         <colgroup>
                             <col style="width: 10%;">
                             <col style="width: 16%;">
-                            <col style="width: 37%;">
-                            <col style="width: 37%;">
+                            <col style="width: 25%;">
+                            <col style="width: 50%;">
                         </colgroup>
                         <thead>
                             <tr class="bg-darkbg-900 text-white font-bold">
-                                <th class="py-2.5 px-2.5 border border-slate-700">اليوم</th>
-                                <th class="py-2.5 px-2.5 border border-slate-700">الوقت والدورية</th>
-                                <th class="py-2.5 px-2.5 border border-slate-700">القسم / الاجتماع</th>
-                                <th class="py-2.5 px-3 border border-slate-700">الهدف والبنود الخاصة بالاجتماع</th>
+                                <th class="py-2.5 px-2.5 border border-slate-700" style="width: 10%;">اليوم</th>
+                                <th class="py-2.5 px-2.5 border border-slate-700" style="width: 16%;">الوقت والدورية</th>
+                                <th class="py-2.5 px-2.5 border border-slate-700" style="width: 25%;">القسم / الاجتماع</th>
+                                <th class="py-2.5 px-3 border border-slate-700" style="width: 50%;">الهدف والبنود الخاصة بالاجتماع</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-300">
                             ${entries.map(entry => `
                                 <tr class="${entry.isMerged ? 'bg-amberwarm-50/70' : 'bg-white'}">
-                                    <td class="py-2 px-2.5 border border-slate-300 font-extrabold text-darkbg-900 text-center bg-slate-50 break-words">${escapeHTML(entry.day)}</td>
-                                    <td class="py-2 px-2.5 border border-slate-300 break-words">
+                                    <td class="py-2 px-2.5 border border-slate-300 font-extrabold text-darkbg-900 text-center bg-slate-50 break-words" style="width: 10%; overflow-wrap: anywhere; word-break: break-word;">${escapeHTML(entry.day)}</td>
+                                    <td class="py-2 px-2.5 border border-slate-300 break-words" style="width: 16%; overflow-wrap: anywhere; word-break: break-word;">
                                         <span class="block font-bold text-darkbg-900">${escapeHTML(entry.timeLabel)}</span>
                                         <span class="block text-[11px] text-crimson-800 font-semibold">${escapeHTML(entry.frequency)}</span>
                                     </td>
-                                    <td class="py-2 px-2.5 border border-slate-300 font-extrabold text-darkbg-900 break-words leading-snug">${escapeHTML(entry.deptName)}</td>
-                                    <td class="py-2.5 px-3.5 border border-slate-300 space-y-1 break-words leading-relaxed">
+                                    <td class="py-2 px-2.5 border border-slate-300 font-extrabold text-darkbg-900 break-words leading-snug" style="width: 25%; overflow-wrap: anywhere; word-break: break-word;">${escapeHTML(entry.deptName)}</td>
+                                    <td class="py-2.5 px-3.5 border border-slate-300 space-y-1 break-words leading-relaxed" style="width: 50%; overflow-wrap: anywhere; word-break: break-word;">
                                         <p class="font-bold text-slate-900">${escapeHTML(entry.objective)}</p>
                                         ${entry.specialAgenda.length > 0 ? `
                                             <ul class="list-disc list-inside text-[11px] text-slate-700 space-y-0.5">
