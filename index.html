@@ -103,7 +103,12 @@
             table {
                 width: 100% !important;
                 border-collapse: collapse !important;
+                table-layout: fixed !important;
                 break-inside: auto !important;
+            }
+            th, td {
+                overflow-wrap: anywhere !important;
+                word-break: break-word !important;
             }
             thead {
                 display: table-header-group !important;
@@ -2122,29 +2127,35 @@
                     </div>
                 </div>
 
-                <div class="border border-slate-300 rounded-xl overflow-hidden">
-                    <table class="w-full text-right text-xs border-collapse">
+                <div class="border border-slate-300 rounded-xl overflow-x-auto">
+                    <table class="w-full text-right text-xs border-collapse table-fixed min-w-[680px]">
+                        <colgroup>
+                            <col style="width: 11%;">
+                            <col style="width: 17%;">
+                            <col style="width: 22%;">
+                            <col style="width: 50%;">
+                        </colgroup>
                         <thead>
                             <tr class="bg-darkbg-900 text-white font-bold">
-                                <th class="py-2.5 px-3 border border-slate-700 w-20">اليوم</th>
-                                <th class="py-2.5 px-3 border border-slate-700 w-32">الوقت والدورية</th>
-                                <th class="py-2.5 px-3 border border-slate-700">القسم / الاجتماع</th>
-                                <th class="py-2.5 px-3 border border-slate-700">الهدف والبنود الخاصة (البند 4)</th>
+                                <th class="py-2.5 px-2.5 border border-slate-700">اليوم</th>
+                                <th class="py-2.5 px-2.5 border border-slate-700">الوقت والدورية</th>
+                                <th class="py-2.5 px-2.5 border border-slate-700">القسم / الاجتماع</th>
+                                <th class="py-2.5 px-3 border border-slate-700">الهدف والبنود الخاصة بالاجتماع</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-300">
                             ${entries.map(entry => `
                                 <tr class="${entry.isMerged ? 'bg-amberwarm-50/70' : 'bg-white'}">
-                                    <td class="py-2 px-3 border border-slate-300 font-extrabold text-darkbg-900 text-center bg-slate-50">${escapeHTML(entry.day)}</td>
-                                    <td class="py-2 px-3 border border-slate-300">
+                                    <td class="py-2 px-2.5 border border-slate-300 font-extrabold text-darkbg-900 text-center bg-slate-50 break-words">${escapeHTML(entry.day)}</td>
+                                    <td class="py-2 px-2.5 border border-slate-300 break-words">
                                         <span class="block font-bold text-darkbg-900">${escapeHTML(entry.timeLabel)}</span>
                                         <span class="block text-[11px] text-crimson-800 font-semibold">${escapeHTML(entry.frequency)}</span>
                                     </td>
-                                    <td class="py-2 px-3 border border-slate-300 font-extrabold text-darkbg-900">${escapeHTML(entry.deptName)}</td>
-                                    <td class="py-2 px-3 border border-slate-300 space-y-1">
-                                        <p class="font-bold text-slate-800">${escapeHTML(entry.objective)}</p>
+                                    <td class="py-2 px-2.5 border border-slate-300 font-extrabold text-darkbg-900 break-words leading-snug">${escapeHTML(entry.deptName)}</td>
+                                    <td class="py-2.5 px-3.5 border border-slate-300 space-y-1 break-words leading-relaxed">
+                                        <p class="font-bold text-slate-900">${escapeHTML(entry.objective)}</p>
                                         ${entry.specialAgenda.length > 0 ? `
-                                            <ul class="list-disc list-inside text-[11px] text-slate-600 space-y-0.5">
+                                            <ul class="list-disc list-inside text-[11px] text-slate-700 space-y-0.5">
                                                 ${entry.specialAgenda.map(item => `<li>${escapeHTML(item)}</li>`).join('')}
                                             </ul>
                                         ` : ''}
